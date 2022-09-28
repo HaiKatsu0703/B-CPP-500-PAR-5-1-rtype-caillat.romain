@@ -1,0 +1,121 @@
+EPITECH PARIS Group 						Antoine ATABEY
+Request for Comments : 3945					Ashwin SAGODIRA
+Category : Communication Protocol R-TYPE			Nicolas HUMBERT
+								Mohamed-reda RAMDANI
+								Romain CAILLAT
+						
+								EPITECH
+								October 2022
+
+			Communication Protocol R-TYPE
+
+
+TABLE OF CONTENT
+
+	1 - Introduction ....…... .......................................2
+	2 - Server launch ...............................................3
+	3 - Client connexion ............................................4
+	4 - Loby Management .............................................5
+		4a - Create Loby ........................................5
+		4b - List Loby's ........................................5
+		4c - Join Loby ..........................................5
+	5 - Ingame Communication ........................................6
+		5a Image Transmition ....................................6
+		5b Event Management .....................................6
+
+
+EPITECH									[Page 1]
+
+
+
+
+
+
+
+RFC 3945		Communication Protocol R-TYPE		October 2022
+
+	1 – Introduction
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EPITECH									[Page2]
+
+RFC 9400		Communication Protocol R-TYPE		October 2022
+
+	2 – Server launch
+
+
+
+
+
+EPITECH									[Page3]
+
+
+
+
+
+
+RFC 3945		Communication Protocol R-TYPE		October 2022
+
+	3 – Client connection
+
+
+
+
+
+
+
+
+
+
+EPITECH									[Page4]
+
+
+
+
+RFC 3945		Communication Protocol R-TYPE		October 2022
+
+
+	4 – Loby Management
+
+
+		4a – Create loby
+
+
+		4b – List loby’s
+
+
+		4c – Join loby
+
+
+
+EPITECH									[Page5]
+
+
+RFC 3945		Communication Protocol R-TYPE		October 2022
+
+
+	5 – In-game communications
+
+
+		5a – image transmition
+
+
+		5b – Event managements
+
+
+
+
+
+EPITECH									[Page6]
