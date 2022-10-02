@@ -10,6 +10,7 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
+#include "Draw.hpp"
 #include <string>
 
 class Sfml {
@@ -23,5 +24,6 @@ class Sfml {
     protected:
     private:
         sf::RenderWindow _wn;
+        Draw _draw;
 
 };
