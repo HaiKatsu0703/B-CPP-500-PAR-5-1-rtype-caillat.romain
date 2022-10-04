@@ -19,10 +19,5 @@ int main(int ac, char **av)
     d.value = 21;
 	boost::asio::io_service io_service;
 	Client_UDP client(io_service, std::string(av[1]), "20000");
-
-    for (int i = 0; i < 10; i ++) {
-        usleep(4);
-	    client.send("toto", d);
-        d.value++;
-    }
+    client.read();
 }
