@@ -10,6 +10,7 @@ CC			=	g++
 SRC			=	client/src/Main.cpp	\
 				client/src/MainClient.cpp	\
 				client/src/Sfml.cpp	\
+				client/src/Draw.cpp	\
 
 OBJ			=	$(SRC:.cpp=.o)
 

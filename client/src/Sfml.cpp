@@ -18,6 +18,12 @@ Sfml::~Sfml()
     _wn.close();
 }
 
+void Sfml::Update(size_t type, int x, int y)
+{
+    _draw.SetEntity(type, x, y);
+    _wn.draw(_draw.GetSprite());
+}
+
 int Sfml::Gameloop()
 {
     sf::Event event;

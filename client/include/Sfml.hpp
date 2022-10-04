@@ -19,6 +19,7 @@ class Sfml {
         ~Sfml();
 
         void InitWindow(std::string name, int width, int height);
+        void Update(size_t type, int x, int y);
         int Gameloop();
 
     protected:

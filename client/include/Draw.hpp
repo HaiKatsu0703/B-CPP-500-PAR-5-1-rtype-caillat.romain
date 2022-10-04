@@ -16,11 +16,19 @@ class Draw {
     public:
         Draw();
         ~Draw();
+
+        void SetEntity(size_t type, int x, int y);
         void InitSpriteVector();
         void UpdatePositions();
+        sf::Sprite GetSprite();
+
 
     protected:
     private:
         std::vector<sf::Sprite> _sprites;
         std::vector<sf::Vector2f> _positions;
+        int _x;
+        int _y;
+        size_t _type;
+        sf::Sprite _sprt;
 };
