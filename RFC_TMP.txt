@@ -51,7 +51,7 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 
 EPITECH									[Page2]
 
-RFC 9400		Communication Protocol R-TYPE		October 2022
+RFC 3945		Communication Protocol R-TYPE		October 2022
 
 	2 – Server launch
 
