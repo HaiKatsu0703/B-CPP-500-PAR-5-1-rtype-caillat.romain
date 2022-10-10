@@ -13,6 +13,7 @@ class test
         test();
         ~test();
         void run();
+        void launch_window();
 
     private:
         int _i = 3;
