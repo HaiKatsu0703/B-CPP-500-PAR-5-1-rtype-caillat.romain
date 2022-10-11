@@ -10,7 +10,7 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
-#include "Draw.hpp"
+#include "Entity.hpp"
 #include <string>
 
 class Sfml {
@@ -19,12 +19,15 @@ class Sfml {
         ~Sfml();
 
         void InitWindow(std::string name, int width, int height);
-        void Update(size_t type, int x, int y);
+        sf::Event Events(sf::Event event);
+        void Update(int id, size_t type, int x, int y);
         int Gameloop();
 
     protected:
     private:
         sf::RenderWindow _wn;
-        Draw _draw;
+        Entity _entity;
+        int _width;
+        int _height;
 
 };
