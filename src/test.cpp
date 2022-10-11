@@ -28,5 +28,6 @@ int main()
     test l;
 
     l.run();
+    l.launch_window();
     return 0;
 }

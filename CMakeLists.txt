@@ -22,7 +22,8 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 include_directories(include/) # includes directory (files to add)
 
 
-add_executable(server src/)  # cpp files to compil (files to add)
+add_executable(server src/test.cpp
+                      src/window.cpp)  # cpp files to compil (files to add)
 
 
 #target_link_libraries(${PROJECT_NAME} sfml)
@@ -49,7 +50,8 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 include_directories(include/) # includes directory
 
 
-add_executable(client src/)  # cpp files to compil
+add_executable(client src/test.cpp
+                      src/window.cpp)  # cpp files to compil
 
 
 #target_link_libraries(${PROJECT_NAME} sfml)
