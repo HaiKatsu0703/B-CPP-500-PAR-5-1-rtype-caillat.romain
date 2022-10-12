@@ -3,16 +3,20 @@ cmake_minimum_required(VERSION 3.16)
 set(SERVER r-type_server)
 project(${SERVER} LANGUAGES CXX)
 
+set(CLIENT r-type_client)
+project(${CLIENT} LANGUAGES CXX)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_SFML_FLAGS sfml-graphics sfml-window sfml-system sfml-audio)
 
 if (MSVC)
-   # warning level 4 and all warnings as errors
-   add_compile_options(/W4 /WX)
+# warning level 4 and all warnings as errors
+add_compile_options(/W4 /WX)
 else()
-   # lots of warnings and all warnings as errors
-   add_compile_options(-Wall -Wextra -pedantic -lsfml-graphics -lsfml-audio -lsfml-window -lsfml-system) # -Werror ajoute ce flag si tu veux ne plus jamais compiler
+# lots of warnings and all warnings as errors
+add_compile_options(-Wall -Wextra -pedantic) # "-Werror" ajoute ce flag si tu veux ne plus jamais compiler
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
@@ -20,45 +24,45 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 #-------------- install conan --------------
 
 if(NOT EXISTS "${CMAKE_BINARY_DIR}/conan.cmake")
-   message(STATUS "Downloading conan.cmake from https://github.com/conan-io/cmake-conan")
-   file(DOWNLOAD "https://raw.githubusercontent.com/conan-io/cmake-conan/master/conan.cmake"
-                  "${CMAKE_BINARY_DIR}/conan.cmake")
+message(STATUS "Downloading conan.cmake from https://github.com/conan-io/cmake-conan")
+file(DOWNLOAD "https://raw.githubusercontent.com/conan-io/cmake-conan/master/conan.cmake"
+"${CMAKE_BINARY_DIR}/conan.cmake")
 endif()
 
-#include(cmake/Findsfml.cmake)
+#-------------- SET SERVER FILES --------------
 
-#-------------- Install packages --------------
+set(SERVER_FILES
+   ./src/test.cpp
+   ./src/window.cpp
+   )
+
+set(SERVER_INC_FILES
+   ./include/
+   )
+
+#-------------- SET SERVER FILES --------------
+
+set(CLIENT_FILES
+   ./src/test.cpp
+   ./src/window.cpp
+   )
+
+set(CLIENT_INC_FILES
+   ./include/
+   )
 
 include(${CMAKE_BINARY_DIR}/conan.cmake)
 
-add_executable(${SERVER} src/test.cpp
-                      src/window.cpp)
-
-target_link_libraries(${PROJECT_NAME}
-                      ${CONAN_LIBS}
-                      )
-             
-target_include_directories(${SERVER} PUBLIC
-                      ${CONAN_INCLUDE_DIRS_SFML}
-                      ${SERVER_INCLUDE_PATH}
-                      )
-
-include_directories(include/) # includes directory (files to add)
-
 #-------------- Build the project --------------
+add_executable(${SERVER} ${SERVER_FILES})
+add_executable(${CLIENT} ${CLIENT_FILES})
 
-#include_directories(${SFML_INCLUDE_DIR})
+target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
+target_include_directories(${CLIENT} PRIVATE ${CLIENT_INC_FILES})
 
-#---------------------------------------------------------------------------------------------
-#target_link_libraries(${SERVER} sfml)
+target_link_libraries(${SERVER} ${CONAN_LIBS})
+target_link_libraries(${CLIENT} ${CONAN_LIBS})
 
-#project(client)
-#
-##include(cmake/Findsfml.cmake)
-#
-#include_directories(include/) # includes directory
-#
-#add_executable(client src/test.cpp
-#                      src/window.cpp)  # cpp files to compil
-#
-#target_link_libraries(${PROJECT_NAME} sfml)
+target_link_libraries(${PROJECT_NAME} ${CONAN_LIBS})
+target_link_libraries(${SERVER} ${CMAKE_SFML_FLAGS})
+target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS})
