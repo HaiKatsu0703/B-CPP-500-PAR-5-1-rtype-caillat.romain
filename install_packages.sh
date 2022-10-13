@@ -1,0 +1,9 @@
+sudo apt-get install -y libx11-dev 
+sudo apt-get install -y libgl1-mesa-dev
+sudo apt-get install -y libudev-dev
+sudo apt-get install -y libopenal-dev
+sudo apt-get install -y libvorbis-dev
+sudo apt-get install -y libsndfile1-dev
+sudo apt-get install -y libxcursor-dev
+sudo apt-get install -y libxrandr-dev
+sudo apt-get install -y libfreetype6-dev
