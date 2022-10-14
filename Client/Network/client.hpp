@@ -7,9 +7,8 @@
 
 #include <iostream>
 #include <boost/asio.hpp>
-#include <boost/array.hpp>
 #include <boost/bind/bind.hpp>
-#include "client_buffer.hpp"
+#include "../../Data/Data.hpp"
 
 using boost::asio::ip::udp;
 
@@ -19,11 +18,12 @@ class Client {
             const std::string& host,
             const std::string& port);
         ~Client();
+        void send(const dataFromClient &msg);
+        void read();
 
-        void send(const std::string& msg);
     private:
+        static void Shandler(const boost::system::error_code &error, std::size_t bytes_transferred);
         boost::asio::io_service &_io_service;
-        udp::socket _socket;
-        udp::endpoint _endpoint;
-        client_buffer _cbuff;
+        boost::asio::ip::udp::socket _socket{_io_service};
+        boost::asio::ip::udp::endpoint _endpoint;
 };

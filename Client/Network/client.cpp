@@ -7,6 +7,9 @@
 
 // -lboost_serialization
 
+#include <boost/archive/text_oarchive.hpp>
+#include <boost/archive/text_iarchive.hpp>
+
 #include "client.hpp"
 
 Client::Client(boost::asio::io_service &io_service, const std::string &host, const std::string &port
@@ -23,9 +26,23 @@ Client::~Client()
 	_socket.close();
 }
 
-void Client::send(const std::string &msg)
+void Client::Shandler(const boost::system::error_code &error, std::size_t bytes_transferred)
 {
-	_socket.send_to(boost::asio::buffer(msg, msg.size()), _endpoint);
+    std::cout << "ERROR\n";
+}
+
+void Client::send(const dataFromClient &msg)
+{
+	boost::asio::streambuf buf;
+	std::ostream os(&buf);
+	boost::archive::text_oarchive archive(os);
+	archive << msg;
+	_socket.async_send(buf.data(), Shandler);
+}
+
+void Client::read()
+{
+
 }
 
 Client create_client()
@@ -37,6 +54,9 @@ Client create_client()
 
 int main() {
 	Client client = create_client();
+	dataFromClient d;
+    d._isDead = false;
 
-	client.send("Hello, World!");
+
+	client.send(d);
 }
