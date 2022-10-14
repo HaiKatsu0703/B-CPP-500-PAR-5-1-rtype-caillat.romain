@@ -8,7 +8,6 @@
 CC			=	g++
 
 SRC			=	client/src/Main.cpp	\
-				client/src/MainClient.cpp	\
 				client/src/Sfml.cpp	\
 				client/src/Entity.cpp	\
 

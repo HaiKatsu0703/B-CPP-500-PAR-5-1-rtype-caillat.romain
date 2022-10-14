@@ -22,7 +22,6 @@ Sfml::~Sfml()
 
 void Sfml::Update(int id, size_t type, int x, int y)
 {
-    //_entity.UpdatePositions(id, type, x, y);
     _wn.draw(_entity.CreateEntity(id, type, x, y));
 }
 
@@ -36,16 +35,14 @@ int Sfml::Gameloop()
         while (_wn.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
                 break;
-            if (event.type == sf::Event::KeyPressed) {
-                if (event.key.code == sf::Keyboard::Up)
-                    y -= 10;
-                if (event.key.code == sf::Keyboard::Down)
-                    y += 10;
-                if (event.key.code == sf::Keyboard::Right)
-                    x -= 10;
-                if (event.key.code == sf::Keyboard::Left)
-                    x += 10;
-            }
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
+                y -= 10;
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
+                y += 10;
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+                x += 10;
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
+                x -= 10;
         }
         _wn.clear();
         //Update(0, 1, x, y);
@@ -53,4 +50,16 @@ int Sfml::Gameloop()
         _wn.display();
     }
     return 0;
+}
+
+void Sfml::SendToServe()
+{
+    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
+    //    dprintf(fd, "Client %d Up", id);
+    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
+    //    dprintf(fd, "Client %d Down", id);
+    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+    //    dprintf(fd, "Client %d Right", id);
+    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
+    //    dprintf(fd, "Client %d Left", id);
 }

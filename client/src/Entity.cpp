@@ -40,14 +40,6 @@ sf::RectangleShape Entity::CreateEntity(int id, int type, int x, int y)
 //    return _entity[id];
 //}
 
-//void Entity::AddNewEntity(int id, int type)
-//{
-//    sf::RectangleShape rec(sf::Vector2f(40, 20));
-//    rec.setFillColor(sf::Color());
-//    rec.setPosition(sf::Vector2f(100, 200));
-//    _entity.push_back(rec);
-//}
-
 //void Entity::UpdatePositions(int id, int type, int x, int y)
 //{
 //    size_t nb_id = id;
@@ -55,4 +47,12 @@ sf::RectangleShape Entity::CreateEntity(int id, int type, int x, int y)
 //        AddNewEntity(id, type);
 //    
 //    _entity[id].setPosition(sf::Vector2f(x, y));
+//}
+
+//void Entity::AddNewEntity(int id, int type)
+//{
+//    sf::RectangleShape rec(sf::Vector2f(40, 20));
+//    rec.setFillColor(sf::Color());
+//    rec.setPosition(sf::Vector2f(100, 200));
+//    _entity.push_back(rec);
 //}

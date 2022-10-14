@@ -21,12 +21,14 @@ class Sfml {
         void InitWindow(std::string name, int width, int height);
         sf::Event Events(sf::Event event);
         void Update(int id, size_t type, int x, int y);
+        void SendToServe();
         int Gameloop();
 
     protected:
     private:
         sf::RenderWindow _wn;
         Entity _entity;
+        int fd;
         int _width;
         int _height;
 
