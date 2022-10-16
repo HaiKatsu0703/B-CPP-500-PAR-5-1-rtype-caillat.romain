@@ -8,8 +8,8 @@ Welcome to our R-Type project. This is a network video game: It's an emblematic 
 
 ### LAUNCH OUR PROJECT
   ```sh
-        ./r-type_server -p port
-        ./r-type_client -p port
+        ./r-type_server -p port -a ip address
+        ./r-type_client -p port -a ip address
 ```
 > If not precise, the machine is set by default to localhost.
 
