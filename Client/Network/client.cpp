@@ -7,8 +7,8 @@
 
 // -lboost_serialization
 
-#include <boost/archive/text_oarchive.hpp>
-#include <boost/archive/text_iarchive.hpp>
+#include <boost/archive/binary_oarchive.hpp>
+#include <boost/archive/binary_iarchive.hpp>
 
 #include "client.hpp"
 
@@ -26,23 +26,36 @@ Client::~Client()
 	_socket.close();
 }
 
-void Client::Shandler(const boost::system::error_code &error, std::size_t bytes_transferred)
+void Client::Chandler(const boost::system::error_code &error, std::size_t bytes_transferred)
 {
-    std::cout << "ERROR\n";
+    if (error) {
+        std::cerr << "Error while handling the receive: " << error << std::endl;
+        return;
+    }
+    std::istringstream is(_ibuff);
+    boost::archive::binary_iarchive archive(is);
+    archive >> _current_server_data;
 }
 
 void Client::send(const dataFC &msg)
 {
-	boost::asio::streambuf buf;
-	std::ostream os(&buf);
-	boost::archive::text_oarchive archive(os);
+	std::ostringstream os;
+	boost::archive::binary_oarchive archive(os);
+
 	archive << msg;
-	_socket.async_send(buf.data(), Shandler);
+    _socket.send_to(boost::asio::buffer(os.str()), _endpoint);
 }
 
-void Client::read()
+void Client::receive()
 {
+	_ibuff.clear();
+	_current_server_data._type = -1;
+	_current_server_data._posx = -1;
+	_current_server_data._posy = -1;
+	_current_server_data._rectX = -1;
+	_current_server_data._rectY = -1;
 
+	_socket.async_receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint, boost::bind(&Client::Chandler, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 }
 
 Client create_client()

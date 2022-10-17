@@ -19,11 +19,13 @@ class Client {
             const std::string& port);
         ~Client();
         void send(const dataFC &msg);
-        void read();
+        void receive();
 
     private:
-        static void Shandler(const boost::system::error_code &error, std::size_t bytes_transferred);
+        void Chandler(const boost::system::error_code &error, std::size_t bytes_transferred);
         boost::asio::io_service &_io_service;
         boost::asio::ip::udp::socket _socket{_io_service};
         boost::asio::ip::udp::endpoint _endpoint;
+        dataFS _current_server_data;
+        std::string _ibuff;
 };
