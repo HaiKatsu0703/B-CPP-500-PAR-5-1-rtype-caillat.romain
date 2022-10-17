@@ -1,12 +1,18 @@
-#include "Server.hpp"
+#include "server.hpp"
 #include <thread>
 
 int main(int ac, char **av)
 {
-    // Server _server;
+    std::string addr;
+    std::string port;
+    std::vector<dataFC> data;
+    if (ac != 3)
+        return 84;
+    addr = av[1];
+    port = av[2];
+    Server _server(addr, port);
 
-    // std::thread r([&] {_server.Receiver();});
-    // r.join();
-    std::cout << "giga chad" << std::endl;
+    data = _server.getData();
+    std::cout << data[0]._pAction << std::endl;
     return 0;
 }

@@ -9,17 +9,17 @@ CC		=	g++
 
 NAME	=	server
 
-SRC		=	Server/server.cpp
+SRC		=	R_Server/server.cpp \
 
 OBJ		=	$(SRC:.cpp=.o)
 
-CPPFLAGS	=	-Wall -Wextra -I./Data/ 
+CPPFLAGS	=	-Wall -Wextra -I./Data/ -I./R_Server/
 
 CFLAGS 		=	-lpthread -lboost_serialization
 
 all:	$(NAME)
 $(NAME):	$(OBJ)
-	$(CC) -o $(NAME) $(OBJ) $(CFLAGS)
+	$(CC) -o $(NAME) $(OBJ) $(CFLAGS) 
 
 clean:
 	rm -rf $(NAME)

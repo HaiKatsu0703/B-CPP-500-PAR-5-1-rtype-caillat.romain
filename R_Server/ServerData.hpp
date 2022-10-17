@@ -5,39 +5,46 @@
 ** ServerData
 */
 
+#pragma once
+
+#define BOOST_BIND_NO_PLACEHOLDERS
+
 #include <iostream>
+#include <vector>
 #include <boost/asio.hpp>
 #include <boost/array.hpp>
-#include <boost/bind.hpp>
+#include <boost/bind/bind.hpp>
 #include <thread>
 #include <memory>
-
+#include <boost/archive/text_oarchive.hpp>
+#include <boost/archive/text_iarchive.hpp>
 #include "Data.hpp"
-#include "SpriteData.hpp"
 #include "BaseServer.hpp"
 
 class ServerData : public BaseServer {
     public:
         ServerData(const std::string& host, 
-                    const std::string& port) : _OStream(&_buf), BaseServer(_ioService, host, port) {};
-        void write(const struct SpriteData &s) {
-            _OStream << s._spriteType;
-            _OStream << s._spritePoxY;
-            _OStream << s._spritePosX;
-            
-            _OStream << s._spriteSheetX;
-            _OStream << s._spriteSheetY;
+                    const std::string& port) : BaseServer(_ioService, host, port) {};
+        void write(const struct dataFS &data) {
+            std::ostream os(&_sendBuf);
+            boost::archive::text_oarchive archive(os);
+            archive << data;
         };
+        std::vector<dataFC> getClientInfo() {
+            std::istream &is = read();
+            std::vector<dataFC> data;
+            int i = 0;
+            while (is) {
+                boost::archive::text_iarchive archive(is);
+                archive >> data[i];
+            }
+            return data;
+        }
         void sendData() {
-            std::string a = "toto";
-            send(/*_buf*/a);
+            send(_sendBuf);
         }
-        boost::asio::streambuf &getBuffer() {
-            return _buf;
-        }
-    
+        ~ServerData() {};
     private:
         boost::asio::io_service _ioService;
-        std::ostream _OStream;
-        boost::asio::streambuf _buf;
+        boost::asio::streambuf _sendBuf;
 };

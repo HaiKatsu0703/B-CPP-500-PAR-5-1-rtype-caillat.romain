@@ -5,25 +5,25 @@
 #include <memory>
 #include <vector>
 #include "ServerData.hpp"
-#include "SpriteData.hpp"
+#include "Data.hpp"
 
 class Server {
     public:
     Server(const std::string &address, const std::string &port) : _serverData(address, port) {
 
     };
-    void sendVector() {
-        for (int i = 0; i < _spriteVector.size(); i++) {
-            _serverData.write(_spriteVector[i]);
-            _serverData.sendData();
-        }
+    ~Server() {
+        
+    };
+    void sendData(const std::vector<dataFS> &data) {
+        for (int i = 0; i < data.size(); i++)
+            _serverData.write(data[i]);
+        _serverData.sendData();
     }
-    std::pair<int, int> getActions() {
-        _serverData.read();
-        return {0, 0};
+    std::vector<dataFC> getData() {
+        std::vector<dataFC> d = _serverData.getClientInfo();
+        return d;
     }
-    ~Server();
     private:
-        std::vector<SpriteData> _spriteVector;
         ServerData _serverData;
 };
