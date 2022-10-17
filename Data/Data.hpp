@@ -21,4 +21,9 @@ struct dataFS {
 struct dataFC {
     int _pAction;
     int _pDirection;
+    template<typename Archive>
+    void serialize(Archive &ar, unsigned int version) {
+        ar &_pAction;
+        ar &_pDirection;
+    };
 };
