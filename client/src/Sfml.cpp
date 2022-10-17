@@ -28,6 +28,15 @@ void Sfml::Update(int id, size_t type, int x, int y)
 int Sfml::Gameloop()
 {
     sf::Event event;
+    //sf::Text text;
+    //sf::Font font;
+//
+    //font.loadFromFile("client/assets/arial.ttf");
+    //text.setString("Hello world");
+    //text.setCharacterSize(24);
+    //text.setColor(sf::Color::Red);
+    //text.setStyle(sf::Text::Bold | sf::Text::Underlined);
+    //text.setPosition(sf::Vector2f(500, 500));
     int x = 100;
     int y = 100;
 
@@ -46,7 +55,8 @@ int Sfml::Gameloop()
         }
         _wn.clear();
         //Update(0, 1, x, y);
-        _wn.draw(_entity.CreateEntity(0, 1, x, y));
+        //_wn.draw(_entity.CreateEntity(0, 1, x, y));
+        //_wn.draw(text);
         _wn.display();
     }
     return 0;
