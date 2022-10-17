@@ -31,7 +31,7 @@ void Client::Shandler(const boost::system::error_code &error, std::size_t bytes_
     std::cout << "ERROR\n";
 }
 
-void Client::send(const dataFromClient &msg)
+void Client::send(const dataFC &msg)
 {
 	boost::asio::streambuf buf;
 	std::ostream os(&buf);
@@ -53,10 +53,11 @@ Client create_client()
 }
 
 int main() {
-	Client client = create_client();
-	dataFromClient d;
-    d._isDead = false;
+	boost::asio::io_service io_service;
+	Client client(io_service, "localhost", "4000");
 
+	dataFC d;
+	d._pDirection = 1;
 
 	client.send(d);
 }

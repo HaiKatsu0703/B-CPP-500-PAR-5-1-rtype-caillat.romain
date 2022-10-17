@@ -9,13 +9,13 @@ CC		=	g++
 
 NAME	=	r-type_client
 
-SRC		=	Client/client.cpp
+SRC		=	Client/Network/client.cpp
 
 OBJ		=	$(SRC:.cpp=.o)
 
 CPPFLAGS	=	-Wall -Wextra
 
-CFLAGS 		=	-lpthread
+CFLAGS 		=	-lpthread -lboost_serialization
 
 all:	$(NAME)
 $(NAME):	$(OBJ)

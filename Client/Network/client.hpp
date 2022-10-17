@@ -18,7 +18,7 @@ class Client {
             const std::string& host,
             const std::string& port);
         ~Client();
-        void send(const dataFromClient &msg);
+        void send(const dataFC &msg);
         void read();
 
     private:
