@@ -9,7 +9,8 @@ CC		=	g++
 
 NAME	=	server
 
-SRC		=	R_Server/server.cpp \
+SRC		=	F_Server/server.cpp \
+			F_Server/main.cpp
 
 OBJ		=	$(SRC:.cpp=.o)
 

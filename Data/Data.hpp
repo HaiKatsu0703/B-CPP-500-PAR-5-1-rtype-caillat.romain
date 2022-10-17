@@ -9,7 +9,7 @@ struct dataFS {
     int _rectX;
     int _rectY;
     template<typename Archive>
-    void serialize(Archive &ar, unsigned int version) {
+    void serialize(Archive &ar, unsigned int __attribute__ ((unused))version) {
         ar &_type;
         ar &_posx;
         ar &_posy;
@@ -25,5 +25,6 @@ struct dataFC {
     void serialize(Archive &ar, unsigned int version) {
         ar &_pAction;
         ar &_pDirection;
+        uint i = version;
     };
 };
