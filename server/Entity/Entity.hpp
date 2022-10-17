@@ -26,6 +26,7 @@ class EntitySystem {
 
         std::vector<int> GetPos(const size_t &id) const;
         Type GetType(const size_t &id) const;
+        std::vector<std::shared_ptr<Entity>> GetList() const;
 
         void SetPos(const size_t &id, std::vector<int> pos);
     private:

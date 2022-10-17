@@ -34,6 +34,11 @@ Type Entity::GetType() const
     return _type;
 }
 
+std::vector<std::shared_ptr<Entity>> EntitySystem::GetList() const
+{
+    return _listentity;
+}
+
 void Entity::SetPos(std::vector<int> pos)
 {
     _pos = pos;
