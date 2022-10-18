@@ -7,11 +7,7 @@
 
 #include "HitBox.hpp"
 
-void HitBox::run(EntitySystem entitysystem)
-{
-}
-
-void HitBox::CheckCollision(EntitySystem entitysystem)
+void HitBoxSystem::run(EntitySystem entitysystem)
 {
     for (int i = 0; i != entitysystem.GetList().size(); i++)
     {
@@ -32,7 +28,7 @@ void HitBox::CheckCollision(EntitySystem entitysystem)
     }
 }
 
-std::vector<int> HitBox::GetSizeEntity(Type type_entity)
+std::vector<int> HitBoxSystem::GetSizeEntity(Type type_entity)
 {
     for (auto i : _list_size_entity)
     {

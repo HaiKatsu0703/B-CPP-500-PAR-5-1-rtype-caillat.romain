@@ -8,17 +8,17 @@
 #pragma once
 
 #include "Entity.hpp"
+#include "ISystem.hpp"
 
 #include <map>
 #include <vector>
 
-class HitBox {
+class HitBoxSystem : public ISystem {
     public:
         void run(EntitySystem entitysystem);
 
     private:
         void FileEntityListSize();
-        void CheckCollision(EntitySystem entitysystem);
         std::vector<int> GetSizeEntity(Type type_entity);
         std::map<Type, std::vector<int>> _list_size_entity;
 };

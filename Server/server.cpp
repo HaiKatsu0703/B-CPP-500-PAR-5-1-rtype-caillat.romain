@@ -25,34 +25,49 @@ Server::~Server()
     _socket.close();
 }
 
-void Server::sendDataToClient(const std::vector<dataFS> &_data)
+void Server::sHandlerSnd(const boost::system::error_code &err, std::size_t bytes_transferred)
 {
-    std::ostringstream os;
-    boost::archive::binary_oarchive archive(os);
-    for (std::size_t i = 0; i < _data.size(); i++) {
-        archive << _data[i];
-    }
-    _socket.send_to(boost::asio::buffer(os.str()), _remoteEndpoint);
-}
-void Server::sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred)
-{
-    std::cout << "bytes " << bytes_transferred << " buff = " << _currentBuff << std::endl; 
+    std::cout << "Bytes sent: " << bytes_transferred << std::endl;
     if (err) {
         std::cerr << "Error while handling the receive: " << err.message() << std::endl;
         return;
     }
-    /*std::istringstream is(_currentBuff);
+}
+
+void Server::sendDataToClient(const std::vector<dataFS> &_data)
+{
+    std::ostringstream os;
+    boost::archive::binary_oarchive archive(os);
+    archive << static_cast<int>(_data.size());
+    for (std::size_t i = 0; i < _data.size(); i++) {
+        archive << _data[i];
+    }
+    _socket.async_send_to(boost::asio::buffer(os.str()), 
+    _remoteEndpoint,
+    boost::bind(&Server::sHandlerSnd,
+        this,
+        boost::asio::placeholders::error,
+        boost::asio::placeholders::bytes_transferred));;
+}
+void Server::sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred)
+{
+    std::cout << "bytes " << bytes_transferred << std::endl; 
+    if (err) {
+        std::cerr << "Error while handling the receive: " << err.message() << std::endl;
+        return;
+    }
+    std::string data(recv_buffer.begin(), recv_buffer.end());
+    std::stringstream is(data);
     boost::archive::binary_iarchive archive(is);
-    archive >> _currentCLientData;*/
+    archive >> _currentCLientData;
 }
 
 void Server::receiveDataFromClient()
 {
-    _currentBuff.clear();
     _currentCLientData._pAction = -1;
     _currentCLientData._pDirection = -1;
     std::cout << "Prepare to receive" << std::endl;
-    _socket.async_receive_from(boost::asio::buffer(_currentBuff, 270),
+    _socket.async_receive_from(boost::asio::buffer(recv_buffer),
     _remoteEndpoint,
     boost::bind(&Server::sHandlerRcv,
         this,
@@ -62,6 +77,6 @@ void Server::receiveDataFromClient()
 
 dataFC &Server::getDataFromClient()
 {
-    receiveDataFromClient();    
+    receiveDataFromClient();
     return _currentCLientData;
 }

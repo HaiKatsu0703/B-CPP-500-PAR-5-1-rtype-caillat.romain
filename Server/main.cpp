@@ -16,16 +16,23 @@ int main(int ac, char **av)
     }
     boost::asio::io_service io_service;
     Server _server(atoi(av[2]), av[1], io_service);
-    
-    int i = 0;
-    dataFC tmp;
-    tmp._pAction = -1;
-    tmp._pDirection = -1;
-    //while (i == 0) {
-        tmp = _server.getDataFromClient();
-        //if (tmp._pAction != -1)
-            //i++;
-    //}
+    std::vector<dataFS> _data;
+    // dataFS _d1;
+    // dataFS _d2;
+    // _d1._posx = 2;
+    // _d1._posy = 3;
+    // _d1._rectX = 4;
+    // _d1._rectY = 21;
+    // _d1._type = 666;
+    // _d2._posx = 2;
+    // _d2._posy = 3;
+    // _d2._rectX = 4;
+    // _d2._rectY = 21;
+    // _d2._type = 666;
+    // _data.push_back(_d1);
+    // _data.push_back(_d2);
+    _server.getDataFromClient();
+    // _server.sendDataToClient(_data);
     io_service.run();
     std::cout << "success\n";
     return 0;

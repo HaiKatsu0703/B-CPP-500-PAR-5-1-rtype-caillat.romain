@@ -9,6 +9,7 @@
 
 #include <iostream>
 #include <vector>
+#include <boost/array.hpp>
 #include <boost/asio.hpp>
 #include <boost/archive/binary_oarchive.hpp>
 #include <boost/archive/binary_iarchive.hpp>
@@ -28,10 +29,11 @@ class Server {
         dataFC _currentCLientData;        
         boost::asio::io_service &_io_service;
         std::string _ipAddr;
+        boost::array<char, 1024> recv_buffer;
         boost::asio::ip::udp::endpoint _remoteEndpoint;
         boost::asio::ip::udp::socket _socket;
 
         int _port;
-        std::string _currentBuff;
+        char _currentBuff[257];
 
 };

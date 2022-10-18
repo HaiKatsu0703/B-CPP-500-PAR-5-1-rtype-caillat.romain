@@ -17,10 +17,11 @@ int main(int ac, char **av)
     }
 	Client client(io_service, av[1], av[2]);
 	dataFC d;
-	d._pDirection = 1;
-	d._pAction = 1;
+	d._pDirection = 999;
+	d._pAction = 999;
 
-	data.push_back(d);
-	client.send(data);
+	client.send(d);
+	client.receive();
 	io_service.run();
+
 }
