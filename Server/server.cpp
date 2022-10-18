@@ -60,22 +60,6 @@ void Server::sHandlerRcv(const boost::system::error_code &err, std::size_t bytes
     std::stringstream is(data);
     boost::archive::binary_iarchive archive(is);
     archive >> _currentCLientData;
-    std::vector<dataFS> _data;
-    dataFS _d1;
-    dataFS _d2;
-    _d1._posx = 2;
-    _d1._posy = 3;
-    _d1._rectX = 4;
-    _d1._rectY = 21;
-    _d1._type = 666;
-    _d2._posx = 2;
-    _d2._posy = 3;
-    _d2._rectX = 4;
-    _d2._rectY = 21;
-    _d2._type = 666;
-    _data.push_back(_d1);
-    _data.push_back(_d2);
-    sendDataToClient(_data);
 }
 
 void Server::receiveDataFromClient()
@@ -93,6 +77,6 @@ void Server::receiveDataFromClient()
 
 dataFC &Server::getDataFromClient()
 {
-    receiveDataFromClient();    
+    receiveDataFromClient();
     return _currentCLientData;
 }
