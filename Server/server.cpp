@@ -66,7 +66,7 @@ void Server::receiveDataFromClient()
 {
     _currentCLientData._pAction = -1;
     _currentCLientData._pDirection = -1;
-    std::cout << "Prepare to receive" << std::endl;
+    //std::cout << "Prepare to receive" << std::endl;
     _socket.async_receive_from(boost::asio::buffer(recv_buffer),
     _remoteEndpoint,
     boost::bind(&Server::sHandlerRcv,
