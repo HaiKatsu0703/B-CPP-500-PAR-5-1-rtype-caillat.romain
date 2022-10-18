@@ -8,8 +8,9 @@
 #pragma once
 
 #include "Entity.hpp"
+#include "ISystem.hpp"
 
-struct ShootSystem {
+struct ShootSystem : public ISystem {
     public:
         void run(EntitySystem entitysystem);
 };
