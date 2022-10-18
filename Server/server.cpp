@@ -33,7 +33,7 @@ void Server::sendDataToClient(const std::vector<dataFS> &_data)
 void Server::sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred)
 {
     if (err) {
-        std::cerr << "Error while handling the receive: " << err << std::endl;
+        std::cerr << "Error while handling the receive: " << err.message() << std::endl;
         return;
     }
     std::istringstream is(_currentBuff);

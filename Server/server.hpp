@@ -19,12 +19,12 @@ class Server {
         Server(const int &port, const std::string &ip);
         ~Server();
         void sendDataToClient(const std::vector<dataFS> &_data);
-        void receiveDataFromClient();
         dataFC &getDataFromClient();
-        void sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred);
-        void sHandlerSnd(const boost::system::error_code &err, std::size_t bytes_transferred);
 
     private:
+        void sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred);
+        void sHandlerSnd(const boost::system::error_code &err, std::size_t bytes_transferred);
+        void receiveDataFromClient();
         dataFC _currentCLientData;
         const std::string _ipAddr;
         std::string _currentBuff;
