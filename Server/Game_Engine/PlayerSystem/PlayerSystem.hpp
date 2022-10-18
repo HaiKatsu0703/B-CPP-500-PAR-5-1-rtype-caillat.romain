@@ -8,6 +8,7 @@
 #pragma once
 
 #include "Entity.hpp"
+#include "ISystem.hpp"
 #include <map>
 
 enum Action {
@@ -16,10 +17,12 @@ enum Action {
     Shoot
 };
 
-class PlayerSystem {
+class PlayerSystem : public ISystem {
     public:
-        void run(EntitySystem entitysystem, std::map<Action, int> queue_action);
+        // void run(EntitySystem entitysystem, std::map<Action, int> queue_action);
+        void PlayerSystem::run(EntitySystem entitysystem, int action, int direction);
     private:
-        void MovePos(size_t id, EntitySystem entitysystem, int y_pos);
+        void MovePosY(size_t id, EntitySystem entitysystem, int y_pos);
+        void MovePosX(size_t id, EntitySystem entitysystem, int x_pos);
         void Shoot(size_t id, EntitySystem entitysystem);
 };

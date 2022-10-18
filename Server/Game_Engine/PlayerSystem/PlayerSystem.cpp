@@ -7,26 +7,53 @@
 
 #include "PlayerSystem.hpp"
 
-void PlayerSystem::run(EntitySystem entitysystem, std::map<Action, int> queue_action)
+// void PlayerSystem::run(EntitySystem entitysystem, std::map<Action, int> queue_action)
+// {
+//     for (auto i : queue_action)
+//     {
+//         if (i.first == Action::MoveUp)
+//         {
+//             MovePos(i.second, entitysystem, -1);
+//         }
+//         if (i.first == Action::MoveDown)
+//         {
+//             MovePos(i.second, entitysystem, +1);
+//         }
+//         if (i.first == Action::Shoot)
+//         {
+//             Shoot(i.second, entitysystem);
+//         }
+//     }
+// }
+
+void PlayerSystem::run(EntitySystem entitysystem, int action, int direction)
 {
-    for (auto i : queue_action)
+    if (action == 1)
     {
-        if (i.first == Action::MoveUp)
-            {
-                MovePos(i.second, entitysystem, -1);
-            }
-        if (i.first == Action::MoveDown)
-            {
-                MovePos(i.second, entitysystem, +1);
-            }
-        if (i.first == Action::Shoot)
-            {
-                Shoot(i.second, entitysystem);
-            }
+        switch(direction)
+        {
+            case 1:
+                MovePosY(0, entitysystem, -1);
+                break;
+            case 2:
+                MovePosY(0, entitysystem, 1);
+                break;
+            case 3:
+                MovePosX(0, entitysystem, -1);
+                break;
+            case 4:
+                MovePosX(0, entitysystem, 1);
+                break;
+        }
+        
+    }
+    if (action == 2)
+    {
+        Shoot(0, entitysystem);
     }
 }
 
-void PlayerSystem::MovePos(size_t id, EntitySystem entitysystem, int y_pos)
+void PlayerSystem::MovePosY(size_t id, EntitySystem entitysystem, int y_pos)
 {
     std::vector<int> Pos = entitysystem.GetPos(id);
     Pos[1] += y_pos;
