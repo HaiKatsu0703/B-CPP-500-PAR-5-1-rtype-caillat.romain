@@ -19,8 +19,8 @@ enum Type {
 
 class EntitySystem {
     public:
-        // EntitySystem();
-        // ~EntitySystem();
+        EntitySystem();
+        ~EntitySystem();
         void AddEntity(Type type, std::vector<int> pos);
         void DeleteEntity(const size_t &id);
 

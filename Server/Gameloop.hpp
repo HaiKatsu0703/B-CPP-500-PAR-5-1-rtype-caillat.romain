@@ -1,0 +1,30 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-PAR-5-1-rtype-caillat.romain
+** File description:
+** Gameloop
+*/
+
+#pragma once
+
+#include "server.hpp"
+#include "Data.hpp"
+#include "Entity.hpp"
+#include "PlayerSystem.hpp"
+
+class Gameloop {
+    public:
+        Gameloop(const int &port, const std::string &ip);
+        ~Gameloop();
+        std::vector<dataFS> convert(const std::vector<std::shared_ptr<Entity>> &vecT);
+        void run();
+
+    protected:
+    private:
+        boost::asio::io_service _io_service;
+        Server _server;
+        EntitySystem _entitysystem;
+        PlayerSystem _playersystem;
+        
+        
+};
