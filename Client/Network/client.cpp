@@ -28,14 +28,24 @@ Client::~Client()
 
 void Client::ChandlerReceive(const boost::system::error_code &error, std::size_t bytes_transferred)
 {
-	bytes_transferred++;
+	std::cout << bytes_transferred << std::endl;
     if (error) {
         std::cerr << "Error while handling the receive: " << error << std::endl;
         return;
     }
-    std::istringstream is(_ibuff);
+	std::string data(_ibuff.begin(), _ibuff.end());
+    std::istringstream is(data);
     boost::archive::binary_iarchive archive(is);
-    archive >> _current_server_data;
+
+    //archive >> _current_server_data;
+	int len = 0;
+	archive >> len;
+	for (int i = 0; i != len; i++) {
+		dataFS tmp;
+		archive >> tmp;
+		_current_server_data.push_back(tmp);
+	}
+	std::cout << "TEST" << _current_server_data[0]._type << std::endl;
 }
 
 void Client::ChandlerSend(const boost::system::error_code &error, std::size_t bytes_transferred)
@@ -48,25 +58,17 @@ void Client::ChandlerSend(const boost::system::error_code &error, std::size_t by
     }
 }
 
-void Client::send(const std::vector<dataFC> &msg)
+void Client::send(const dataFC &msg)
 {
 	std::ostringstream os;
 	boost::archive::binary_oarchive archive(os);
 
-	for (auto i : msg)
-		archive << i;
-    _socket.async_send_to(boost::asio::buffer("TEST"), _endpoint, boost::bind(&Client::ChandlerSend, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
+	archive << msg;
+    _socket.async_send_to(boost::asio::buffer(os.str()), _endpoint, boost::bind(&Client::ChandlerSend, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 	std::cout << "here" << std::endl;
 }
 
 void Client::receive()
 {
-	_ibuff.clear();
-	_current_server_data._type = -1;
-	_current_server_data._posx = -1;
-	_current_server_data._posy = -1;
-	_current_server_data._rectX = -1;
-	_current_server_data._rectY = -1;
-
 	_socket.async_receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint, boost::bind(&Client::ChandlerReceive, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 }

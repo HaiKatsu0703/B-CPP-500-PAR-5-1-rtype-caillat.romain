@@ -20,7 +20,8 @@ int main(int ac, char **av)
 	d._pDirection = 1;
 	d._pAction = 1;
 
-	data.push_back(d);
-	client.send(data);
+	client.send(d);
+	client.receive();
 	io_service.run();
+
 }
