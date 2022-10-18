@@ -11,7 +11,7 @@ void ShootSystem::run(EntitySystem entitysystem)
 {
     for (int i = 0; i != entitysystem.GetList().size(); i++)
     {
-        if (entitysystem.GetList()[i].get()->GetType() == Type::Shoot)
+        if (entitysystem.GetList()[i].get()->GetType() == Type::shoot)
         {
             std::vector<int> pos = entitysystem.GetList()[i].get()->GetPos();
             pos[0] += 1;

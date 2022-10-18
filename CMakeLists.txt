@@ -17,6 +17,10 @@ FetchContent_Declare(SFML
                      GIT_TAG 2f11710abc5aa478503a7ff3f9e654bd2078ebab)
 FetchContent_MakeAvailable(SFML)
 
+#FetchContent_Declare(BOOST
+#                     GIT_REPOSITORY https://github.com/boostorg/boost) #https://github.com/boostorg/asio
+#FetchContent_MakeAvailable(BOOST)
+
 #find_package(sfml REQUIRED)
 #find_package(boost REQUIRED)
 
@@ -84,29 +88,43 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 #   #message("CMAKE_CURRENT_BINARY_DIR is ${CMAKE_BINARY_DIR}")
 #endif()
 
+#-------------- SET CLIENT FILES --------------
+
+set(CLIENT_FILES
+   ./Client/main.cpp
+   ./Client/Graphical_manager/src/Entity.cpp
+   ./Client/Graphical_manager/src/Sfml.cpp
+   ./Client/Network/client.cpp
+)
+
+set(CLIENT_INC_FILES
+   ./Data/
+   ./Client/Graphical_manager/include/
+   ./Client/Network/
+   )
+
 #-------------- SET SERVER FILES --------------
 
 set(SERVER_FILES
-   ./src/test.cpp
-   ./src/window.cpp
+   ./Server/Gameloop.cpp
+   ./Server/main.cpp
+   ./Server/server.cpp
+   ./Server/Game_Engine/Entity/Entity.cpp
+   #./Server/Game_Engine/HitBox/HitBox.cpp
+   ./Server/Game_Engine/PlayerSystem/PlayerSystem.cpp
+   #./Server/Game_Engine/ShootSystem/ShootSystem.cpp
+
    )
 
 set(SERVER_INC_FILES
-   ./include/
+   ./Server/
+   ./Data/
+   ./Server/Game_Engine/Entity/
+   #./Server/Game_Engine/HitBox/
+   ./Server/Game_Engine/PlayerSystem/
+   #./Server/Game_Engine/ShootSystem/
+   ./Server/Game_Engine/
    )
-
-#-------------- SET SERVER FILES --------------
-
-set(CLIENT_FILES
-   ./src/test.cpp
-   ./src/window.cpp
-   )
-
-set(CLIENT_INC_FILES
-   ./include/
-   )
-
-#include(${CMAKE_BINARY_DIR}/conan.cmake)
 
 #-------------- Build the project --------------
 add_executable(${SERVER} ${SERVER_FILES})
@@ -118,5 +136,7 @@ target_include_directories(${CLIENT} PRIVATE ${CLIENT_INC_FILES})
 #target_link_libraries(${SERVER} ${CONAN_LIBS})
 #target_link_libraries(${CLIENT} ${CONAN_LIBS})
 
-target_link_libraries(${SERVER} ${CMAKE_SFML_FLAGS})
 target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS})
+
+#target_link_libraries(${SERVER} ${BOOST_FLAGS})
+#target_link_libraries(${SERVER} ${BOOST_FLAGS})
