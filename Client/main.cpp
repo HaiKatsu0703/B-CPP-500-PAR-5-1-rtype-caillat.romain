@@ -1,0 +1,21 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-PAR-5-1-rtype-caillat.romain
+** File description:
+** main
+*/
+
+#include "Network/client.hpp"
+
+int main(int ac, char **av)
+{
+	boost::asio::io_service io_service;
+
+    if (ac != 2) {
+        return 84;
+    }
+	Client client(io_service, av[1], av[2]);
+	dataFC d;
+	d._pDirection = 1;
+	client.send(d);
+}
