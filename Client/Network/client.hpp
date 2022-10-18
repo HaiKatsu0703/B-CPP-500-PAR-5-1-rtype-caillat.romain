@@ -22,7 +22,8 @@ class Client {
         void get_current_data();
 
     private:
-        void Chandler(const boost::system::error_code &error, std::size_t bytes_transferred);
+        void ChandlerReceive(const boost::system::error_code &error, std::size_t bytes_transferred);
+        void ChandlerSend(const boost::system::error_code &error, std::size_t bytes_transferred);
         boost::asio::io_service &_io_service;
         boost::asio::ip::udp::socket _socket{_io_service};
         boost::asio::ip::udp::endpoint _endpoint;
