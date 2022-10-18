@@ -14,23 +14,7 @@
 enum Type {
     Player,
     Ia,
-    Shoot,
-};
-
-class EntitySystem {
-    public:
-        EntitySystem();
-        ~EntitySystem();
-        void AddEntity(Type type, std::vector<int> pos);
-        void DeleteEntity(const size_t &id);
-
-        std::vector<int> GetPos(const size_t &id) const;
-        Type GetType(const size_t &id) const;
-        std::vector<std::shared_ptr<Entity>> GetList() const;
-
-        void SetPos(const size_t &id, std::vector<int> pos);
-    private:
-        std::vector<std::shared_ptr<Entity>> _listentity;
+    shoot,
 };
 
 class Entity {
@@ -47,4 +31,20 @@ class Entity {
         size_t _id;
         std::vector<int> _pos;
         Type _type;
+};
+
+class EntitySystem {
+    public:
+        EntitySystem() {};
+        ~EntitySystem() {};
+        void AddEntity(Type type, std::vector<int> pos);
+        void DeleteEntity(const size_t &id);
+
+        std::vector<int> GetPos(const size_t &id) const;
+        Type GetType(const size_t &id) const;
+        std::vector<std::shared_ptr<Entity>> GetList() const;
+
+        void SetPos(const size_t &id, std::vector<int> pos);
+    private:
+        std::vector<std::shared_ptr<Entity>> _listentity;
 };
