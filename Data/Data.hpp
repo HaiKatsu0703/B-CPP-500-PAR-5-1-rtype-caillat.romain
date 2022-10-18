@@ -15,6 +15,7 @@ struct dataFS {
         ar &_posy;
         ar &_rectX;
         ar &_rectY;
+        version++;
     };
 };
 
@@ -25,6 +26,6 @@ struct dataFC {
     void serialize(Archive &ar, unsigned int version) {
         ar &_pAction;
         ar &_pDirection;
-        int i = version;
+        version++;
     };
 };

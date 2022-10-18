@@ -9,7 +9,8 @@ CC		=	g++
 
 NAME	=	r-type_client
 
-SRC		=	Client/Network/client.cpp
+SRC		=	Client/Network/client.cpp	\
+			Client/main.cpp
 
 OBJ		=	$(SRC:.cpp=.o)
 

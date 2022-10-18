@@ -28,6 +28,7 @@ Client::~Client()
 
 void Client::Chandler(const boost::system::error_code &error, std::size_t bytes_transferred)
 {
+	bytes_transferred++;
     if (error) {
         std::cerr << "Error while handling the receive: " << error << std::endl;
         return;
@@ -63,14 +64,4 @@ Client create_client()
 	boost::asio::io_service io_service;
 
 	return Client(io_service, "localhost", "4000");
-}
-
-int main() {
-	boost::asio::io_service io_service;
-	Client client(io_service, "localhost", "4000");
-
-	dataFC d;
-	d._pDirection = 1;
-
-	client.send(d);
 }

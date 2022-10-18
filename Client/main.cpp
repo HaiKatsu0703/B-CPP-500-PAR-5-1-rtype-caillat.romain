@@ -7,8 +7,15 @@
 
 #include "Network/client.hpp"
 
-int main()
+int main(int ac, char **av)
 {
-    Client client();
+	boost::asio::io_service io_service;
 
+    if (ac != 2) {
+        return 84;
+    }
+	Client client(io_service, av[1], av[2]);
+	dataFC d;
+	d._pDirection = 1;
+	client.send(d);
 }
