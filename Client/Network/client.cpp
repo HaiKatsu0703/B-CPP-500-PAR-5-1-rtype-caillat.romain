@@ -13,11 +13,11 @@
 #include "client.hpp"
 
 Client::Client(boost::asio::io_service &io_service, const std::string &host, const std::string &port
-            ) : _io_service(io_service), _socket(io_service, udp::endpoint(udp::v4(), 0))
+            ) : _io_service(io_service), _socket(io_service, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), 0))
 {
-	udp::resolver resolver(_io_service);
-	udp::resolver::query query(udp::v4(), host, port);
-	udp::resolver::iterator iter = resolver.resolve(query);
+	boost::asio::ip::udp::resolver resolver(_io_service);
+	boost::asio::ip::udp::resolver::query query(boost::asio::ip::udp::v4(), host, port);
+	boost::asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
 	_endpoint = *iter;
 }
 
@@ -38,12 +38,13 @@ void Client::Chandler(const boost::system::error_code &error, std::size_t bytes_
     archive >> _current_server_data;
 }
 
-void Client::send(const dataFC &msg)
+void Client::send(const std::vector<dataFC> &msg)
 {
 	std::ostringstream os;
 	boost::archive::binary_oarchive archive(os);
 
-	archive << msg;
+	for (auto i : msg)
+		archive << i;
     _socket.send_to(boost::asio::buffer(os.str()), _endpoint);
 }
 
@@ -57,11 +58,4 @@ void Client::receive()
 	_current_server_data._rectY = -1;
 
 	_socket.async_receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint, boost::bind(&Client::Chandler, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
-}
-
-Client create_client()
-{
-	boost::asio::io_service io_service;
-
-	return Client(io_service, "localhost", "4000");
 }
