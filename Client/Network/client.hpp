@@ -20,7 +20,7 @@ class Client {
         ~Client();
         void send(const dataFC &msg);
         void receive();
-        void get_current_data();
+        std::vector<dataFS> get_current_data();
 
     private:
         void ChandlerReceive(const boost::system::error_code &error, std::size_t bytes_transferred);

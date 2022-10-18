@@ -45,14 +45,11 @@ void Client::ChandlerReceive(const boost::system::error_code &error, std::size_t
 		archive >> tmp;
 		_current_server_data.push_back(tmp);
 	}
-	std::cout << "TEST" << _current_server_data[0]._type << std::endl;
 }
 
 void Client::ChandlerSend(const boost::system::error_code &error, std::size_t bytes_transferred)
 {
-	std::cout << bytes_transferred << std::endl;
 	if (error) {
-		std::cout << "ERROROROROROR" << std::endl;
         std::cerr << "Error while handling the receive: " << error << std::endl;
         return;
     }
@@ -65,10 +62,14 @@ void Client::send(const dataFC &msg)
 
 	archive << msg;
     _socket.async_send_to(boost::asio::buffer(os.str()), _endpoint, boost::bind(&Client::ChandlerSend, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
-	std::cout << "here" << std::endl;
 }
 
 void Client::receive()
 {
 	_socket.async_receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint, boost::bind(&Client::ChandlerReceive, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
+}
+
+std::vector<dataFS> Client::get_current_data()
+{
+	return _current_server_data;
 }
