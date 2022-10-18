@@ -26,7 +26,7 @@
 //     }
 // }
 
-void PlayerSystem::run(EntitySystem entitysystem, int action, int direction)
+void PlayerSystem::run(EntitySystem &entitysystem, int action, int direction)
 {
     if (action == 1)
     {
@@ -44,6 +44,8 @@ void PlayerSystem::run(EntitySystem entitysystem, int action, int direction)
             case 4:
                 MovePosX(0, entitysystem, 1);
                 break;
+            default:
+                break;
         }
         
     }
@@ -53,16 +55,23 @@ void PlayerSystem::run(EntitySystem entitysystem, int action, int direction)
     }
 }
 
-void PlayerSystem::MovePosY(size_t id, EntitySystem entitysystem, int y_pos)
+void PlayerSystem::MovePosY(size_t id, EntitySystem &entitysystem, int y_pos)
 {
     std::vector<int> Pos = entitysystem.GetPos(id);
     Pos[1] += y_pos;
     entitysystem.SetPos(id, Pos);
 }
 
-void PlayerSystem::Shoot(size_t id, EntitySystem entitysystem)
+void PlayerSystem::MovePosX(size_t id, EntitySystem &entitysystem, int x_pos)
+{
+    std::vector<int> Pos = entitysystem.GetPos(id);
+    Pos[0] += x_pos;
+    entitysystem.SetPos(id, Pos);
+}
+
+void PlayerSystem::Shoot(size_t id, EntitySystem &entitysystem)
 {
     std::vector<int> Pos = entitysystem.GetPos(id);
     Pos[0] += 1;
-    entitysystem.AddEntity(Type::Shoot, Pos);
+    entitysystem.AddEntity(Type::shoot, Pos);
 }
