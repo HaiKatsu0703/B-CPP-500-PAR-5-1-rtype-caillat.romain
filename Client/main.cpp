@@ -10,12 +10,17 @@
 int main(int ac, char **av)
 {
 	boost::asio::io_service io_service;
+	std::vector<dataFC> data;
 
-    if (ac != 2) {
+    if (ac != 3) {
         return 84;
     }
 	Client client(io_service, av[1], av[2]);
 	dataFC d;
 	d._pDirection = 1;
-	client.send(d);
+	d._pAction = 1;
+
+	data.push_back(d);
+	client.send(data);
+	io_service.run();
 }
