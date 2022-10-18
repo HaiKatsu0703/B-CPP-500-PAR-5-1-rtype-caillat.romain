@@ -15,7 +15,8 @@ int main(int ac, char **av)
         std::cout << "USAGE: ./server \"ip\" \"port\"" << std::endl;
         return 84;
     }
-    Gameloop loop(atoi(av[2]), av[1]);
+    boost::asio::io_service service;
+    Gameloop loop(atoi(av[2]), av[1], service);
     loop.run();
     return 0;
 }

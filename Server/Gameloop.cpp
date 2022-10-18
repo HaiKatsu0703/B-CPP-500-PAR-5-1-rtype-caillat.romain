@@ -7,7 +7,7 @@
 
 #include "Gameloop.hpp"
 
-Gameloop::Gameloop(const int &port, const std::string &ip) : _server(port, ip, _io_service), _entitysystem()
+Gameloop::Gameloop(const int &port, const std::string &ip, boost::asio::io_service &service) : _io_service(service), _server(port, ip, service), _entitysystem()
 {
 }
 
@@ -19,10 +19,10 @@ void Gameloop::run()
 {
     //std::vector<dataFS> data = convert()
     dataFC tmp;
-    while (tmp._pAction != 42)
-    {
-        tmp = _server.getDataFromClient();
-
+    // 
+    tmp = _server.getDataFromClient(1);
+    if (tmp._pAction != 42) {
+        std::cerr << "Unknown Connection\n";
     }
     std::vector<int> pos = {0, 0};
     _entitysystem.AddEntity(Type::Player, pos);
@@ -30,11 +30,11 @@ void Gameloop::run()
     {
         std::vector<dataFS> data = convert(_entitysystem.GetList());
         _server.sendDataToClient(data);
-        tmp = _server.getDataFromClient();
-        _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);
-
-        
+        tmp = _server.getDataFromClient(0);
+        _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);   
     }
+
+    std::cout << tmp._pAction << std::endl;
 }
 
 std::vector<dataFS> Gameloop::convert(const std::vector<std::shared_ptr<Entity>> &vecT)

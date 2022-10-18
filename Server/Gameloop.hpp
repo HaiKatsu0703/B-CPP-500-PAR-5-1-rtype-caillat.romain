@@ -14,14 +14,14 @@
 
 class Gameloop {
     public:
-        Gameloop(const int &port, const std::string &ip);
+        Gameloop(const int &port, const std::string &ip, boost::asio::io_service &service);
         ~Gameloop();
         std::vector<dataFS> convert(const std::vector<std::shared_ptr<Entity>> &vecT);
         void run();
 
     protected:
     private:
-        boost::asio::io_service _io_service;
+        boost::asio::io_service &_io_service;
         Server _server;
         EntitySystem _entitysystem;
         PlayerSystem _playersystem;

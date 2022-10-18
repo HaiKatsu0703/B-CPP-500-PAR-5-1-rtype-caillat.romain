@@ -20,9 +20,10 @@ class Server {
         Server(const int &port, const std::string &ip, boost::asio::io_service &service);
         ~Server();
         void sendDataToClient(const std::vector<dataFS> &_data);
-        dataFC &getDataFromClient();
+        dataFC &getDataFromClient(int i);
 
     private:
+        void servWaitRvc();
         void sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred);
         void sHandlerSnd(const boost::system::error_code &err, std::size_t bytes_transferred);
         void receiveDataFromClient();

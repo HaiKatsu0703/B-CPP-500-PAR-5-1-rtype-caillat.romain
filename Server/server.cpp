@@ -38,7 +38,7 @@ void Server::sendDataToClient(const std::vector<dataFS> &_data)
 {
     std::ostringstream os;
     boost::archive::binary_oarchive archive(os);
-    archive << static_cast<int>(_data.size());
+    archive << (static_cast<int>(_data.size()));
     for (std::size_t i = 0; i < _data.size(); i++) {
         archive << _data[i];
     }
@@ -64,9 +64,6 @@ void Server::sHandlerRcv(const boost::system::error_code &err, std::size_t bytes
 
 void Server::receiveDataFromClient()
 {
-    _currentCLientData._pAction = -1;
-    _currentCLientData._pDirection = -1;
-    //std::cout << "Prepare to receive" << std::endl;
     _socket.async_receive_from(boost::asio::buffer(recv_buffer),
     _remoteEndpoint,
     boost::bind(&Server::sHandlerRcv,
@@ -75,8 +72,22 @@ void Server::receiveDataFromClient()
         boost::asio::placeholders::bytes_transferred));
 }
 
-dataFC &Server::getDataFromClient()
+void Server::servWaitRvc()
 {
-    receiveDataFromClient();
+    _socket.receive_from(boost::asio::buffer(recv_buffer),
+    _remoteEndpoint);
+    std::string data(recv_buffer.begin(), recv_buffer.end());
+    std::stringstream is(data);
+    boost::archive::binary_iarchive archive(is);
+    archive >> _currentCLientData;
+}
+
+// si 0 alors pas de wait sinon wait
+dataFC &Server::getDataFromClient(int i)
+{
+    if (i == 0)
+        receiveDataFromClient();
+    else
+        servWaitRvc();
     return _currentCLientData;
 }
