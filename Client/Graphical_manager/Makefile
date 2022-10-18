@@ -7,13 +7,13 @@
 
 CC			=	g++
 
-SRC			=	client/src/Main.cpp	\
-				client/src/Sfml.cpp	\
-				client/src/Entity.cpp	\
+SRC			=	src/Main.cpp	\
+				src/Sfml.cpp	\
+				src/Entity.cpp	\
 
 OBJ			=	$(SRC:.cpp=.o)
 
-CPPFLAGS	=	-Wextra -Werror -lsfml-graphics -lsfml-window -lsfml-system -I./client/include/ -g3
+CPPFLAGS	=	-Wextra -Werror -lsfml-graphics -lsfml-window -lsfml-system -I./include/ -g3
 
 NAME		=	cli
 
