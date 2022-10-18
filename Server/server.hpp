@@ -16,7 +16,7 @@
 
 class Server {
     public:
-        Server(const int &port, const std::string &ip);
+        Server(const int &port, const std::string &ip, boost::asio::io_service &service);
         ~Server();
         void sendDataToClient(const std::vector<dataFS> &_data);
         dataFC &getDataFromClient();
@@ -25,10 +25,13 @@ class Server {
         void sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred);
         void sHandlerSnd(const boost::system::error_code &err, std::size_t bytes_transferred);
         void receiveDataFromClient();
-        dataFC _currentCLientData;
-        const std::string _ipAddr;
-        std::string _currentBuff;
+        dataFC _currentCLientData;        
+        boost::asio::io_service &_io_service;
+        std::string _ipAddr;
         boost::asio::ip::udp::endpoint _remoteEndpoint;
-        boost::asio::io_service _io_service;
         boost::asio::ip::udp::socket _socket;
+
+        int _port;
+        std::string _currentBuff;
+
 };
