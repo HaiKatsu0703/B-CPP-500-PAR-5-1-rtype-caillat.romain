@@ -10,5 +10,5 @@
 class ISystem {
     public:
         virtual ~ISystem() = default;
-        virtual void run();
+        virtual void run() {};
 };
