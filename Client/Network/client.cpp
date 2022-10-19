@@ -26,27 +26,6 @@ Client::~Client()
 	_socket.close();
 }
 
-void Client::ChandlerReceive(const boost::system::error_code &error, std::size_t bytes_transferred)
-{
-	std::cout << bytes_transferred << std::endl;
-    if (error) {
-        std::cerr << "Error while handling the receive: " << error << std::endl;
-        return;
-    }
-	std::string data(_ibuff.begin(), _ibuff.end());
-    std::istringstream is(data);
-    boost::archive::binary_iarchive archive(is);
-
-    //archive >> _current_server_data;
-	int len = 0;
-	archive >> len;
-	for (int i = 0; i != len; i++) {
-		dataFS tmp;
-		archive >> tmp;
-		_current_server_data.push_back(tmp);
-	}
-}
-
 void Client::ChandlerSend(const boost::system::error_code &error, std::size_t bytes_transferred)
 {
 	if (error) {
@@ -64,12 +43,39 @@ void Client::send(const dataFC &msg)
     _socket.async_send_to(boost::asio::buffer(os.str()), _endpoint, boost::bind(&Client::ChandlerSend, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 }
 
+void Client::ChandlerReceive(const boost::system::error_code &error, std::size_t bytes_transferred)
+{
+	_current_server_data.clear();
+	std::cout << bytes_transferred << std::endl;
+    if (error) {
+        std::cerr << "Error while handling the receive: " << error << std::endl;
+        return;
+    }
+	std::string data(_ibuff.begin(), _ibuff.end());
+    std::istringstream is(data);
+    boost::archive::binary_iarchive archive(is);
+
+    //archive >> _current_server_data;
+	size_t len = 0;
+	archive >> len;
+	for (std::size_t i = 0; i != len; i++) {
+		dataFS tmp;
+		archive >> tmp;
+		std::cout << tmp._posx << std::endl;
+		std::cout << tmp._posy << std::endl;
+		std::cout << tmp._type << std::endl;
+		_current_server_data.push_back(tmp);
+	}
+}
+
 void Client::receive()
 {
 	_socket.async_receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint, boost::bind(&Client::ChandlerReceive, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 }
 
-std::vector<dataFS> Client::get_current_data()
+std::vector<dataFS> Client::get_current_data(int status)
 {
+	if (status == 0)
+		receive();
 	return _current_server_data;
 }
