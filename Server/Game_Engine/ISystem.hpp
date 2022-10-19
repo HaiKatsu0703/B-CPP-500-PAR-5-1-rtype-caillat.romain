@@ -10,5 +10,10 @@
 class ISystem {
     public:
         virtual ~ISystem() = default;
+
+        /**
+         * @brief main function of system to make all action of the system
+         * 
+         */
         virtual void run() {};
 };

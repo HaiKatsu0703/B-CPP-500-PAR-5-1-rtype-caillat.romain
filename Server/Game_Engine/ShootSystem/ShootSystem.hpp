@@ -12,5 +12,10 @@
 
 struct ShootSystem : public ISystem {
     public:
+        /**
+         * @brief This run move shoot entity in the game
+         * 
+         * @param entitysystem 
+         */
         void run(EntitySystem entitysystem);
 };
