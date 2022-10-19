@@ -42,10 +42,10 @@ void PlayerSystem::run(EntitySystem &entitysystem, int action, int direction)
                 MovePosY(0, entitysystem, 1);
                 break;
             case 3:
-                MovePosX(0, entitysystem, -1);
+                MovePosX(0, entitysystem, 1);
                 break;
             case 4:
-                MovePosX(0, entitysystem, 1);
+                MovePosX(0, entitysystem, -1);
                 break;
             default:
                 break;
