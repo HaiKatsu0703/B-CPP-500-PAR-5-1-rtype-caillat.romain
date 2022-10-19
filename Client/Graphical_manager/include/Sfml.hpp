@@ -24,6 +24,8 @@ class Sfml {
         void Update(Client *cli);
         void SendToServe(Client *cli);
         int Gameloop(Client *cli, boost::asio::io_service *io_service);
+        void SetSprites();
+        void DrawSprites();
 
     protected:
     private:
@@ -33,5 +35,6 @@ class Sfml {
         int fd;
         int _width;
         int _height;
+        sf::Texture _bck;
 
 };

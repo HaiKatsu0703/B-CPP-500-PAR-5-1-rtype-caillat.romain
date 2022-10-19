@@ -13,6 +13,7 @@ _width(width), _height(height)
 {
     _wn.setFramerateLimit(60);
     _wn.setVerticalSyncEnabled(true);
+    SetSprites();
 }
 
 Sfml::~Sfml()
@@ -41,6 +42,7 @@ int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
                 SendToServe(cli);
         }
         _wn.clear();
+        DrawSprites();
         if (_entityVec.size() > 0) {
             for (size_t i = 0; i != _entityVec.size(); ++i)
                 _wn.draw(_entity.UpdatePositions(_entity.GetTypeRec(_entityVec[i]._type), _entityVec[i]._posx, _entityVec[i]._posy));    
@@ -51,6 +53,16 @@ int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
     }
 	
     return 0;
+}
+
+void Sfml::SetSprites()
+{
+    _bck.loadFromFile("./assets/background.png")
+}
+
+void Sfml::DrawSprites()
+{
+    _wn.draw(_bck);
 }
 
 void Sfml::SendToServe(Client *cli)
