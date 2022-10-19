@@ -24,13 +24,14 @@ void Gameloop::run()
     if (tmp._pAction != 42) {
         std::cerr << "Unknown Connection\n";
     }
-    std::vector<int> pos = {0, 0};
+    std::vector<int> pos = {500, 500};
     _entitysystem.AddEntity(Type::Player, pos);
     while (1)
     {
         std::vector<dataFS> data = convert(_entitysystem.GetList());
         _server.sendDataToClient(data);
-        tmp = _server.getDataFromClient(1);
+        usleep(30);
+        tmp = _server.getDataFromClient(27);
         _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);   
     }
 

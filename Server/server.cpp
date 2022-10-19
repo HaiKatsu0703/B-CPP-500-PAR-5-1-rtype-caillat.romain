@@ -36,6 +36,8 @@ void Server::sHandlerSnd(const boost::system::error_code &err, std::size_t bytes
 
 void Server::sendDataToClient(const std::vector<dataFS> &_data)
 {
+    _currentCLientData._pAction = -1;
+    _currentCLientData._pDirection = -1;
     std::ostringstream os;
     boost::archive::binary_oarchive archive(os);
     archive << (static_cast<int>(_data.size()));
@@ -51,7 +53,6 @@ void Server::sendDataToClient(const std::vector<dataFS> &_data)
 }
 void Server::sHandlerRcv(const boost::system::error_code &err, std::size_t bytes_transferred)
 {
-    std::cout << "bytes " << bytes_transferred << std::endl; 
     if (err) {
         std::cerr << "Error while handling the receive: " << err.message() << std::endl;
         return;
@@ -60,6 +61,7 @@ void Server::sHandlerRcv(const boost::system::error_code &err, std::size_t bytes
     std::stringstream is(data);
     boost::archive::binary_iarchive archive(is);
     archive >> _currentCLientData;
+    std::cout << "receive = " << _currentCLientData._pAction << std::endl;
 }
 
 void Server::receiveDataFromClient()
@@ -85,9 +87,13 @@ void Server::servWaitRvc()
 // si 0 alors pas de wait sinon wait
 dataFC &Server::getDataFromClient(int i)
 {
-    if (i == 0)
-        receiveDataFromClient();
-    else
+    boost::system::error_code er;
+    if (i != 1) {
+        std::size_t u = _socket.available(er);
+        if (u > 0)
+            servWaitRvc();
+    }
+    if (i == 1)
         servWaitRvc();
     return _currentCLientData;
 }

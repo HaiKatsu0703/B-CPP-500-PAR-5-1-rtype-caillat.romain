@@ -5,6 +5,7 @@
 ** PlayerSystem
 */
 
+#include <iostream>
 #include "PlayerSystem.hpp"
 
 // void PlayerSystem::run(EntitySystem entitysystem, std::map<Action, int> queue_action)
@@ -28,21 +29,23 @@
 
 void PlayerSystem::run(EntitySystem &entitysystem, int action, int direction)
 {
+    int vitesse = 10;
     if (action == 1)
     {
+        
         switch(direction)
         {
             case 1:
-                MovePosY(0, entitysystem, -1);
+                MovePosY(0, entitysystem, -vitesse);
                 break;
             case 2:
-                MovePosY(0, entitysystem, 1);
+                MovePosY(0, entitysystem, vitesse);
                 break;
             case 3:
-                MovePosX(0, entitysystem, -1);
+                MovePosX(0, entitysystem, -vitesse);
                 break;
             case 4:
-                MovePosX(0, entitysystem, 1);
+                MovePosX(0, entitysystem, vitesse);
                 break;
             default:
                 break;
