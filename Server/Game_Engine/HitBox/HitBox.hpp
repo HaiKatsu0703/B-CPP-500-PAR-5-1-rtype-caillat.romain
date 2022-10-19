@@ -16,7 +16,7 @@
 class HitBoxSystem : public ISystem {
     public:
         /**
-         * @brief Gonna see if two entity will touch each other
+         * @brief Sees if two entity touch each other
          * 
          * @param entitysystem 
          */
@@ -24,7 +24,7 @@ class HitBoxSystem : public ISystem {
 
     private:
         /**
-         * @brief Gonna take the Size of sprite and store in _list_size_entity
+         * @brief Takes the Size of a sprite and stores it in _list_size_entity
          * 
          */
         void FileEntityListSize();
