@@ -58,6 +58,8 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 	(generated after launching the "build.sh" script) with 2 arguments.
 	the port and the host.
 	(exemple: ./r-type_server 127.0.0.1 (or localhost) 4000(port)).
+	The server init the connection if he receive an incoming dataFC which
+	containt 42 at _pAction and 42 at _pDirection.
 
 
 EPITECH									[Page3]
@@ -75,6 +77,8 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 	arguments as the server. (exemple: if you launch the server like this:
 	./r-type_server 10.68.247.224 4000 launch the client like this:
 	./r-type_client 10.68.247.224 4000).
+	When the client start, he MUST send a DATAFC (see Chapter 5b) that containt
+	_pAction at 42 and a _pDirection at 42 to start the connection.
 
 
 EPITECH									[Page4]
@@ -94,7 +98,7 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 
 		For the image transmition, the server will send a LIST of DATAFS.
 		DATAFS is a succetion of 5 numbers (4 bytes). Then a DATAFS MUST
-		have 20 bytes and a LIST of n DATAFS MUST have n * 20 bytes. 
+		have 20 bytes and a LIST of n DATAFS MUST have n * 20 bytes.
 		DATAFS contain that list of variables:
 		_type (the type of the sprite according to this enum)
 		enum Type {
@@ -115,6 +119,7 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 		DATAFC contain that list of variables:
 		_pAction(the action of the player according to this enum)
 		enum Action {
+			Move = 1
 			Shoot = 2,
 		};
 		_pDirection(the direction of the player according to this enum)
