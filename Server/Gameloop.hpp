@@ -14,9 +14,30 @@
 
 class Gameloop {
     public:
+        /**
+         * @brief Construct a new Gameloop object
+         * 
+         * @param port 
+         * @param ip 
+         * @param service 
+         */
         Gameloop(const int &port, const std::string &ip, boost::asio::io_service &service);
+        /**
+         * @brief Destroy the Gameloop object
+         * 
+         */
         ~Gameloop();
+        /**
+         * @brief convert a vector of entities to a vector of dataFS who is sent to client
+         * 
+         * @param vecT 
+         * @return std::vector<dataFS> 
+         */
         std::vector<dataFS> convert(const std::vector<std::shared_ptr<Entity>> &vecT);
+        /**
+         * @brief run the gameloop
+         * 
+         */
         void run();
 
     protected:
