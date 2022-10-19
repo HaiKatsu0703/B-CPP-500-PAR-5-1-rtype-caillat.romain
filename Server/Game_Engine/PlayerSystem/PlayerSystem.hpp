@@ -22,7 +22,7 @@ class PlayerSystem : public ISystem {
         // void run(EntitySystem entitysystem, std::map<Action, int> queue_action);
 
         /**
-         * @brief run function gonna check the action and choose between move or shoot
+         * @brief Checks the action and choose between move or shoot
          * 
          * @param entitysystem 
          * @param action 
@@ -32,7 +32,7 @@ class PlayerSystem : public ISystem {
     private:
 
         /**
-         * @brief Move Enity with a special Id, in axe y
+         * @brief Moves an Entity with a special Id, on the y axis
          * 
          * @param id 
          * @param entitysystem 
@@ -41,7 +41,7 @@ class PlayerSystem : public ISystem {
         void MovePosY(size_t id, EntitySystem &entitysystem, int y_pos);
 
         /**
-         * @brief Move Enity with a special Id, in axe x
+         * @brief Moves an Entity with a special Id, in the x axe
          * 
          * @param id 
          * @param entitysystem

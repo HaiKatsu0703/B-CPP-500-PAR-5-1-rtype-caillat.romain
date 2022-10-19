@@ -13,7 +13,7 @@
 struct ShootSystem : public ISystem {
     public:
         /**
-         * @brief This run move shoot entity in the game
+         * @brief Moves entity "shoot" in the game
          * 
          * @param entitysystem 
          */

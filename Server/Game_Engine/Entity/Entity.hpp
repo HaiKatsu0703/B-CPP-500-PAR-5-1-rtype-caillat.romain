@@ -99,7 +99,7 @@ class EntitySystem {
         Type GetType(const size_t &id) const;
 
         /**
-         * @brief Get the List of ENtity
+         * @brief Get the List of Entities
          * 
          * @return std::vector<std::shared_ptr<Entity>> 
          */
