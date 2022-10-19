@@ -58,6 +58,8 @@ void PlayerSystem::run(EntitySystem &entitysystem, int action, int direction)
 void PlayerSystem::MovePosY(size_t id, EntitySystem &entitysystem, int y_pos)
 {
     std::vector<int> Pos = entitysystem.GetPos(id);
+    if (Pos[1] + y_pos < 0)
+        return;
     Pos[1] += y_pos;
     entitysystem.SetPos(id, Pos);
 }
@@ -65,6 +67,8 @@ void PlayerSystem::MovePosY(size_t id, EntitySystem &entitysystem, int y_pos)
 void PlayerSystem::MovePosX(size_t id, EntitySystem &entitysystem, int x_pos)
 {
     std::vector<int> Pos = entitysystem.GetPos(id);
+    if (Pos[0] + x_pos < 0)
+        return;
     Pos[0] += x_pos;
     entitysystem.SetPos(id, Pos);
 }
