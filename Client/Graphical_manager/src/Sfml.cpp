@@ -25,17 +25,13 @@ void Sfml::Update(Client *cli)
     _entityVec.clear();
     cli->receive();
     _entityVec = cli->get_current_data(0);
-    if (_entityVec.size() > 0) {
-            std::cout << _entityVec[0]._posx << std::endl;
-            _entity.UpdatePositions(_entityVec[0]._posx, _entityVec[0]._posy);
-        }
     //std::cout << _entityVec[0]._posx << std::endl;
 }
 
 int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
 {
     sf::Event event;
-    _entity.CreateEntity(0, 0, 0, 0);
+    _entity.InitEntity();
 
     while (event.type != sf::Event::Closed) {
         while (_wn.pollEvent(event)) {
@@ -45,9 +41,10 @@ int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
                 SendToServe(cli);
         }
         _wn.clear();
-        _wn.draw(_entity.Use());
-        //for (size_t i = 0; i != _entityVec.size(); ++i)
-        //    _wn.draw(_entity.CreateEntity(i, _entityVec[i]._type, _entityVec[i]._posx, _entityVec[i]._posy));
+        if (_entityVec.size() > 0) {
+            for (size_t i = 0; i != _entityVec.size(); ++i)
+                _wn.draw(_entity.UpdatePositions(_entity.GetTypeRec(_entityVec[i]._type), _entityVec[i]._posx, _entityVec[i]._posy));    
+        }
         _wn.display();
         Update(cli);
         io_service->run();
