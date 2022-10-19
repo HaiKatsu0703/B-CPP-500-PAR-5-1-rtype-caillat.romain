@@ -30,7 +30,7 @@ void Gameloop::run()
     {
         std::vector<dataFS> data = convert(_entitysystem.GetList());
         _server.sendDataToClient(data);
-        tmp = _server.getDataFromClient(0);
+        tmp = _server.getDataFromClient(1);
         _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);   
     }
 
