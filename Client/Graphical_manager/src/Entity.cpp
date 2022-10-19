@@ -17,45 +17,54 @@ Entity::~Entity()
     // Kill sprite
 }
 
-void Entity::CreateEntity(int id, int type, int x, int y)
+void Entity::InitEntity()
 {
     sf::RectangleShape rec;
+    
     _rec.setSize((sf::Vector2f(40, 20)));
     _rec.setFillColor(sf::Color(0, 0, 255));
-    _rec.setPosition(sf::Vector2f(x, y));
+    _rec.setPosition(sf::Vector2f(0, 0));
 
-    if (type == 0) {
-        rec.setSize((sf::Vector2f(40, 20)));
-        rec.setFillColor(sf::Color(0, 0, 255));
-        rec.setPosition(sf::Vector2f(x, y));
-    }
-    else if (type == 1) {
-        rec.setSize((sf::Vector2f(40, 20)));
-        rec.setFillColor(sf::Color(0, 255, 0));
-        rec.setPosition(sf::Vector2f(x, y));
-    }
-    else if (type == 2) {
-        rec.setSize((sf::Vector2f(10, 10)));
-        rec.setFillColor(sf::Color(255, 0, 0));
-        rec.setPosition(sf::Vector2f(x, y));
-    }
-    //return rec;
+    rec.setSize((sf::Vector2f(40, 20)));
+    rec.setFillColor(sf::Color(0, 0, 255));
+    rec.setPosition(sf::Vector2f(0, 0));
+    
+    _entity.push_back(rec);
+    
+    rec.setFillColor(sf::Color(0, 255, 0));
+    rec.setPosition(sf::Vector2f(0, 0));
+
+    _entity.push_back(rec);
+
+    rec.setSize((sf::Vector2f(10, 10)));
+    rec.setFillColor(sf::Color(255, 0, 0));
+    rec.setPosition(sf::Vector2f(0, 0));
+
+    _entity.push_back(rec);
 }
 
-sf::RectangleShape Entity::Use()
+sf::RectangleShape Entity::GetTypeRec(int type)
 {
+    switch(type) {
+        case 0:
+            return _entity[0];
+        case 1:
+            return _entity[1];
+        case 2:
+            return _entity[2];
+    }
+}
+
+sf::RectangleShape Entity::GetEntity(int x, int y)
+{
+    _rec.setPosition(sf::Vector2f(x, y));
     return _rec;
 }
 
-
-//sf::RectangleShape Entity::GetEntity(int id)
-//{
-//    return _entity[id];
-//}
-
-void Entity::UpdatePositions(int x, int y)
+sf::RectangleShape Entity::UpdatePositions(sf::RectangleShape rec, int x, int y)
 {
-    _rec.setPosition(sf::Vector2f(x, y));
+    rec.setPosition(sf::Vector2f(x, y));
+    return rec;
 }
 
 //void Entity::AddNewEntity(int id, int type)

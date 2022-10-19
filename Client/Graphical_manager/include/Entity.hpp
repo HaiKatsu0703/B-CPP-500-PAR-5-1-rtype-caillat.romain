@@ -18,9 +18,10 @@ class Entity {
         ~Entity();
 
         void SetEntity(size_t type, int x, int y);
-        void UpdatePositions(int x, int y);
-        void CreateEntity(int id, int type, int x, int y);
-        sf::RectangleShape Use();
+        sf::RectangleShape UpdatePositions(sf::RectangleShape rec, int x, int y);
+        void InitEntity();
+        sf::RectangleShape GetTypeRec(int type);
+        sf::RectangleShape GetEntity(int x, int y);
         
         
         //sf::RectangleShape GetEntity(int id);
