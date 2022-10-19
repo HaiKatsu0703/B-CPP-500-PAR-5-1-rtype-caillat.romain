@@ -1,10 +1,17 @@
 # R-TYPE PROJECT
-Welcome to our R-Type project. This is a network video game: It's an emblematic video game of the horizontal scrolling shoot them up.
+Welcome to our R-Type project. This is a network video game: It's an emblematic video game of the horizontal scrolling shoot them up. This project is composed of several
 
 
-### COMPILATION
-- **cd ./build && cmake .. && cd ../**: build the project.
-
+### BUILD OUR PROJECT UBUNTU/WINDOWS
+First Way :
+  ```sh
+        mkdir build -p && cd ./build && cmake .. && cmake --build . --parallel && cd ../
+```
+Second Way :
+  ```sh
+        On Ubuntu : ./build.sh
+        On Windows : ./build.bat
+```
 
 ### LAUNCH OUR PROJECT
   ```sh
