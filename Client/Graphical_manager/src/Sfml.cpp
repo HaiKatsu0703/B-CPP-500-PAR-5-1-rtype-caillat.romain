@@ -20,56 +20,69 @@ Sfml::~Sfml()
     _wn.close();
 }
 
-void Sfml::Update(int id, size_t type, int x, int y)
+void Sfml::Update(Client *cli)
 {
-    _wn.draw(_entity.CreateEntity(id, type, x, y));
+    _entityVec.clear();
+    cli->receive();
+    _entityVec = cli->get_current_data(0);
+    if (_entityVec.size() > 0) {
+            std::cout << _entityVec[0]._posx << std::endl;
+            _entity.UpdatePositions(_entityVec[0]._posx, _entityVec[0]._posy);
+        }
+    //std::cout << _entityVec[0]._posx << std::endl;
 }
 
-int Sfml::Gameloop()
+int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
 {
     sf::Event event;
-    //sf::Text text;
-    //sf::Font font;
-//
-    //font.loadFromFile("client/assets/arial.ttf");
-    //text.setString("Hello world");
-    //text.setCharacterSize(24);
-    //text.setColor(sf::Color::Red);
-    //text.setStyle(sf::Text::Bold | sf::Text::Underlined);
-    //text.setPosition(sf::Vector2f(500, 500));
-    int x = 100;
-    int y = 100;
+    _entity.CreateEntity(0, 0, 0, 0);
 
     while (event.type != sf::Event::Closed) {
         while (_wn.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
                 break;
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
-                y -= 10;
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
-                y += 10;
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
-                x += 10;
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
-                x -= 10;
+            if (event.type == sf::Event::KeyPressed)
+                SendToServe(cli);
         }
         _wn.clear();
-        //Update(0, 1, x, y);
-        //_wn.draw(_entity.CreateEntity(0, 1, x, y));
-        //_wn.draw(text);
+        _wn.draw(_entity.Use());
+        //for (size_t i = 0; i != _entityVec.size(); ++i)
+        //    _wn.draw(_entity.CreateEntity(i, _entityVec[i]._type, _entityVec[i]._posx, _entityVec[i]._posy));
         _wn.display();
+        Update(cli);
+        io_service->run();
     }
+	
     return 0;
 }
 
-void Sfml::SendToServe()
+void Sfml::SendToServe(Client *cli)
 {
-    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
-    //    dprintf(fd, "Client %d Up", id);
-    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
-    //    dprintf(fd, "Client %d Down", id);
-    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
-    //    dprintf(fd, "Client %d Right", id);
-    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
-    //    dprintf(fd, "Client %d Left", id);
+    dataFC data;
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+        data._pAction = 1;
+        data._pDirection = 1;
+        }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+        data._pAction = 1;
+        data._pDirection = 2;
+        }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+        data._pAction = 1;
+        data._pDirection = 3;
+        }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+        data._pAction = 1;
+        data._pDirection = 4;
+        }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
+        data._pAction = 2;
+        data._pDirection = -1;
+    }
+    else {
+        data._pAction = -7;
+        data._pDirection = -7;
+    }
+    cli->send(data);
 }

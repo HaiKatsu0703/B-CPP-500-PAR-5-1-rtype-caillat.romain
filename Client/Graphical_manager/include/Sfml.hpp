@@ -11,6 +11,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include "Entity.hpp"
+#include "client.hpp"
 #include <string>
 
 class Sfml {
@@ -20,12 +21,13 @@ class Sfml {
 
         void InitWindow(std::string name, int width, int height);
         sf::Event Events(sf::Event event);
-        void Update(int id, size_t type, int x, int y);
-        void SendToServe();
-        int Gameloop();
+        void Update(Client *cli);
+        void SendToServe(Client *cli);
+        int Gameloop(Client *cli, boost::asio::io_service *io_service);
 
     protected:
     private:
+        std::vector<dataFS> _entityVec;
         sf::RenderWindow _wn;
         Entity _entity;
         int fd;

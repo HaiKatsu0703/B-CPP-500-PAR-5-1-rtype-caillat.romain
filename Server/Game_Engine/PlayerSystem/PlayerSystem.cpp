@@ -36,16 +36,16 @@ void PlayerSystem::run(EntitySystem &entitysystem, int action, int direction)
         switch(direction)
         {
             case 1:
-                MovePosY(0, entitysystem, -vitesse);
+                MovePosY(0, entitysystem, -1);
                 break;
             case 2:
-                MovePosY(0, entitysystem, vitesse);
+                MovePosY(0, entitysystem, 1);
                 break;
             case 3:
-                MovePosX(0, entitysystem, -vitesse);
+                MovePosX(0, entitysystem, -1);
                 break;
             case 4:
-                MovePosX(0, entitysystem, vitesse);
+                MovePosX(0, entitysystem, 1);
                 break;
             default:
                 break;

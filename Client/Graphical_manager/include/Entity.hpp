@@ -18,8 +18,9 @@ class Entity {
         ~Entity();
 
         void SetEntity(size_t type, int x, int y);
-        void UpdatePositions(int id, int type, int x, int y);
-        sf::RectangleShape CreateEntity(int id, int type, int x, int y);
+        void UpdatePositions(int x, int y);
+        void CreateEntity(int id, int type, int x, int y);
+        sf::RectangleShape Use();
         
         
         //sf::RectangleShape GetEntity(int id);
@@ -33,6 +34,7 @@ class Entity {
         int _x;
         int _y;
         size_t _type;
+        sf::RectangleShape _rec;
         std::vector<sf::RectangleShape> _entity;
         std::vector<sf::Vector2f> _positions;
 };
