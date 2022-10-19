@@ -35,6 +35,6 @@ class Sfml {
         int fd;
         int _width;
         int _height;
-        sf::Texture _bck;
+        sf::Sprite _bck;
 
 };

@@ -57,7 +57,10 @@ int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
 
 void Sfml::SetSprites()
 {
-    _bck.loadFromFile("./assets/background.png")
+    sf::Texture text;
+    text.loadFromFile("./Client/Graphical_manager/assets/background.png");
+    _bck.setTexture(text);
+    _bck.setPosition(0.f, 0.f);
 }
 
 void Sfml::DrawSprites()
