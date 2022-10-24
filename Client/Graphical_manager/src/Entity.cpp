@@ -10,15 +10,6 @@
 
 Entity::Entity()
 {
-}
-
-Entity::~Entity()
-{
-    // Kill sprite
-}
-
-void Entity::InitEntity()
-{
     sf::RectangleShape rec;
     
     _rec.setSize((sf::Vector2f(40, 20)));
@@ -43,6 +34,11 @@ void Entity::InitEntity()
     _entity.push_back(rec);
 }
 
+Entity::~Entity()
+{
+    // Kill sprite
+}
+
 sf::RectangleShape Entity::GetTypeRec(int type)
 {
     switch(type) {
@@ -53,12 +49,6 @@ sf::RectangleShape Entity::GetTypeRec(int type)
         case 2:
             return _entity[2];
     }
-}
-
-sf::RectangleShape Entity::GetEntity(int x, int y)
-{
-    _rec.setPosition(sf::Vector2f(x, y));
-    return _rec;
 }
 
 sf::RectangleShape Entity::UpdatePositions(sf::RectangleShape rec, int x, int y)
