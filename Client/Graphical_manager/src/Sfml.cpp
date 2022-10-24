@@ -32,14 +32,13 @@ void Sfml::Update(Client *cli)
 int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
 {
     sf::Event event;
-    _entity.InitEntity();
 
     while (event.type != sf::Event::Closed) {
         while (_wn.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
                 break;
             if (event.type == sf::Event::KeyPressed)
-                SendToServe(cli);
+                SendToServe(event, cli);
         }
         _wn.clear();
         DrawSprites();
@@ -55,46 +54,47 @@ int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
     return 0;
 }
 
-void Sfml::SetSprites()
-{
-    sf::Texture text;
-    text.loadFromFile("./Client/Graphical_manager/assets/background.png");
-    _bck.setTexture(text);
-    _bck.setPosition(0.f, 0.f);
-}
-
-void Sfml::DrawSprites()
-{
-    _wn.draw(_bck);
-}
-
-void Sfml::SendToServe(Client *cli)
+void Sfml::SendToServe(sf::Event event, Client *cli)
 {
     dataFC data;
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
         data._pAction = 1;
         data._pDirection = 1;
-        }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+        //_y -= 10;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
         data._pAction = 1;
         data._pDirection = 2;
-        }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-        data._pAction = 1;
-        data._pDirection = 3;
-        }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+        //_y += 10;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
         data._pAction = 1;
         data._pDirection = 4;
-        }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
+        //_x -= 10;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+        data._pAction = 1;
+        data._pDirection = 3;
+        //_x += 10;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
         data._pAction = 2;
         data._pDirection = -1;
     }
-    else {
-        data._pAction = -7;
-        data._pDirection = -7;
-    }
     cli->send(data);
+}
+
+void Sfml::SetSprites()
+{
+    if (!_bcktext.loadFromFile("./Client/Graphical_manager/assets/background.png"))
+        std::cout << "couldn't load background asset" << std::endl;
+    
+    _bcksprt.setTexture(_bcktext);
+}
+
+void Sfml::DrawSprites()
+{
+    _wn.draw(_bcksprt);
+    //_wn.draw(_entity.UpdatePositions(_entity.GetTypeRec(0), _x, _y));
 }

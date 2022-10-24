@@ -22,7 +22,7 @@ class Sfml {
         void InitWindow(std::string name, int width, int height);
         sf::Event Events(sf::Event event);
         void Update(Client *cli);
-        void SendToServe(Client *cli);
+        void SendToServe(sf::Event event, Client *cli);
         int Gameloop(Client *cli, boost::asio::io_service *io_service);
         void SetSprites();
         void DrawSprites();
@@ -32,9 +32,11 @@ class Sfml {
         std::vector<dataFS> _entityVec;
         sf::RenderWindow _wn;
         Entity _entity;
-        int fd;
         int _width;
         int _height;
-        sf::Sprite _bck;
+        //int _x;
+        //int _y;
+        sf::Texture _bcktext;
+        sf::Sprite _bcksprt;
 
 };
