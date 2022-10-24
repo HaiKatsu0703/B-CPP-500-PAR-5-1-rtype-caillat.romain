@@ -65,7 +65,7 @@ void Client::send(const dataFC &msg)
 	boost::archive::binary_oarchive archive(os);
 
 	archive << msg;
-	std::cout << "sjnvoedfnvoni" << std::endl;
+	//std::cout << "sjnvoedfnvoni" << std::endl;
    _socket.async_send_to(boost::asio::buffer(os.str()), _endpoint, boost::bind(&Client::ChandlerSend, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 }
 
