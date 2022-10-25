@@ -24,7 +24,7 @@ Sfml::~Sfml()
 void Sfml::Update(Client *cli)
 {
     _entityVec.clear();
-    cli->receiveData();
+    cli->receive();
     _entityVec = cli->get_current_data(0);
     //std::cout << _entityVec[0]._posx << std::endl;
 }
@@ -81,7 +81,7 @@ void Sfml::SendToServe(sf::Event event, Client *cli)
         data._pAction = 2;
         data._pDirection = -1;
     }
-    cli->sendData(data);
+    cli->send(data);
 }
 
 void Sfml::SetSprites()
