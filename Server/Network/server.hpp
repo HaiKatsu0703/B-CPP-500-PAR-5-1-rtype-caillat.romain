@@ -1,0 +1,22 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-PAR-5-1-rtype-caillat.romain [WSL : Ubuntu-22.04]
+** File description:
+** server
+*/
+
+#pragma once
+
+#include "Network.hpp"
+#include "Data.hpp"
+
+class Server : public Network {
+    public:
+        Server(boost::asio::io_service &ioService, const int port);
+        ~Server();
+        dataFC &receive();
+        void send(const std::vector<dataFS> &_data);
+
+    private:
+        dataFC _currentData;        
+};

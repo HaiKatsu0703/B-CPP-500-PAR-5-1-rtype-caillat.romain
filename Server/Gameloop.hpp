@@ -21,7 +21,7 @@ class Gameloop {
          * @param ip 
          * @param service 
          */
-        Gameloop(const int &port, const std::string &ip, boost::asio::io_service &service);
+        Gameloop(const int &port, boost::asio::io_service &service);
         /**
          * @brief Destroy the Gameloop object
          * 

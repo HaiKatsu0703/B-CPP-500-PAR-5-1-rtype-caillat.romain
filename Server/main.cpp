@@ -11,12 +11,12 @@
 
 int main(int ac, char **av)
 {
-    if (ac != 3) {
-        std::cout << "USAGE: ./server \"ip\" \"port\"" << std::endl;
+    if (ac != 2) {
+        std::cout << "USAGE: ./server \"port\"" << std::endl;
         return 84;
     }
     boost::asio::io_service service;
-    Gameloop loop(atoi(av[2]), av[1], service);
+    Gameloop loop(atoi(av[1]), service);
     loop.run();
     return 0;
 }
