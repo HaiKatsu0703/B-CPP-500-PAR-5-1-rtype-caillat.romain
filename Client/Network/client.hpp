@@ -10,24 +10,21 @@
 #include <boost/bind/bind.hpp>
 #include <boost/array.hpp>
 
-#include "Data.hpp"
+#include "../../Data/Data.hpp"
+#include "../../Game_Engine/Network.hpp"
 
-class Client {
+class Client : public Network {
     public:
         Client(boost::asio::io_service &io_service,
             const std::string& host,
-            const std::string& port);
+            const int port);
         ~Client();
         void send(const dataFC &msg);
         void receive();
         std::vector<dataFS> get_current_data(int status);
 
     private:
-        void ChandlerReceive(const boost::system::error_code &error, std::size_t bytes_transferred);
-        void ChandlerSend(const boost::system::error_code &error, std::size_t bytes_transferred);
-        boost::asio::io_service &_io_service;
-        boost::asio::ip::udp::socket _socket{_io_service};
-        boost::asio::ip::udp::endpoint _endpoint;
         std::vector<dataFS> _current_server_data;
         boost::array<char, 1024> _ibuff;
+        std::istringstream _ibuff2;
 };

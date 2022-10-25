@@ -18,7 +18,7 @@ class Network {
         Network(boost::asio::io_service &ioService, const int port, const std::string &ipaddr);
         Network(boost::asio::io_service &ioService, const int port);
         ~Network();
-        void receiveData();
+        std::istringstream receiveData();
         void sendData(const std::ostringstream &buffer);
 
     protected:

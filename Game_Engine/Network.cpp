@@ -52,7 +52,7 @@ void Network::sendData(const std::ostringstream &buffer)
                 boost::asio::placeholders::bytes_transferred));
 }
 
-void Network::receiveData()
+std::istringstream Network::receiveData()
 {
     boost::system::error_code er;
     (void)_recvBuffer;
@@ -63,4 +63,7 @@ void Network::receiveData()
                 boost::asio::placeholders::error,
                 boost::asio::placeholders::bytes_transferred));
     }
+    std::string data(_recvBuffer.begin(), _recvBuffer.end());
+    std::istringstream ret(data);
+    return ret;
 }

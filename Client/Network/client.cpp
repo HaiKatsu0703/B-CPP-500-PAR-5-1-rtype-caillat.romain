@@ -12,13 +12,9 @@
 
 #include "client.hpp"
 
-Client::Client(boost::asio::io_service &io_service, const std::string &host, const std::string &port
-            ) : _io_service(io_service), _socket(io_service, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), atoi(port.c_str())))
+Client::Client(boost::asio::io_service &io_service, const std::string &host, const int port
+            ) : Network(io_service, port, host)
 {
-	boost::asio::ip::udp::resolver resolver(_io_service);
-	boost::asio::ip::udp::resolver::query query(host, port); //(boost::asio::ip::udp::v4(), host, port);
-	boost::asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
-	_endpoint = *iter;
 }
 
 Client::~Client()
@@ -26,39 +22,35 @@ Client::~Client()
 	_socket.close();
 }
 
-void Client::ChandlerSend(const boost::system::error_code &error, std::size_t bytes_transferred)
-{
-	if (error) {
-        std::cerr << "Error while handling the receive: " << error << std::endl;
-        return;
-    }
-}
 
-void Client::ChandlerReceive(const boost::system::error_code &error, std::size_t bytes_transferred)
-{
-	_current_server_data.clear();
-	std::cout << bytes_transferred << std::endl;
-    if (error) {
-        std::cerr << "Error while handling the receive: " << error << std::endl;
-        return;
-    }
-	std::string data(_ibuff.begin(), _ibuff.end());
-    std::istringstream is(data);
-    boost::archive::binary_iarchive archive(is);
 
-    //archive >> _current_server_data;
-	size_t len = 0;
-	archive >> len;
-	for (std::size_t i = 0; i != len; i++) {
-		dataFS tmp;
-		archive >> tmp;
-		std::cout << tmp._posx << std::endl;
-		std::cout << tmp._posy << std::endl;
-		std::cout << tmp._type << std::endl;
-		_current_server_data.push_back(tmp);
-	}
-	//std::cout << _current_server_data[0]._posx << std::endl;
-}
+// RECEIVE DATA
+// void handlerReceive()
+// {
+// 	_current_server_data.clear();
+// 	std::cout << bytes_transferred << std::endl;
+//     if (error) {
+//         std::cerr << "Error while handling the receive: " << error << std::endl;
+//         return;
+//     }
+// 	std::string data(_ibuff.begin(), _ibuff.end());
+//     std::istringstream is(data);
+//     boost::archive::binary_iarchive archive(is);
+
+//     //archive >> _current_server_data;
+// 	size_t len = 0;
+// 	archive >> len;
+// 	for (std::size_t i = 0; i != len; i++) {
+// 		dataFS tmp;
+// 		archive >> tmp;
+// 		std::cout << tmp._posx << std::endl;
+// 		std::cout << tmp._posy << std::endl;
+// 		std::cout << tmp._type << std::endl;
+// 		_current_server_data.push_back(tmp);
+// 	}
+// 	//std::cout << _current_server_data[0]._posx << std::endl;
+// }
+
 void Client::send(const dataFC &msg)
 {
 	std::ostringstream os;
@@ -66,19 +58,20 @@ void Client::send(const dataFC &msg)
 
 	archive << msg;
 	//std::cout << "sjnvoedfnvoni" << std::endl;
-   _socket.async_send_to(boost::asio::buffer(os.str()), _endpoint, boost::bind(&Client::ChandlerSend, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
+   sendData(os);
 }
 
 void Client::receive()
 {
-	boost::system::error_code er;
-	int i = _socket.available(er);
-	//std::cout << "ERROR:  " << i << std::endl;
-	if (i > 0) {
-	_socket.receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint);
-	std::string data(_ibuff.begin(), _ibuff.end());
-    std::istringstream is(data);
-    boost::archive::binary_iarchive archive(is);
+	// boost::system::error_code er;
+	// int i = _socket.available(er);
+	// //std::cout << "ERROR:  " << i << std::endl;
+	// if (i > 0) {
+	// _socket.receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint);
+	// std::string data(_ibuff.begin(), _ibuff.end());
+    // std::istringstream is(data);
+	_ibuff2 = receiveData();
+    boost::archive::binary_iarchive archive(_ibuff2);
 
     //archive >> _current_server_data;
 	_current_server_data.clear();
@@ -91,13 +84,10 @@ void Client::receive()
 		_current_server_data.push_back(tmp);
 	}
 	std::cout << _current_server_data[0]._posx << std::endl;
-	}
 	//_socket.async_receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint, boost::bind(&Client::ChandlerReceive, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 }
 
 std::vector<dataFS> Client::get_current_data(int status)
 {
-	if (status == 0)
-		receive();
-	return _current_server_data;
+	_ibuff2 = receiveData();
 }

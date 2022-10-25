@@ -24,7 +24,7 @@ Sfml::~Sfml()
 void Sfml::Update(Client *cli)
 {
     _entityVec.clear();
-    cli->receive();
+    cli->receiveData();
     _entityVec = cli->get_current_data(0);
     //std::cout << _entityVec[0]._posx << std::endl;
 }
@@ -50,7 +50,6 @@ int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
         Update(cli);
         io_service->run();
     }
-	
     return 0;
 }
 
@@ -82,14 +81,13 @@ void Sfml::SendToServe(sf::Event event, Client *cli)
         data._pAction = 2;
         data._pDirection = -1;
     }
-    cli->send(data);
+    cli->sendData(data);
 }
 
 void Sfml::SetSprites()
 {
     if (!_bcktext.loadFromFile("./Client/Graphical_manager/assets/background.png"))
         std::cout << "couldn't load background asset" << std::endl;
-    
     _bcksprt.setTexture(_bcktext);
 }
 
