@@ -134,9 +134,10 @@ set(CLIENT_INC_FILES
 
 #-------------- SET SERVER FILES --------------
 set(SERVER_FILES
+   ./Game_Engine/Network.cpp
    ./Server/Gameloop.cpp
    ./Server/main.cpp
-   ./Server/server.cpp
+   ./Server/Network/server.cpp
    ./Server/Game_Engine/Entity/Entity.cpp
    #./Server/Game_Engine/HitBox/HitBox.cpp
    ./Server/Game_Engine/PlayerSystem/PlayerSystem.cpp
@@ -145,6 +146,8 @@ set(SERVER_FILES
 
 set(SERVER_INC_FILES
    ./Server/
+   ./Game_Engine/
+   ./Server/Network/
    ./Data/
    ./Server/Game_Engine/Entity/
    #./Server/Game_Engine/HitBox/
