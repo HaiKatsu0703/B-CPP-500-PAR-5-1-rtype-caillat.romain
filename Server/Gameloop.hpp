@@ -9,8 +9,8 @@
 
 #include "server.hpp"
 #include "Data.hpp"
-#include "Entity.hpp"
-#include "PlayerSystem.hpp"
+#include "../Game_Engine/Entity/Entity.hpp"
+#include "../Game_Engine/PlayerSystem/PlayerSystem.hpp"
 
 class Gameloop {
     public:

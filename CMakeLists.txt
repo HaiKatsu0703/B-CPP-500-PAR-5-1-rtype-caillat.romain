@@ -140,9 +140,9 @@ set(SERVER_FILES
    ./Server/Gameloop.cpp
    ./Server/main.cpp
    ./Server/Network/server.cpp
-   ./Server/Game_Engine/Entity/Entity.cpp
+   ./Game_Engine/Entity/Entity.cpp
    #./Server/Game_Engine/HitBox/HitBox.cpp
-   ./Server/Game_Engine/PlayerSystem/PlayerSystem.cpp
+   ./Game_Engine/PlayerSystem/PlayerSystem.cpp
    #./Server/Game_Engine/ShootSystem/ShootSystem.cpp
    )
 
@@ -151,11 +151,11 @@ set(SERVER_INC_FILES
    ./Game_Engine/
    ./Server/Network/
    ./Data/
-   ./Server/Game_Engine/Entity/
+   ./Game_Engine/Entity/
    #./Server/Game_Engine/HitBox/
-   ./Server/Game_Engine/PlayerSystem/
+   ./Game_Engine/PlayerSystem/
    #./Server/Game_Engine/ShootSystem/
-   ./Server/Game_Engine/
+   ./Game_Engine/
    )
 
 #/!\----------- BUILD THE PROJECT -----------/!\
