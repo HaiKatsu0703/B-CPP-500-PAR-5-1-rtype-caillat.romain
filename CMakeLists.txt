@@ -124,12 +124,14 @@ set(CLIENT_FILES
    ./Client/Graphical_manager/src/Entity.cpp
    ./Client/Graphical_manager/src/Sfml.cpp
    ./Client/Network/client.cpp
+   ./Game_Engine/Network.cpp
    )
 
 set(CLIENT_INC_FILES
    ./Data/
    ./Client/Graphical_manager/include/
    ./Client/Network/
+   ./Game_Engine/
    )
 
 #-------------- SET SERVER FILES --------------
