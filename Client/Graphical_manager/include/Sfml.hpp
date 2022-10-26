@@ -23,7 +23,7 @@ class Sfml {
         sf::Event Events(sf::Event event);
         void Update(Client *cli);
         void SendToServe(sf::Event event, Client *cli);
-        int Gameloop(Client *cli, boost::asio::io_service *io_service);
+        int Gameloop(Client *cli, asio::io_service *io_service);
         void SetSprites();
         void DrawSprites();
 

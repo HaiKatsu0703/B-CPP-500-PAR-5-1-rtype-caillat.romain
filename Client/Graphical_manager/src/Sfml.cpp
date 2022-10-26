@@ -29,7 +29,7 @@ void Sfml::Update(Client *cli)
     //std::cout << _entityVec[0]._posx << std::endl;
 }
 
-int Sfml::Gameloop(Client *cli, boost::asio::io_service *io_service)
+int Sfml::Gameloop(Client *cli, asio::io_service *io_service)
 {
     sf::Event event;
 

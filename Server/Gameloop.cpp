@@ -7,7 +7,7 @@
 
 #include "Gameloop.hpp"
 
-Gameloop::Gameloop(const int &port, boost::asio::io_service &service) : _io_service(service), _server(service, port), _entitysystem()
+Gameloop::Gameloop(const int &port, asio::io_service &service) : _io_service(service), _server(service, port), _entitysystem()
 {
 }
 
@@ -21,7 +21,7 @@ void Gameloop::run()
     dataFC tmp;
     // 
     tmp = _server.receive();
-    if (tmp._pAction != 42) {
+    if (tmp._pAction != 42 && tmp._pAction != -1) {
         std::cerr << "Unknown Connection\n";
     }
     std::vector<int> pos = {500, 500};

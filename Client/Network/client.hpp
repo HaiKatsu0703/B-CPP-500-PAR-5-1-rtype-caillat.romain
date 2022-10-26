@@ -6,16 +6,14 @@
 */
 #pragma once
 #include <iostream>
-#include <boost/asio.hpp>
-#include <boost/bind/bind.hpp>
-#include <boost/array.hpp>
+#include <array>
 
 #include "../../Data/Data.hpp"
 #include "../../Game_Engine/Network.hpp"
 
 class Client : public Network {
     public:
-        Client(boost::asio::io_service &io_service,
+        Client(asio::io_service &io_service,
             const std::string& host,
             const int port);
         ~Client();
@@ -25,6 +23,6 @@ class Client : public Network {
 
     private:
         std::vector<dataFS> _current_server_data;
-        boost::array<char, 1024> _ibuff;
-        std::istringstream _ibuff2;
+        std::array<char, 1024> _ibuff;
+        std::stringstream _ibuff2;
 };

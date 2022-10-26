@@ -6,13 +6,9 @@
 */
 
 // -lboost_serialization
-
-#include <boost/archive/binary_oarchive.hpp>
-#include <boost/archive/binary_iarchive.hpp>
-
 #include "client.hpp"
 
-Client::Client(boost::asio::io_service &io_service, const std::string &host, const int port
+Client::Client(asio::io_service &io_service, const std::string &host, const int port
             ) : Network(io_service, port, host)
 {
 }
@@ -53,10 +49,8 @@ Client::~Client()
 
 void Client::send(const dataFC &msg)
 {
-	std::ostringstream os;
-	boost::archive::binary_oarchive archive(os);
-
-	archive << msg;
+	std::stringstream os;
+	os << msg._pAction << msg._pDirection;
 	//std::cout << "sjnvoedfnvoni" << std::endl;
    sendData(os);
 }
@@ -71,16 +65,15 @@ void Client::receive()
 	// std::string data(_ibuff.begin(), _ibuff.end());
     // std::istringstream is(data);
 	_ibuff2 = receiveData();
-    boost::archive::binary_iarchive archive(_ibuff2);
 
     //archive >> _current_server_data;
 	_current_server_data.clear();
 	int len = 0;
-	archive >> len;
+	_ibuff2 >> len;
 	//std::cout << "LEN: " << len << std::endl;
 	for (int i = 0; i != len; i++) {
 		dataFS tmp;
-		archive >> tmp;
+		_ibuff2 >> tmp._type >> tmp._posx >> tmp._posy >> tmp._rectX >> tmp._rectY;
 		_current_server_data.push_back(tmp);
 	}
 	std::cout << _current_server_data[0]._posx << std::endl;
