@@ -1,1 +1,1 @@
-cd build && cmake .. && cmake --build . --parallel && cd .. && ./server && ./client
+mkdir build && cd build && cmake .. && cmake --build . --parallel && cd .. && move .\build\_deps\sfml-build\lib\Debug\*.dll .\Debug\
