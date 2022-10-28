@@ -14,92 +14,39 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_SFML_FLAGS sfml-graphics sfml-window sfml-system sfml-audio)
 set(CMAKE_BOOST_FLAGS -lpthread -lboost_serialization)
+#set(CMAKE_BOOST_INCLUDES -I ../build/vcpkg/packages/boost-asio_x64-linux/include/boost/asio.hpp)
 
 #-------------- Install SFML --------------
 add_subdirectory(Cmake_Sfml)
 
+#-------------- Install Asio --------------
+#add_subdirectory(Cmake_Asio)
+include(Cmake_Asio/FindAsio.cmake)
+
+
+#-------------- Install VCPKG --------------
+#execute_process(COMMAND bash -c "git clone https://github.com/Microsoft/vcpkg.git"
+#                        RESULT_VARIABLE CMD_ERROR)
+
 #------------------------------- BOOST ON WINDOWS -------------------------------
 if (MSVC)# On windows
-   # remove default warning level from CMAKE_CXX_FLAGS_INIT
-   #string (REGEX REPLACE "/W[0-4]" "" CMAKE_CXX_FLAGS_INIT "${CMAKE_CXX_FLAGS_INIT}")
-   #
-   ## Pass the powershell as admin user
-   #execute_process(COMMAND bash -c "start-process powershell -verb runas"
-   #                        RESULT_VARIABLE CMD_ERROR)
-   ## Install chocolatey package using PackageManagement
-   #execute_process(COMMAND bash -c "Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))"
-   #                        RESULT_VARIABLE CMD_ERROR)
-   ## choco install boost-msvc-12
-   #execute_process(COMMAND bash -c "choco install boost-msvc-12"
-   #                        RESULT_VARIABLE CMD_ERROR)
+   #execute_process(COMMAND bash -c ".\vcpkg\bootstrap-vcpkg.bat"
+   #                     RESULT_VARIABLE CMD_ERROR)
+   #execute_process(COMMAND bash -c ".\vcpkg\vcpkg install libboost-all-dev"#boost --triplet x64-windows-static
+   #                     RESULT_VARIABLE CMD_ERROR)
 
    # Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
    add_compile_options(/W4)
 else()# On Linux
-   ## Install Boost:Asio and Boost:Array
-   #set(INSTALL_BOOST "sudo apt install -y libboost-all-dev")
-   #MESSAGE("COMMAND : ${INSTALL_BOOST}")
-   #execute_process(COMMAND bash -c "${INSTALL_BOOST}"
+   #execute_process(COMMAND bash -c "./vcpkg/bootstrap-vcpkg.sh"
+   #                        RESULT_VARIABLE CMD_ERROR)
+   #execute_process(COMMAND bash -c "./vcpkg/vcpkg install boost-asio"
    #                        RESULT_VARIABLE CMD_ERROR)
    # lots of warnings
    add_compile_options(-Wall -Wextra -pedantic)
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
-
-#-------------- install CONAN --------------
-#if(NOT EXISTS "${CMAKE_BINARY_DIR}/conan.cmake")
-#message(STATUS "Downloading conan.cmake from https://github.com/conan-io/cmake-conan")
-#file(DOWNLOAD "https://raw.githubusercontent.com/conan-io/cmake-conan/master/conan.cmake"
-#"${CMAKE_BINARY_DIR}/conan.cmake")
-#endif()
-
-#-------------- install VCPKG --------------
-#set(CLONE_REPO "git clone https://github.com/microsoft/vcpkg")
-#if(MSVC)
-#   set(WIN_INSTALL_VCPKG "./${CMAKE_BINARY_DIR}/vcpkg/bootstrap-vcpkg.bat")
-#
-#   MESSAGE("COMMAND: ${CLONE_REPO}")
-#   execute_process(COMMAND bash -c "${CLONE_REPO}"
-#   RESULT_VARIABLE CMD_ERROR)
-#   
-#   MESSAGE("COMMAND: ${WIN_INSTALL_VCPKG}")
-#   execute_process(COMMAND bash -c "${WIN_INSTALL_VCPKG}"
-#   RESULT_VARIABLE CMD_ERROR)
-#
-#   if(!${CMD_ERROR})
-#      MESSAGE( STATUS "CMD_ERROR:" ${CMD_ERROR})
-#   endif()
-#   
-#   #message("CMAKE_BINARY_DIR is ${CMAKE_BINARY_DIR}")
-#   #message("CMAKE_CURRENT_BINARY_DIR is ${CMAKE_BINARY_DIR}")
-#
-#else()
-#
-#   set(LIN_INSTALL_VCPKG "./vcpkg/bootstrap-vcpkg.sh")
-#   set(LIN_INSTALL_SFML "./vcpkg/vcpkg install sfml")
-#
-#   #set(CONAN_INSTALL_CMD "conan install")
-#   
-#   MESSAGE("COMMAND: ${CLONE_REPO}")
-#   execute_process(COMMAND bash -c "${CLONE_REPO}"
-#   RESULT_VARIABLE CMD_ERROR)
-#
-#   MESSAGE("COMMAND: ${LIN_INSTALL_VCPKG}")
-#   execute_process(COMMAND bash -c "${LIN_INSTALL_VCPKG}"
-#   RESULT_VARIABLE CMD_ERROR)
-#
-#   MESSAGE("COMMAND: ${LIN_INSTALL_SFML}")
-#   execute_process(COMMAND bash -c "${LIN_INSTALL_SFML}"
-#   RESULT_VARIABLE CMD_ERROR)
-#
-#   if(!${CMD_ERROR})
-#      MESSAGE(STATUS "CMD_ERROR:" ${CMD_ERROR})
-#   endif()
-#
-#   #message("CMAKE_BINARY_DIR is ${CMAKE_BINARY_DIR}")
-#   #message("CMAKE_CURRENT_BINARY_DIR is ${CMAKE_BINARY_DIR}")
-#endif()
 
 
 #-------------- SET CLIENT FILES --------------
@@ -147,12 +94,49 @@ set(SERVER_INC_FILES
 add_executable(${CLIENT} ${CLIENT_FILES})
 add_executable(${SERVER} ${SERVER_FILES})
 
+#-------------- Install Boost using Conan --------------
+
+#target_link_libraries(${CLIENT}
+#    CONAN_PKG::boost
+#)
+#
+#target_include_directories(${CLIENT} PUBLIC
+#    ${CONAN_INCLUDE_DIRS_BOOST}
+#)
+#conan_basic_setup(${CLIENT})
+#
+#target_include_directories(${SERVER} PUBLIC
+#    ${CONAN_INCLUDE_DIRS_BOOST}
+#)
+#
+#include(build/conanbuildinfo.cmake)
+#conan_basic_setup(${SERVER})
+#
+#target_link_libraries(${SERVER}
+#    CONAN_PKG::boost
+#)
+
 #-------------- Link HPP Files --------------
 target_include_directories(${CLIENT} PRIVATE ${CLIENT_INC_FILES})
 target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
 
-#-------------- Compilation flags for sfml and boost --------------
-target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS})
+#set(CMAKE_INC_BOOST ./build/vcpkg/packages/boost-asio_x64-linux/include/boost/)
+#set(CMAKE_INC_ASIO ./build/vcpkg/packages/boost-asio_x64-linux/include/)
+##set(CMAKE_INC_SYS ./build/vcpkg/packages/boost-system_x64-linux/include/boost/)
+#set(CMAKE_INC_ERR_CODE ./build/vcpkg/packages/boost-system_x64-linux/include/boost/system/)
+#
+#target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_BOOST})
+#target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_BOOST})
+#
+#target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_ASIO})
+#target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_ASIO})
+#
+##target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_SYS})
+##target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_SYS})
+#
+#target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_ERR_CODE})
+#target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_ERR_CODE})
 
-target_link_libraries(${CLIENT} ${CMAKE_BOOST_FLAGS})
-target_link_libraries(${SERVER} ${CMAKE_BOOST_FLAGS})
+#-------------- Compilation flags for sfml and boost --------------
+target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS})
+target_link_libraries(${SERVER} PRIVATE asio ${CMAKE_BOOST_FLAGS})
