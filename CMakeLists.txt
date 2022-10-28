@@ -15,49 +15,33 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_SFML_FLAGS sfml-graphics sfml-window sfml-system sfml-audio)
 set(CMAKE_BOOST_FLAGS -lpthread -lboost_serialization)
 
-#-------------- Include and Install SFML --------------
-include(FetchContent)
-FetchContent_Declare(SFML
-                     GIT_REPOSITORY https://github.com/SFML/sfml
-                     GIT_TAG 2f11710abc5aa478503a7ff3f9e654bd2078ebab)
-FetchContent_MakeAvailable(SFML)
+#-------------- Install SFML --------------
+add_subdirectory(Cmake_Sfml)
 
 #------------------------------- BOOST ON WINDOWS -------------------------------
-# Pass as admin user :
-# start-process powershell -verb runas
-#
-# Install Chocolatey :
-# Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-#
-# Install Boost :
-# choco install boost-msvc-12
-#--------------------------------------------------------------------------------
-
 if (MSVC)# On windows
    # remove default warning level from CMAKE_CXX_FLAGS_INIT
-   string (REGEX REPLACE "/W[0-4]" "" CMAKE_CXX_FLAGS_INIT "${CMAKE_CXX_FLAGS_INIT}")
-   
-   # Pass the powershell as admin user
-   execute_process(COMMAND bash -c "start-process powershell -verb runas"
-                           RESULT_VARIABLE CMD_ERROR)
-
-   # Install chocolatey package using PackageManagement
-   execute_process(COMMAND bash -c "Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))"
-                           RESULT_VARIABLE CMD_ERROR)
-
-   # choco install boost-msvc-12
-   execute_process(COMMAND bash -c "choco install boost-msvc-12"
-                           RESULT_VARIABLE CMD_ERROR)
+   #string (REGEX REPLACE "/W[0-4]" "" CMAKE_CXX_FLAGS_INIT "${CMAKE_CXX_FLAGS_INIT}")
+   #
+   ## Pass the powershell as admin user
+   #execute_process(COMMAND bash -c "start-process powershell -verb runas"
+   #                        RESULT_VARIABLE CMD_ERROR)
+   ## Install chocolatey package using PackageManagement
+   #execute_process(COMMAND bash -c "Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))"
+   #                        RESULT_VARIABLE CMD_ERROR)
+   ## choco install boost-msvc-12
+   #execute_process(COMMAND bash -c "choco install boost-msvc-12"
+   #                        RESULT_VARIABLE CMD_ERROR)
 
    # Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
-   add_compile_options(-Wno-dev /W4)
+   add_compile_options(/W4)
 else()# On Linux
-   # Install Boost:Asio and Boost:Array
-   set(INSTALL_BOOST "sudo apt install -y libboost-all-dev")
-   MESSAGE("COMMAND : ${INSTALL_BOOST}")
-   execute_process(COMMAND bash -c "${INSTALL_BOOST}"
-                           RESULT_VARIABLE CMD_ERROR)
-# lots of warnings
+   ## Install Boost:Asio and Boost:Array
+   #set(INSTALL_BOOST "sudo apt install -y libboost-all-dev")
+   #MESSAGE("COMMAND : ${INSTALL_BOOST}")
+   #execute_process(COMMAND bash -c "${INSTALL_BOOST}"
+   #                        RESULT_VARIABLE CMD_ERROR)
+   # lots of warnings
    add_compile_options(-Wall -Wextra -pedantic)
 endif()
 
@@ -169,5 +153,6 @@ target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
 
 #-------------- Compilation flags for sfml and boost --------------
 target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS})
+
 target_link_libraries(${CLIENT} ${CMAKE_BOOST_FLAGS})
 target_link_libraries(${SERVER} ${CMAKE_BOOST_FLAGS})
