@@ -6,7 +6,6 @@
 */
 
 #include "Network.hpp"
-#include <boost/bind/bind.hpp>
 
 
 Network::Network(asio::io_service &ioService, const int port, const std::string &ipaddr) : 
