@@ -1,4 +1,4 @@
-# R-TYPE PROJECT
+# README
 Welcome to our R-Type project. This is a network video game: It's an emblematic video game of the horizontal scrolling shoot them up. This project is composed of severals parts: Network(Server & Client), CMake (Cross-platform software), Graphical Manager(The game prototype) and the Game Engine(Tools to create games).
 
 

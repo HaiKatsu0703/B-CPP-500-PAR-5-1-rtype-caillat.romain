@@ -14,40 +14,24 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_SFML_FLAGS sfml-graphics sfml-window sfml-system sfml-audio)
 set(CMAKE_BOOST_FLAGS -lpthread -lboost_serialization)
-#set(CMAKE_BOOST_INCLUDES -I ../build/vcpkg/packages/boost-asio_x64-linux/include/boost/asio.hpp)
+
 
 #-------------- Install SFML --------------
 add_subdirectory(Cmake_Sfml)
 
 #-------------- Install Asio --------------
-#add_subdirectory(Cmake_Asio)
 include(Cmake_Asio/FindAsio.cmake)
-
-
-#-------------- Install VCPKG --------------
-#execute_process(COMMAND bash -c "git clone https://github.com/Microsoft/vcpkg.git"
-#                        RESULT_VARIABLE CMD_ERROR)
 
 #------------------------------- BOOST ON WINDOWS -------------------------------
 if (MSVC)# On windows
-   #execute_process(COMMAND bash -c ".\vcpkg\bootstrap-vcpkg.bat"
-   #                     RESULT_VARIABLE CMD_ERROR)
-   #execute_process(COMMAND bash -c ".\vcpkg\vcpkg install libboost-all-dev"#boost --triplet x64-windows-static
-   #                     RESULT_VARIABLE CMD_ERROR)
-
-   # Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
-   add_compile_options(/W4)
+# Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
+add_compile_options(/W4)
 else()# On Linux
-   #execute_process(COMMAND bash -c "./vcpkg/bootstrap-vcpkg.sh"
-   #                        RESULT_VARIABLE CMD_ERROR)
-   #execute_process(COMMAND bash -c "./vcpkg/vcpkg install boost-asio"
-   #                        RESULT_VARIABLE CMD_ERROR)
-   # lots of warnings
-   add_compile_options(-Wall -Wextra -pedantic)
+# lots of warnings
+add_compile_options(-Wall -Wextra -pedantic)
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
-
 
 #-------------- SET CLIENT FILES --------------
 set(CLIENT_FILES
@@ -94,49 +78,31 @@ set(SERVER_INC_FILES
 add_executable(${CLIENT} ${CLIENT_FILES})
 add_executable(${SERVER} ${SERVER_FILES})
 
-#-------------- Install Boost using Conan --------------
-
-#target_link_libraries(${CLIENT}
-#    CONAN_PKG::boost
-#)
-#
-#target_include_directories(${CLIENT} PUBLIC
-#    ${CONAN_INCLUDE_DIRS_BOOST}
-#)
-#conan_basic_setup(${CLIENT})
-#
-#target_include_directories(${SERVER} PUBLIC
-#    ${CONAN_INCLUDE_DIRS_BOOST}
-#)
-#
-#include(build/conanbuildinfo.cmake)
-#conan_basic_setup(${SERVER})
-#
-#target_link_libraries(${SERVER}
-#    CONAN_PKG::boost
-#)
-
 #-------------- Link HPP Files --------------
 target_include_directories(${CLIENT} PRIVATE ${CLIENT_INC_FILES})
 target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
 
-#set(CMAKE_INC_BOOST ./build/vcpkg/packages/boost-asio_x64-linux/include/boost/)
-#set(CMAKE_INC_ASIO ./build/vcpkg/packages/boost-asio_x64-linux/include/)
-##set(CMAKE_INC_SYS ./build/vcpkg/packages/boost-system_x64-linux/include/boost/)
-#set(CMAKE_INC_ERR_CODE ./build/vcpkg/packages/boost-system_x64-linux/include/boost/system/)
-#
-#target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_BOOST})
-#target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_BOOST})
-#
-#target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_ASIO})
-#target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_ASIO})
-#
-##target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_SYS})
-##target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_SYS})
-#
-#target_include_directories(${CLIENT} PRIVATE ${CMAKE_INC_ERR_CODE})
-#target_include_directories(${SERVER} PRIVATE ${CMAKE_INC_ERR_CODE})
-
 #-------------- Compilation flags for sfml and boost --------------
 target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS})
 target_link_libraries(${SERVER} PRIVATE asio ${CMAKE_BOOST_FLAGS})
+
+#-------------- Install Doxygen --------------
+include(Cmake_Doxygen/FindDoxygen.cmake)
+
+#-------------- Generate Doxygen files --------------
+option(BUILD_DOC "Build documentation" ON)
+FIND_PACKAGE(Doxygen)
+if (DOXYGEN_FOUND)
+   set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Docs/Doxyfile.in)
+   set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
+
+   configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
+   message("Doxygen build started")
+
+   add_custom_target(doc_doxygen ALL
+      COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
+      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+   )
+else (DOXYGEN_FOUND)
+  message("Doxygen need to be installed to generate the doxygen documentation")
+endif (DOXYGEN_FOUND)
