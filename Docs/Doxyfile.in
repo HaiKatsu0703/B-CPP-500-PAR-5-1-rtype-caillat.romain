@@ -1,0 +1,9 @@
+OUTPUT_DIRECTORY    =   @CMAKE_CURRENT_SOURCE_DIR@/Docs/Docs_Doxygen/
+OUTPUT              =   @CMAKE_CURRENT_SOURCE_DIR@/ @CMAKE_CURRENT_SOURCE_DIR@/Docs
+INPUT               =   @CMAKE_CURRENT_SOURCE_DIR@/README.md \
+                        @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/Entity/Entity.hpp \
+                        @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/Hitbox/Hitbox.hpp \
+                        @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/PlayerSystem/PlayerSystem.hpp \
+                        @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ShootSystem/ShootSystem.hpp \
+                        @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ISystem/ISystem.hpp
+PROJECT_NAME        =   "R-TYPE PROJECT"
