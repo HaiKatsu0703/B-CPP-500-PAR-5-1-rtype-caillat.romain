@@ -21,7 +21,7 @@ class Gameloop {
          * @param ip 
          * @param service 
          */
-        Gameloop(const int &port, asio::io_service &service);
+        Gameloop(const int &port, asio::io_context &service);
         /**
          * @brief Destroy the Gameloop object
          * 
@@ -42,7 +42,7 @@ class Gameloop {
 
     protected:
     private:
-        asio::io_service &_io_service;
+        asio::io_context &_io_context;
         Server _server;
         EntitySystem _entitysystem;
         PlayerSystem _playersystem;

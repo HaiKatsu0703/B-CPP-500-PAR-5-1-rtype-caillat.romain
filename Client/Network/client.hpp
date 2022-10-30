@@ -13,7 +13,7 @@
 
 class Client : public Network {
     public:
-        Client(asio::io_service &io_service,
+        Client(asio::io_context &io_context,
             const std::string& host,
             const int port);
         ~Client();

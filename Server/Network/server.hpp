@@ -12,7 +12,7 @@
 
 class Server : public Network {
     public:
-        Server(asio::io_service &ioService, const int port);
+        Server(asio::io_context &ioService, const int port);
         ~Server();
         dataFC &receive();
         void send(const std::vector<dataFS> &_data);

@@ -6,9 +6,9 @@
 */
 
 #include "Network.hpp"
+#include <asio/ip/udp.hpp>
 
-
-Network::Network(asio::io_service &ioService, const int port, const std::string &ipaddr) : 
+Network::Network(asio::io_context &ioService, const int port, const std::string &ipaddr) : 
 _ipAddr(ipaddr), _port(port), _ioService(ioService),
 _socket(ioService, asio::ip::udp::endpoint(asio::ip::udp::v4(), port))
 {
@@ -16,9 +16,9 @@ _socket(ioService, asio::ip::udp::endpoint(asio::ip::udp::v4(), port))
     asio::ip::udp::resolver::query query(_ipAddr, std::to_string(port));
     asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
     _endpoint = *iter;
-};
+}
 
-Network::Network(asio::io_service &ioService, const int port) : 
+Network::Network(asio::io_context &ioService, const int port) : 
 _ipAddr(""), _port(port), _ioService(ioService),
 _endpoint(asio::ip::udp::endpoint(asio::ip::udp::v4(), port)),
 _socket(ioService, _endpoint)
