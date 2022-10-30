@@ -13,14 +13,58 @@
 
 class Network {
     public:
+        /**
+         * @brief Construct a new Network object
+         * 
+         * @param ioService 
+         * @param port 
+         * @param ipaddr 
+         */
         Network(asio::io_context &ioService, const int port, const std::string &ipaddr);
+        
+        /**
+         * @brief Construct a new Network object
+         * 
+         * @param ioService 
+         * @param port 
+         */
         Network(asio::io_context &ioService, const int port);
+        
+        /**
+         * @brief Destroy the Network object
+         * 
+         */
         ~Network();
+
+        /**
+         * @brief Receive the Data
+         * 
+         * @return std::stringstream 
+         */
         std::stringstream receiveData();
+        
+        /**
+         * @brief Send the Data
+         * 
+         * @param buffer 
+         */
         void sendData(const std::stringstream &buffer);
 
     protected:
+        /**
+         * @brief Send Handler
+         * 
+         * @param er 
+         * @param bytes_transferred 
+         */
         void sendHandler(const asio::error_code &er, std::size_t bytes_transferred);
+        
+        /**
+         * @brief Receive Handler
+         * 
+         * @param er 
+         * @param bytes_transferred 
+         */
         void recvHandler(const asio::error_code &er, std::size_t bytes_transferred);
         int _port;
         std::string _ipAddr;

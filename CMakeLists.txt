@@ -28,7 +28,7 @@ if (MSVC)# On windows
 add_compile_options(/W4)
 else()# On Linux
 # lots of warnings
-add_compile_options(-Wall -Wextra -pedantic)
+add_compile_options(-Wall -Wextra)
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
