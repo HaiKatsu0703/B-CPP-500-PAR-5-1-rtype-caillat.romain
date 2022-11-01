@@ -18,5 +18,5 @@ class Server : public Network {
         void send(const std::vector<dataFS> &_data);
 
     private:
-        dataFC _currentData;        
+        dataFC _currentData;
 };

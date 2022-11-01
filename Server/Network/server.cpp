@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2022
-** B-CPP-500-PAR-5-1-rtype-caillat.romain [WSL : Ubuntu-22.04]
+** B-CPP-500-PAR-5-1-rtype-caillat.romain
 ** File description:
 ** server
 */
