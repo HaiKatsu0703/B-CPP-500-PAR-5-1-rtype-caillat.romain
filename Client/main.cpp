@@ -23,5 +23,5 @@ int main(int ac, char **av)
 	d._pAction = 42;
 
 	client.send(d);
-	sfml.Gameloop(&client, &io_context);
+	//sfml.Gameloop(&client, &io_context);
 }
