@@ -29,7 +29,7 @@ void Sfml::Update(Client *cli)
     //std::cout << _entityVec[0]._posx << std::endl;
 }
 
-int Sfml::Gameloop(Client *cli, asio::io_service *io_service)
+int Sfml::Gameloop(Client *cli, asio::io_context *io_context)
 {
     sf::Event event;
 
@@ -42,14 +42,15 @@ int Sfml::Gameloop(Client *cli, asio::io_service *io_service)
         }
         _wn.clear();
         DrawSprites();
-        if (_entityVec.size() > 0) {
-            for (size_t i = 0; i != _entityVec.size(); ++i)
-                _wn.draw(_entity.UpdatePositions(_entity.GetTypeRec(_entityVec[i]._type), _entityVec[i]._posx, _entityVec[i]._posy));    
-        }
+        //if (_entityVec.size() > 0) {
+        //    for (size_t i = 0; i != _entityVec.size(); ++i)
+        //        _wn.draw(_entity.UpdatePositions(_entity.GetTypeRec(_entityVec[i]._type), _entityVec[i]._posx, _entityVec[i]._posy));    
+        //}
         _wn.display();
-        Update(cli);
-        io_service->run();
+        //Update(cli);
+        //io_context->run();
     }
+	
     return 0;
 }
 
@@ -81,18 +82,26 @@ void Sfml::SendToServe(sf::Event event, Client *cli)
         data._pAction = 2;
         data._pDirection = -1;
     }
-    cli->send(data);
+    //cli->send(data);
 }
 
 void Sfml::SetSprites()
 {
     if (!_bcktext.loadFromFile("./Client/Graphical_manager/assets/background.png"))
         std::cout << "couldn't load background asset" << std::endl;
+    
     _bcksprt.setTexture(_bcktext);
 }
 
 void Sfml::DrawSprites()
 {
+    sf::Sprite sprt;
+    //sprt = _entity.GetSprite();
+    //sprt.setPosition(_x, _y);
+
     _wn.draw(_bcksprt);
     //_wn.draw(_entity.UpdatePositions(_entity.GetTypeRec(0), _x, _y));
+    //_wn.draw(sprt);
+
+    _wn.draw(sprt);
 }
