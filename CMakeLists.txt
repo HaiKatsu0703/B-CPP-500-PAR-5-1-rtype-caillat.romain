@@ -24,11 +24,29 @@ include(Cmake_Asio/FindAsio.cmake)
 
 #------------------------------- BOOST ON WINDOWS -------------------------------
 if (MSVC)# On windows
-# Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
-add_compile_options(/W4)
+   # Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
+   add_compile_options(/W4)
 else()# On Linux
-# lots of warnings
-add_compile_options(-Wall -Wextra)
+   # lots of warnings
+   add_compile_options(-Wall -Wextra)
+   #-------------- Install Doxygen --------------
+   include(Cmake_Doxygen/FindDoxygen.cmake)
+
+   #-------------- Generate Doxygen files --------------
+   option(BUILD_DOC "Build documentation" ON)
+   FIND_PACKAGE(Doxygen)
+   if (DOXYGEN_FOUND)
+      set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Docs/Doxyfile.in)
+      set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
+      configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
+      message("Doxygen build started")
+      add_custom_target(doc_doxygen ALL
+         COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
+         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+      )
+   else (DOXYGEN_FOUND)
+     message("Doxygen need to be installed to generate the doxygen documentation")
+   endif (DOXYGEN_FOUND)
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
@@ -85,24 +103,3 @@ target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
 #-------------- Compilation flags for sfml and boost --------------
 target_link_libraries(${CLIENT} PRIVATE asio ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS})
 target_link_libraries(${SERVER} PRIVATE asio ${CMAKE_BOOST_FLAGS})
-
-#-------------- Install Doxygen --------------
-include(Cmake_Doxygen/FindDoxygen.cmake)
-
-#-------------- Generate Doxygen files --------------
-option(BUILD_DOC "Build documentation" ON)
-FIND_PACKAGE(Doxygen)
-if (DOXYGEN_FOUND)
-   set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Docs/Doxyfile.in)
-   set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
-
-   configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
-   message("Doxygen build started")
-
-   add_custom_target(doc_doxygen ALL
-      COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
-      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-   )
-else (DOXYGEN_FOUND)
-  message("Doxygen need to be installed to generate the doxygen documentation")
-endif (DOXYGEN_FOUND)
