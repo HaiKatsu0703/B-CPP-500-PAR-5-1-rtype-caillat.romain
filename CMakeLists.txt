@@ -13,7 +13,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_SFML_FLAGS sfml-graphics sfml-window sfml-system sfml-audio)
-set(CMAKE_BOOST_FLAGS -lpthread -lboost_serialization)
+set(CMAKE_BOOST_FLAGS -lpthread)
 
 
 #-------------- Install SFML --------------
@@ -83,7 +83,7 @@ target_include_directories(${CLIENT} PRIVATE ${CLIENT_INC_FILES})
 target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
 
 #-------------- Compilation flags for sfml and boost --------------
-target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS})
+target_link_libraries(${CLIENT} PRIVATE asio ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS})
 target_link_libraries(${SERVER} PRIVATE asio ${CMAKE_BOOST_FLAGS})
 
 #-------------- Install Doxygen --------------
