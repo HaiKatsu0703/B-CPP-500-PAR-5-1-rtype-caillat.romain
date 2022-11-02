@@ -19,6 +19,8 @@ class Entity {
 
         sf::RectangleShape UpdatePositions(sf::RectangleShape rec, int x, int y);
         sf::RectangleShape GetTypeRec(int type);
+
+        sf::Sprite GetSprite();
         
         
         //sf::RectangleShape GetEntity(int id);
@@ -32,7 +34,13 @@ class Entity {
         int _x;
         int _y;
         size_t _type;
+        int _playerStatus;
         sf::RectangleShape _rec;
         std::vector<sf::RectangleShape> _entity;
-        std::vector<sf::Vector2f> _positions;
+
+        std::vector<sf::Texture> _entity_text;   
+        std::vector<sf::Sprite> _player_sprt;
+        sf::Clock _clk;
+
+        std::vector<sf::Sprite> _bullets;
 };
