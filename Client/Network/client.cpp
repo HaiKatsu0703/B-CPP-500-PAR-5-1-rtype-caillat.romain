@@ -8,7 +8,7 @@
 // -lboost_serialization
 #include "client.hpp"
 
-Client::Client(asio::io_context &io_context, const std::string &host, const int port
+Client::Client(asio::io_context &io_context, const std::string &host, const std::string &port
             ) : Network(io_context, port, host)
 {
 }

@@ -8,16 +8,16 @@
 #include "Network.hpp"
 #include <asio/ip/udp.hpp>
 
-Network::Network(asio::io_context &ioService, const int port, const std::string &ipaddr) : 
-_ipAddr(ipaddr), _port(port), _ioService(ioService),
-_socket(ioService, asio::ip::udp::endpoint(asio::ip::udp::v4(), port))
+Network::Network(asio::io_context &ioService, const std::string &port, const std::string &ipaddr) : 
+_ipAddr(ipaddr), _port(std::stoi(port)), _ioService(ioService),
+_socket(asio::ip::udp::socket(ioService))
 {
     asio::ip::udp::resolver resolver(ioService);
-    auto tmp_endpoint = resolver.resolve(_ipAddr, "http");
+    auto tmp_endpoint = resolver.resolve(_ipAddr, port);
     asio::error_code ec;
     auto f_endpoint = asio::connect(_socket, tmp_endpoint.begin(), tmp_endpoint.end(), ec);
 
-    _endpoint = (asio::ip::udp::endpoint &)f_endpoint;
+    _endpoint = f_endpoint->endpoint();
     // asio::ip::udp::resolver resolver(_ioService);
     // asio::ip::udp::resolver::query query(_ipAddr, std::to_string(port));
     // asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
