@@ -82,5 +82,6 @@ void Client::receive()
 
 std::vector<dataFS> Client::get_current_data(int status)
 {
-	_ibuff2 = receiveData();
+	receive();
+	return _current_server_data;
 }
