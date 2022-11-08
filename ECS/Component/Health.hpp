@@ -7,9 +7,9 @@
 
 #pragma once
 
-#include "IComponent.hpp"
+#include "BaseComponent.hpp"
 
-class HealthComp : public IComponent {
+class HealthComp : public BaseComponent {
     public:
         HealthComp(int hp = 100);
         ~HealthComp();
