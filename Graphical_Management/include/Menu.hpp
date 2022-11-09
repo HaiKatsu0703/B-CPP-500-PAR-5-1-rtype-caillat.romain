@@ -22,7 +22,7 @@ namespace Graphical {
             int MenuGameloop(sf::RenderWindow *wn);
             void ScenesHandling(sf::RenderWindow *wn, int button_clicked);
 
-            void Draw(sf::RenderWindow *wn, int scene);
+            void Draw(sf::RenderWindow *wn);
             int ClickOnButton(sf::RenderWindow *wn);
 
         protected:
