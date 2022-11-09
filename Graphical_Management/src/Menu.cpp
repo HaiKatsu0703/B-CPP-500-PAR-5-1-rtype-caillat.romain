@@ -7,7 +7,7 @@
 
 #include "Menu.hpp"
 
-Graphical::Menu::Menu(int width, int height) : _width(width), _height(height)
+Graphical::Menu::Menu(int width, int height) : _width(width), _height(height), _scene("Menu")
 {
     sf::Texture text;
     sf::Sprite sprt; 
@@ -43,7 +43,6 @@ Graphical::Menu::Menu(int width, int height) : _width(width), _height(height)
     _sprites[3].setPosition((_width/2) - 180, (_height/2));
     _sprites[4].setPosition((_width/2) - 180, (_height/2) + 150);
     _sprites[5].setPosition((_width/2) - 180, (_height/2) + 200);
-    _scene = "Menu";
 }
 
 Graphical::Menu::~Menu()
@@ -63,9 +62,10 @@ int Graphical::Menu::MenuGameloop(sf::RenderWindow *wn)
         }
         wn->clear();
         ScenesHandling(wn, button_clicked);
+        Draw(wn);
+        wn->display();
         if (_scene == "Exit")
             break;
-        wn->display();
     }
     return 0;
 }
@@ -73,33 +73,35 @@ int Graphical::Menu::MenuGameloop(sf::RenderWindow *wn)
 void Graphical::Menu::ScenesHandling(sf::RenderWindow *wn, int button_clicked)
 {
     if (_scene == "Menu") {
-        switch (button_clicked)
-        {
+        switch (button_clicked) {
             case 1:
-                Draw(wn, 1);
                 _scene = "Start";  
                 break;
             case 2:
-                Draw(wn, 2);
                 _scene = "Option";
                 break;
             case 3:
                 _scene = "Exit";
                 break;
-            default:
-                Draw(wn, 0);
+        }
+    }
+    if (_scene == "Option") {
+        switch (button_clicked) {
+            case 4:
+                _scene = "Menu";
                 break;
         }
     }
+
 }
 
-void Graphical::Menu::Draw(sf::RenderWindow *wn, int scene)
+void Graphical::Menu::Draw(sf::RenderWindow *wn)
 {
-    if (scene == 0) {
+    if (_scene == "Menu") {
       for (size_t i = 0; i != 5; ++i)
         wn->draw(_sprites[i]);  
     }
-    if (scene == 1) {
+    if (_scene == "Option") {
         wn->draw(_sprites[0]);
         wn->draw(_sprites[5]);
     }
