@@ -13,18 +13,5 @@ int main()
 
     Graphical::Sfml sfml("Test", 1280, 720);
     ret = sfml.GetMenu().MenuGameloop(sfml.GetWindow());
-    //while (ret != 0) {
-    //    std::cout << ret << std::endl;
-    //    switch (ret) {
-    //        case 1:
-    //            ret = sfml.GetMenu().StartLoop(sfml.GetWindow());
-    //            break;
-    //        case 2:
-    //            ret = sfml.GetMenu().OptionLoop(sfml.GetWindow());
-    //            break;
-    //    }
-    //}
-    //menu.Gameloop(sfml.GetWindow());
-    //sfml.Gameloop();
     return 0;
 }
