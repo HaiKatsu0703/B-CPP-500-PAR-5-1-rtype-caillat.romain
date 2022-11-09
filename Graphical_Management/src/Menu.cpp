@@ -1,0 +1,135 @@
+/*
+** EPITECH PROJECT, 2022
+** B-CPP-500-PAR-5-1-rtype-caillat.romain [WSL: Ubuntu-22.04]
+** File description:
+** Menu
+*/
+
+#include "Menu.hpp"
+
+Graphical::Menu::Menu(int width, int height) : _width(width), _height(height)
+{
+    sf::Texture text;
+    sf::Sprite sprt; 
+    
+    for (int i = 0; i != 6; ++i) {
+        _textures.push_back(text);    
+        _sprites.push_back(sprt);
+    }
+
+    if (!_textures[0].loadFromFile("./Graphical_Management/assets/background.jpg"))
+        std::cout << "Couldn't load background asset" << std::endl;
+
+    if (!_textures[1].loadFromFile("./Graphical_Management/assets/logo_rtype.png"))
+        std::cout << "Couldn't load background asset" << std::endl;
+    
+    if (!_textures[2].loadFromFile("./Graphical_Management/assets/start_btn.png"))
+        std::cout << "Couldn't load background asset" << std::endl;
+
+    if (!_textures[3].loadFromFile("./Graphical_Management/assets/options_btn.png"))
+        std::cout << "Couldn't load background asset" << std::endl;
+
+    if (!_textures[4].loadFromFile("./Graphical_Management/assets/exit_btn.png"))
+        std::cout << "Couldn't load background asset" << std::endl;
+    
+    if (!_textures[5].loadFromFile("./Graphical_Management/assets/back_btn.png"))
+        std::cout << "Couldn't load background asset" << std::endl;
+    
+    for (size_t i = 0; i != _textures.size(); ++i)
+        _sprites[i].setTexture(_textures[i]);
+
+    _sprites[1].setPosition((_width/4) - 200, (_height/4) - 150);
+    _sprites[2].setPosition((_width/2) - 180, (_height/2) - 150);
+    _sprites[3].setPosition((_width/2) - 180, (_height/2));
+    _sprites[4].setPosition((_width/2) - 180, (_height/2) + 150);
+    _sprites[5].setPosition((_width/2) - 180, (_height/2) + 200);
+    _scene = "Menu";
+}
+
+Graphical::Menu::~Menu()
+{
+}
+
+int Graphical::Menu::MenuGameloop(sf::RenderWindow *wn)
+{
+    int button_clicked;
+    sf::Event event;
+
+    while (event.type != sf::Event::Closed) {
+        while (wn->pollEvent(event)) {
+            if (event.type == sf::Event::Closed)
+                break;
+            button_clicked = ClickOnButton(wn);
+        }
+        wn->clear();
+        ScenesHandling(wn, button_clicked);
+        if (_scene == "Exit")
+            break;
+        wn->display();
+    }
+    return 0;
+}
+
+void Graphical::Menu::ScenesHandling(sf::RenderWindow *wn, int button_clicked)
+{
+    if (_scene == "Menu") {
+        switch (button_clicked)
+        {
+            case 1:
+                Draw(wn, 1);
+                _scene = "Start";  
+                break;
+            case 2:
+                Draw(wn, 2);
+                _scene = "Option";
+                break;
+            case 3:
+                _scene = "Exit";
+                break;
+            default:
+                Draw(wn, 0);
+                break;
+        }
+    }
+}
+
+void Graphical::Menu::Draw(sf::RenderWindow *wn, int scene)
+{
+    if (scene == 0) {
+      for (size_t i = 0; i != 5; ++i)
+        wn->draw(_sprites[i]);  
+    }
+    if (scene == 1) {
+        wn->draw(_sprites[0]);
+        wn->draw(_sprites[5]);
+    }
+}
+
+int Graphical::Menu::ClickOnButton(sf::RenderWindow *wn)
+{
+    sf::Vector2f mouse = wn->mapPixelToCoords(sf::Mouse::getPosition(*wn));
+    sf::FloatRect StartButton = _sprites[2].getGlobalBounds();
+    sf::FloatRect OptionButton = _sprites[3].getGlobalBounds();
+    sf::FloatRect ExitButton = _sprites[4].getGlobalBounds();
+    sf::FloatRect BackButton = _sprites[5].getGlobalBounds();
+
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
+        if (StartButton.contains(mouse)) {
+            std::cout << "START" << std::endl;
+            return 1;
+        }
+        if (OptionButton.contains(mouse)) {
+            std::cout << "OPTION" << std::endl;
+            return 2;
+        }
+        if (ExitButton.contains(mouse)) {
+            std::cout << "Tu joue à quoi là ?!" << std::endl;
+            return 3;
+        }
+        if (BackButton.contains(mouse)) {
+            std::cout << "BACK" << std::endl;
+            return 4;
+        }
+    }
+    return 0;
+}
