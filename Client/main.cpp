@@ -6,7 +6,7 @@
 */
 
 #include "Network/client.hpp"
-#include "Sfml.hpp"
+#include "Game.hpp"
 
 int main(int ac, char **av)
 {
@@ -17,11 +17,11 @@ int main(int ac, char **av)
         return 84;
     }
 	Client client(io_context, av[1], av[2]);
-	Sfml sfml("R-Type", 1280, 720);
+	Game game("R-Type", 1280, 720);
 	dataFC d;
 	d._pDirection = 42;
 	d._pAction = 42;
 
 	client.send(d);
-	//sfml.Gameloop(&client, &io_context);
+	game.Gameloop(&client, &io_context);
 }
