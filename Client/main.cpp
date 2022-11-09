@@ -20,7 +20,7 @@ int main(int ac, char **av)
 	Game game("R-Type", 1280, 720);
 	dataFC d;
 	d._pDirection = 42;
-	d._pAction = 42;
+	d._pAction = -1;
 
 	client.send(d);
 	game.Gameloop(&client, &io_context);
