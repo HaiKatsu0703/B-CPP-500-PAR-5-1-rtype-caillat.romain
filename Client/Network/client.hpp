@@ -15,7 +15,7 @@ class Client : public Network {
     public:
         Client(asio::io_context &io_context,
             const std::string& host,
-            const int port);
+            const std::string &port);
         ~Client();
         void send(const dataFC &msg);
         void receive();

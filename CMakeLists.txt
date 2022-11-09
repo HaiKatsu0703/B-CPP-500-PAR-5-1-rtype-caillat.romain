@@ -17,10 +17,13 @@ set(CMAKE_BOOST_FLAGS -lpthread)
 
 
 #-------------- Install SFML --------------
-add_subdirectory(Cmake_Sfml)
+#add_subdirectory(Cmake_Sfml)
+message("Downloading PACKAGE SFML (GRAPHIC LIB)")
+include(CMake/Cmake_Sfml/FindSfml.cmake)
 
 #-------------- Install Asio --------------
-include(Cmake_Asio/FindAsio.cmake)
+message("Downloading PACKAGE ASIO (NETWORK LIB)")
+include(CMake/Cmake_Asio/FindAsio.cmake)
 
 #------------------------------- BOOST ON WINDOWS -------------------------------
 if (MSVC)# On windows
@@ -30,7 +33,9 @@ else()# On Linux
    # lots of warnings
    add_compile_options(-Wall -Wextra)
    #-------------- Install Doxygen --------------
-   include(Cmake_Doxygen/FindDoxygen.cmake)
+   message("Downloading PACKAGE DOXYGEN (DOC LIB)")
+   include(CMake/Cmake_Doxygen/FindDoxygen.cmake)
+   #include(Cmake_Doxygen/FindDoxygen.cmake)
 
    #-------------- Generate Doxygen files --------------
    option(BUILD_DOC "Build documentation" ON)

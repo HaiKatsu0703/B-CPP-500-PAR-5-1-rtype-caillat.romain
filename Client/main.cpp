@@ -16,7 +16,7 @@ int main(int ac, char **av)
     if (ac != 3) {
         return 84;
     }
-	Client client(io_context, av[1], atoi(av[2]));
+	Client client(io_context, av[1], av[2]);
 	Sfml sfml("R-Type", 1280, 720);
 	dataFC d;
 	d._pDirection = 42;

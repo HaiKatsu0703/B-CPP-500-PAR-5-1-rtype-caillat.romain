@@ -20,7 +20,7 @@ class Network {
          * @param port 
          * @param ipaddr 
          */
-        Network(asio::io_context &ioService, const int port, const std::string &ipaddr);
+        Network(asio::io_context &ioService, const std::string &port, const std::string &ipaddr);
         
         /**
          * @brief Construct a new Network object
