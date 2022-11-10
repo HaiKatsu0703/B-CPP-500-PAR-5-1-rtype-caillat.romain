@@ -9,8 +9,7 @@
 
 #include <iostream>
 #include <boost/asio.hpp>
-#include <asio.hpp>
-#include <asio/error_code.hpp>
+#include <boost/system/error_code.hpp>
 
 class Network {
     public:
