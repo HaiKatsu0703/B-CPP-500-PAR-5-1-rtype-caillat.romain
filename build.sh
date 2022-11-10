@@ -1,1 +1,2 @@
-rm -rf build && mkdir build -p && cd build && cmake .. && cmake --build . --parallel && cd ..
+# rm -rf build && mkdir build -p && cd build && cmake .. && cmake --build . --parallel && cd ..
+rm -rf build && mkdir build -p && cd build && conan install .. --build=missing  -s compiler.libcxx=libstdc++11 && cmake .. && cmake --build . --parallel && cd ..

@@ -1,1 +1,1 @@
-mkdir build && cd build && cmake .. && cmake --build . --parallel && cd .. && move .\build\_deps\sfml-build\lib\Debug\*.dll .\Debug\
+cd build &&  conan install .. --build=missing  -s compiler.libcxx=libstdc++11 && cmake ../ && cmake --build . --parallel && cd .. && move .\build\_deps\sfml-build\lib\Debug\*.dll .\Debug\
