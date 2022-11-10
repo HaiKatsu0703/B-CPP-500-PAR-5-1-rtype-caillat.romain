@@ -47,7 +47,9 @@ Entity& Entity::operator= (const Entity& entity)
 
 bool Entity::CheckIfHaveComp()
 {
-    return false;
+    if (_list_component.size() == 0)
+        return false;
+    return true;
 }
 
 EntityManager::EntityManager(int max_entities)
@@ -70,6 +72,7 @@ void EntityManager::CreateEntity(std::shared_ptr<Entity> entity)
         {
             entity.get()->SetId(i.get()->GetId());
             _list_entity[i.get()->GetId()] = entity;
+            return;
             
         }
     }
