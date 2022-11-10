@@ -20,7 +20,7 @@ void Entity::DeleteComp(ComponentType componentType)
 {
     for (int i = 0; i != _list_component.size(); i++)
     {
-        if (_list_component[i].getType() == componentType)
+        if (_list_component[i]->getType() == componentType)
         {
             _list_component.erase(_list_component.begin() + i);
             return;
@@ -32,7 +32,7 @@ bool Entity::CheckComp(ComponentType componentType)
 {
     for (auto i : _list_component)
     {
-        if (i.getType() == componentType)
+        if (i->getType() == componentType)
             return true;
     }
     return false;
@@ -54,7 +54,7 @@ EntityManager::EntityManager(int max_entities)
 {
     for (int i = 0; i != max_entities; i++)
     {
-        _list_entity.push_back(i);
+        _list_entity.push_back(std::make_shared<Entity>(i));
     }
 }
 
@@ -62,13 +62,15 @@ EntityManager::~EntityManager()
 {
 }
 
-void EntityManager::CreateEntity(Entity entity)
+void EntityManager::CreateEntity(std::shared_ptr<Entity> entity)
 {
     for (auto i: _list_entity)
     {
-        if (i.CheckIfHaveComp() == false)
+        if (i->CheckIfHaveComp() == false)
         {
-            i = entity;
+            entity.get()->SetId(i.get()->GetId());
+            _list_entity[i.get()->GetId()] = entity;
+            
         }
     }
 }
@@ -77,9 +79,9 @@ void EntityManager::DeleteEntity(int id)
 {
     for (auto i: _list_entity)
     {
-        if (i.GetId() == id)
+        if (i->GetId() == id)
         {
-            i.DeleteListComponent();
+            i->DeleteListComponent();
         }
     }
 }
