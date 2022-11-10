@@ -17,4 +17,5 @@ enum ComponentType {
     Weapon,
     Ia,
     Gravity,
+    Shoot,
 };
