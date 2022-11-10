@@ -8,7 +8,7 @@
 #include "server.hpp"
 #include <ostream>
 
-Server::Server(asio::io_context &ioService, const int port) : Network(ioService, port)
+Server::Server(boost::asio::io_service &ioService, const int port) : Network(ioService, port)
 {
 
 }
