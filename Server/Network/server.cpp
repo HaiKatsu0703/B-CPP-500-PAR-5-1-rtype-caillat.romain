@@ -19,9 +19,9 @@ Server::~Server()
 
 dataFC &Server::receive()
 {
-    std::stringstream is(receiveData());
+    std::istringstream is(receiveData().str());
     is >> _currentData._pAction >> _currentData._pDirection;
-    if (!std::isdigit(_currentData._pAction)) {
+    if (std::isdigit(_currentData._pAction)) {
         _currentData._pAction = -1;
         _currentData._pDirection = -1;
     }

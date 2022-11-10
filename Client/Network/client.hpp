@@ -13,9 +13,7 @@
 
 class Client : public Network {
     public:
-        Client(boost::asio::io_service &io_context,
-            const std::string& host,
-            const std::string &port);
+        Client(boost::asio::io_service &io_context, const std::string& host, const int port);
         ~Client();
         void send(const dataFC &msg);
         void receive();

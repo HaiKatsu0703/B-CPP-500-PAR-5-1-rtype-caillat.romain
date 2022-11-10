@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <boost/asio.hpp>
 #include "Network.hpp"
 #include "Data.hpp"
 #include <map>
@@ -20,5 +21,5 @@ class Server : public Network {
 
     private:
         dataFC _currentData;
-        std::map<asio::ip::udp::endpoint, int> multi;
+        std::map<boost::asio::ip::udp::endpoint, int> multi;
 };
