@@ -7,16 +7,19 @@
 
 #pragma once
 
+#include <boost/asio.hpp>
 #include "Network.hpp"
 #include "Data.hpp"
+#include <map>
 
 class Server : public Network {
     public:
-        Server(asio::io_context &ioService, const int port);
+        Server(boost::asio::io_service &ioService, const int port);
         ~Server();
         dataFC &receive();
         void send(const std::vector<dataFS> &_data);
 
     private:
         dataFC _currentData;
+        std::map<boost::asio::ip::udp::endpoint, int> multi;
 };

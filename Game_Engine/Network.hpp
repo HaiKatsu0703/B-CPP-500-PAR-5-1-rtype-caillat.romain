@@ -8,6 +8,7 @@
 #pragma once
 
 #include <iostream>
+#include <boost/asio.hpp>
 #include <asio.hpp>
 #include <asio/error_code.hpp>
 
@@ -20,7 +21,7 @@ class Network {
          * @param port 
          * @param ipaddr 
          */
-        Network(asio::io_context &ioService, const std::string &port, const std::string &ipaddr);
+        Network(boost::asio::io_service &ioService, const std::string &port, const std::string &ipaddr);
         
         /**
          * @brief Construct a new Network object
@@ -28,7 +29,7 @@ class Network {
          * @param ioService 
          * @param port 
          */
-        Network(asio::io_context &ioService, const int port);
+        Network(boost::asio::io_service &ioService, const int port);
         
         /**
          * @brief Destroy the Network object
@@ -57,7 +58,7 @@ class Network {
          * @param er 
          * @param bytes_transferred 
          */
-        void sendHandler(const asio::error_code &er, std::size_t bytes_transferred);
+        void sendHandler(const boost::system::error_code &er, std::size_t bytes_transferred);
         
         /**
          * @brief Receive Handler
@@ -65,14 +66,14 @@ class Network {
          * @param er 
          * @param bytes_transferred 
          */
-        void recvHandler(const asio::error_code &er, std::size_t bytes_transferred);
+        void recvHandler(const boost::system::error_code &er, std::size_t bytes_transferred);
         int _port;
         std::string _ipAddr;
-        asio::io_context &_ioService;
+        boost::asio::io_service &_ioService;
         std::array<char, 1024> _recvBuffer;
         std::stringstream _currentData;
-        asio::ip::udp::endpoint _endpoint;
-        asio::ip::udp::socket _socket;
+        boost::asio::ip::udp::endpoint _endpoint;
+        boost::asio::ip::udp::socket _socket;
     private:
         
 };

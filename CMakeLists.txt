@@ -21,10 +21,6 @@ set(CMAKE_BOOST_FLAGS -lpthread)
 message("Downloading PACKAGE SFML (GRAPHIC LIB)")
 include(CMake/Cmake_Sfml/FindSfml.cmake)
 
-#-------------- Install Asio --------------
-message("Downloading PACKAGE ASIO (NETWORK LIB)")
-include(CMake/Cmake_Asio/FindAsio.cmake)
-
 #------------------------------- BOOST ON WINDOWS -------------------------------
 if (MSVC)# On windows
    # Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
@@ -106,5 +102,10 @@ target_include_directories(${CLIENT} PRIVATE ${CLIENT_INC_FILES})
 target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
 
 #-------------- Compilation flags for sfml and boost --------------
-target_link_libraries(${CLIENT} PRIVATE asio ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS})
-target_link_libraries(${SERVER} PRIVATE asio ${CMAKE_BOOST_FLAGS})
+target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS} CONAN_PKG::boost)
+target_link_libraries(${SERVER} ${CMAKE_BOOST_FLAGS} CONAN_PKG::boost)
+target_include_directories(${CLIENT} PUBLIC ${CONAN_INCLUDE_DIRS_BOOST} ${CONAN_INCLUDE_DIRS_SFML} ${CLIENT_INC_FILES})
+target_include_directories(${SERVER} PUBLIC ${CONAN_INCLUDE_DIRS_BOOST} ${SERVER_INC_FILES})
+
+include(build/conanbuildinfo.cmake)
+conan_basic_setup(TARGETS)

@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <boost/asio.hpp>
 #include "Network/server.hpp"
 #include "Data.hpp"
 #include "../Game_Engine/Entity/Entity.hpp"
@@ -21,7 +22,7 @@ class Gameloop {
          * @param ip 
          * @param service 
          */
-        Gameloop(const int &port, asio::io_context &service);
+        Gameloop(const int &port, boost::asio::io_service &service);
         /**
          * @brief Destroy the Gameloop object
          * 
@@ -42,7 +43,7 @@ class Gameloop {
 
     protected:
     private:
-        asio::io_context &_io_context;
+        boost::asio::io_service &_io_context;
         Server _server;
         EntitySystem _entitysystem;
         PlayerSystem _playersystem;
