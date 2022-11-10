@@ -8,7 +8,7 @@
 #include "server.hpp"
 #include <ostream>
 
-Server::Server(asio::io_context &ioService, const int port) : Network(ioService, port)
+Server::Server(boost::asio::io_service &ioService, const int port) : Network(ioService, port)
 {
 
 }
@@ -19,9 +19,9 @@ Server::~Server()
 
 dataFC &Server::receive()
 {
-    std::stringstream is(receiveData());
+    std::istringstream is(receiveData().str());
     is >> _currentData._pAction >> _currentData._pDirection;
-    if (!std::isdigit(_currentData._pAction)) {
+    if (std::isdigit(_currentData._pAction)) {
         _currentData._pAction = -1;
         _currentData._pDirection = -1;
     }

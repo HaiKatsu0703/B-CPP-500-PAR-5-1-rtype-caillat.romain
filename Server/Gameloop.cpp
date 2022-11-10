@@ -7,7 +7,7 @@
 
 #include "Gameloop.hpp"
 
-Gameloop::Gameloop(const int &port, asio::io_context &service) : _io_context(service), _server(service, port), _entitysystem()
+Gameloop::Gameloop(const int &port, boost::asio::io_service &service) : _io_context(service), _server(service, port), _entitysystem()
 {
 }
 

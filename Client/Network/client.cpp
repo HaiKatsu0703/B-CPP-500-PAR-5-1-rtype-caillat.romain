@@ -8,8 +8,8 @@
 // -lboost_serialization
 #include "client.hpp"
 
-Client::Client(asio::io_context &io_context, const std::string &host, const std::string &port
-            ) : Network(io_context, port, host)
+Client::Client(boost::asio::io_service &io_context, const std::string &host, const int port
+            ) : Network(io_context, std::to_string(port), host)
 {
 }
 
@@ -82,6 +82,5 @@ void Client::receive()
 
 std::vector<dataFS> Client::get_current_data(int status)
 {
-	receive();
-	return _current_server_data;
+	_ibuff2 = receiveData();
 }

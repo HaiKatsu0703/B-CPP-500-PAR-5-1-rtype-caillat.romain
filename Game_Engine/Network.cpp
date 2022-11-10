@@ -6,27 +6,27 @@
 */
 
 #include "Network.hpp"
-#include <asio/ip/udp.hpp>
+#include <boost/asio/ip/udp.hpp>
 
-Network::Network(asio::io_context &ioService, const std::string &port, const std::string &ipaddr) : 
+Network::Network(boost::asio::io_service &ioService, const std::string &port, const std::string &ipaddr) : 
 _ipAddr(ipaddr), _port(std::stoi(port)), _ioService(ioService),
-_socket(asio::ip::udp::socket(ioService))
+_socket(_ioService, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), atoi(port.c_str())))
 {
-    asio::ip::udp::resolver resolver(ioService);
+    /*asio::ip::udp::resolver resolver(ioService);
     auto tmp_endpoint = resolver.resolve(_ipAddr, port);
     asio::error_code ec;
     auto f_endpoint = asio::connect(_socket, tmp_endpoint.begin(), tmp_endpoint.end(), ec);
 
-    _endpoint = f_endpoint->endpoint();
-    // asio::ip::udp::resolver resolver(_ioService);
-    // asio::ip::udp::resolver::query query(_ipAddr, std::to_string(port));
-    // asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
-    // _endpoint = *iter;
+    _endpoint = f_endpoint->endpoint();*/
+    boost::asio::ip::udp::resolver resolver(_ioService);
+    boost::asio::ip::udp::resolver::query query(_ipAddr, port);
+    boost::asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
+    _endpoint = *iter;
 }
 
-Network::Network(asio::io_context &ioService, const int port) : 
+Network::Network(boost::asio::io_service &ioService, const int port) : 
 _ipAddr(""), _port(port), _ioService(ioService),
-_endpoint(asio::ip::udp::endpoint(asio::ip::udp::v4(), port)),
+_endpoint(boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), port)),
 _socket(ioService, _endpoint)
 {
 }
@@ -36,13 +36,13 @@ Network::~Network()
     _socket.close();
 }
 
-void Network::sendHandler(const asio::error_code &er, std::size_t bytes_transferred)
+void Network::sendHandler(const boost::system::error_code &er, std::size_t bytes_transferred)
 {
     if (er) {
         std::cout << "bytes : " << bytes_transferred << er << std::endl;
     }
 }
-void Network::recvHandler(const asio::error_code &er, std::size_t bytes_transferred)
+void Network::recvHandler(const boost::system::error_code &er, std::size_t bytes_transferred)
 {
     if (er) {
             std::cout << "bytes : " << bytes_transferred << er << std::endl;
@@ -51,16 +51,14 @@ void Network::recvHandler(const asio::error_code &er, std::size_t bytes_transfer
 
 void Network::sendData(const std::stringstream &buffer)
 {
-    _socket.send_to(asio::buffer(buffer.str()), _endpoint);
+    _socket.send_to(boost::asio::buffer(buffer.str()), _endpoint);
 }
 
 std::stringstream Network::receiveData()
 {
-    asio::error_code er;
+    boost::system::error_code er;
     (void)_recvBuffer;
-    if (_socket.available(er) > 1) {
-        _socket.receive_from(asio::buffer(_recvBuffer), _endpoint);
-    }
+    _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
     std::string data(_recvBuffer.begin(), _recvBuffer.end());
     std::stringstream ret(data);
     return ret;
