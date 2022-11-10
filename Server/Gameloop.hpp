@@ -10,8 +10,14 @@
 #include <boost/asio.hpp>
 #include "Network/server.hpp"
 #include "Data.hpp"
-#include "../Game_Engine/Entity/Entity.hpp"
-#include "../Game_Engine/PlayerSystem/PlayerSystem.hpp"
+#include "../Game_Engine/ECS/EntityManager.hpp"
+#include "../Game_Engine/ECS/PlayerSystem/PlayerSystem.hpp"
+
+enum Type {
+    Player,
+    Ia,
+    shoot,
+};
 
 class Gameloop {
     public:
@@ -22,7 +28,7 @@ class Gameloop {
          * @param ip 
          * @param service 
          */
-        Gameloop(const int &port, boost::asio::io_service &service);
+        Gameloop(const int &port, boost::asio::io_service &service, int max_entities);
         /**
          * @brief Destroy the Gameloop object
          * 
@@ -45,7 +51,7 @@ class Gameloop {
     private:
         boost::asio::io_service &_io_context;
         Server _server;
-        EntitySystem _entitysystem;
+        EntityManager _entitysystem;
         PlayerSystem _playersystem;
         
         
