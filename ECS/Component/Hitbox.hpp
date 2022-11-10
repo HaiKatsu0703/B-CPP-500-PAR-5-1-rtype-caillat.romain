@@ -15,6 +15,9 @@ class HitboxComp: public BaseComponent {
         ~HitboxComp();
         void SetHitbox(int height, int width);
 
+        int GetHeight() const {return _height;};
+        int GetWidth() const {return _width;};
+
     private:
         int _height;
         int _width;
