@@ -21,7 +21,7 @@
 //         {
 //             MovePos(i.second, entitysystem, +1);
 //         }
-//         if (i.first == Action::Shoot)
+//         if (i.first == Action::PressShoot)
 //         {
 //             Shoot(i.second, entitysystem);
 //         }

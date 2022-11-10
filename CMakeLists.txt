@@ -70,26 +70,30 @@ set(CLIENT_INC_FILES
 
 #-------------- SET SERVER FILES --------------
 set(SERVER_FILES
-   ./Game_Engine/Network.cpp
    ./Server/Gameloop.cpp
    ./Server/main.cpp
    ./Server/Network/server.cpp
-   ./Game_Engine/Entity/Entity.cpp
-   #./Server/Game_Engine/HitBox/HitBox.cpp
-   ./Game_Engine/PlayerSystem/PlayerSystem.cpp
-   #./Server/Game_Engine/ShootSystem/ShootSystem.cpp
+
+   ./Game_Engine/Network.cpp   
+   ./Game_Engine/ECS/CreatePlayer.cpp
+   ./Game_Engine/ECS/CreateShoot.cpp
+   ./Game_Engine/ECS/EntityManager.cpp
+   ./Game_Engine/ECS/Component/Coord.cpp
+   ./Game_Engine/ECS/Component/Gravity.cpp
+   ./Game_Engine/ECS/Component/Health.cpp
+   ./Game_Engine/ECS/Component/Hitbox.cpp
+   ./Game_Engine/ECS/PlayerSystem/PlayerSystem.cpp
    )
 
 set(SERVER_INC_FILES
    ./Server/
-   ./Game_Engine/
    ./Server/Network/
    ./Data/
-   ./Game_Engine/Entity/
-   #./Server/Game_Engine/HitBox/
-   ./Game_Engine/PlayerSystem/
-   #./Server/Game_Engine/ShootSystem/
+   
    ./Game_Engine/
+   ./Game_Engine/ECS/
+   ./Game_Engine/ECS/Component/
+   ./Game_Engine/ECS/PlayerSystem/
    )
 
 #/!\----------- BUILD THE PROJECT -----------/!\

@@ -14,7 +14,7 @@
 enum Action {
     MoveUp,
     MoveDown,
-    Shoot
+    PressShoot
 };
 
 class PlayerSystem : public ISystem {

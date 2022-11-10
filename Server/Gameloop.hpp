@@ -13,12 +13,6 @@
 #include "../Game_Engine/ECS/EntityManager.hpp"
 #include "../Game_Engine/ECS/PlayerSystem/PlayerSystem.hpp"
 
-enum Type {
-    Player,
-    Ia,
-    shoot,
-};
-
 class Gameloop {
     public:
         /**

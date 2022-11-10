@@ -6,7 +6,7 @@
 */
 
 #include "Gameloop.hpp"
-#include "Game_Engine/ECS/Component/Coord.hpp"
+#include "../Game_Engine/ECS/Component/Coord.hpp"
 
 Gameloop::Gameloop(const int &port, boost::asio::io_service &service, int max_entities) : _io_context(service), _server(service, port), _entitysystem(max_entities)
 {
@@ -47,9 +47,9 @@ std::vector<dataFS> Gameloop::convert(const std::vector<std::shared_ptr<Entity>>
         dataFS tmp;
         // tmp._type = i.get()->GetType();
         if (i.get()->CheckComp(ComponentType::Player))
-            tmp._type = Type::Player;
+            tmp._type = 0;
         if (i.get()->CheckComp(ComponentType::Shoot))
-            tmp._type = Type::shoot;
+            tmp._type = 2;
         if (i.get()->CheckComp(ComponentType::Coord)) {
             tmp._posx = i.get()->GetComp<CoordComp>(ComponentType::Coord).get()->GetX();
             tmp._posy = i.get()->GetComp<CoordComp>(ComponentType::Coord).get()->GetY();
