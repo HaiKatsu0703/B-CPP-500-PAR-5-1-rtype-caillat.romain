@@ -41,6 +41,7 @@ class Entity {
 
         std::vector<sf::Texture> _entity_text;   
         std::vector<sf::Sprite> _player_sprt;
+        std::vector<sf::Sprite> _enemy_sprt;
 
         std::vector<sf::Sprite> _bullets;
 };
