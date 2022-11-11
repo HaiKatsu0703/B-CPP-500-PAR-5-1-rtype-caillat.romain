@@ -8,7 +8,7 @@
 #include "Entity.hpp"
 #include <iostream>
 
-Entity::Entity()
+Graphical::Entity::Entity()
 {
     sf::Texture text;
     sf::Sprite sprt;
@@ -55,12 +55,12 @@ Entity::Entity()
     _sprt_rec_pos = 0;
 }
 
-Entity::~Entity()
+Graphical::Entity::~Entity()
 {
     // Kill sprite
 }
 
-std::vector<sf::Sprite> Entity::GetFromType(int type)
+std::vector<sf::Sprite> Graphical::Entity::GetFromType(int type)
 {
     switch(type) {
         case 0:
@@ -72,13 +72,13 @@ std::vector<sf::Sprite> Entity::GetFromType(int type)
     }
 }
 
-sf::Sprite Entity::UpdatePositions(sf::Sprite sprt, int x, int y)
+sf::Sprite Graphical::Entity::UpdatePositions(sf::Sprite sprt, int x, int y)
 {
     sprt.setPosition(x, y);
     return sprt;
 }
 
-sf::Sprite Entity::GetSprite(int type, sf::Clock *clk)
+sf::Sprite Graphical::Entity::GetSprite(int type, sf::Clock *clk)
 {
     if (clk->getElapsedTime().asSeconds() > 0.1f) {
         switch(_sprt_status) {
