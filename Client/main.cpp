@@ -10,17 +10,17 @@
 
 int main(int ac, char **av)
 {
-	asio::io_context io_context;
+	boost::asio::io_service io_context;
 	std::vector<dataFC> data;
 
     if (ac != 3) {
         return 84;
     }
-	Client client(io_context, av[1], av[2]);
+	Client client(io_context, av[1], atoi(av[2]));
 	Game game("R-Type", 1280, 720);
 	dataFC d;
-	d._pDirection = 42;
-	d._pAction = -1;
+	d._pDirection = 0;
+	d._pAction = 42;
 
 	client.send(d);
 	game.Gameloop(&client, &io_context);

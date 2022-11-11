@@ -7,6 +7,7 @@
 
 #include <iostream>
 #include "PlayerSystem.hpp"
+#include "Coord.hpp"
 
 // void PlayerSystem::run(EntitySystem entitysystem, std::map<Action, int> queue_action)
 // {
@@ -20,14 +21,25 @@
 //         {
 //             MovePos(i.second, entitysystem, +1);
 //         }
-//         if (i.first == Action::Shoot)
+//         if (i.first == Action::PressShoot)
 //         {
 //             Shoot(i.second, entitysystem);
 //         }
 //     }
 // }
 
-void PlayerSystem::run(EntitySystem &entitysystem, int action, int direction)
+void PlayerSystem::run(EntityManager entitysystem, int action, int direction)
+{
+    for (auto i : entitysystem.GetList())
+    {
+        if (i->CheckComp(ComponentType::Player))
+        {
+            CheckAction(entitysystem, action, direction, i->GetId());
+        }
+    }
+}
+
+void PlayerSystem::CheckAction(EntityManager entitysystem, int action, int direction, int id)
 {
     int vitesse = 10;
     if (action == 1)
@@ -58,27 +70,26 @@ void PlayerSystem::run(EntitySystem &entitysystem, int action, int direction)
     }
 }
 
-void PlayerSystem::MovePosY(size_t id, EntitySystem &entitysystem, int y_pos)
+void PlayerSystem::MovePosY(int id, EntityManager entitysystem, int y_pos)
 {
-    std::vector<int> Pos = entitysystem.GetPos(id);
-    if (Pos[1] + y_pos < 0)
+    auto Coord = entitysystem.GetList()[id].get()->GetComp<CoordComp>(ComponentType::Coord);
+    if (Coord.get()->GetY() + y_pos < 0)
         return;
-    Pos[1] += y_pos;
-    entitysystem.SetPos(id, Pos);
+    Coord.get()->SetY(Coord.get()->GetY() + y_pos);
 }
 
-void PlayerSystem::MovePosX(size_t id, EntitySystem &entitysystem, int x_pos)
+void PlayerSystem::MovePosX(int id, EntityManager entitysystem, int x_pos)
 {
-    std::vector<int> Pos = entitysystem.GetPos(id);
-    if (Pos[0] + x_pos < 0)
+    auto Coord = entitysystem.GetList()[id].get()->GetComp<CoordComp>(ComponentType::Coord);
+    if (Coord.get()->GetX() + x_pos < 0)
         return;
-    Pos[0] += x_pos;
-    entitysystem.SetPos(id, Pos);
+    Coord.get()->SetX(Coord.get()->GetX() + x_pos);
 }
 
-void PlayerSystem::Shoot(size_t id, EntitySystem &entitysystem)
+void PlayerSystem::Shoot(int id, EntityManager entitysystem)
 {
-    std::vector<int> Pos = entitysystem.GetPos(id);
-    Pos[0] += 1;
-    entitysystem.AddEntity(Type::shoot, Pos);
+    auto Coord = entitysystem.GetList()[id].get()->GetComp<CoordComp>(ComponentType::Coord);
+
+    Coord.get()->SetX(Coord.get()->GetX() + 55);
+    entitysystem.CreateShoot(Coord.get()->GetX(), Coord.get()->GetY());
 }

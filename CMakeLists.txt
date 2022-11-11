@@ -21,10 +21,6 @@ set(CMAKE_BOOST_FLAGS -lpthread)
 message("Downloading PACKAGE SFML (GRAPHIC LIB)")
 include(CMake/Cmake_Sfml/FindSfml.cmake)
 
-#-------------- Install Asio --------------
-message("Downloading PACKAGE ASIO (NETWORK LIB)")
-include(CMake/Cmake_Asio/FindAsio.cmake)
-
 #------------------------------- BOOST ON WINDOWS -------------------------------
 if (MSVC)# On windows
    # Warning level 4 -> (/W4) and all warnings as errors -> (/WX)
@@ -37,21 +33,21 @@ else()# On Linux
    include(CMake/Cmake_Doxygen/FindDoxygen.cmake)
    #include(Cmake_Doxygen/FindDoxygen.cmake)
 
-   #-------------- Generate Doxygen files --------------
-   option(BUILD_DOC "Build documentation" ON)
-   FIND_PACKAGE(Doxygen)
-   if (DOXYGEN_FOUND)
-      set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Docs/Doxyfile.in)
-      set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
-      configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
-      message("Doxygen build started")
-      add_custom_target(doc_doxygen ALL
-         COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
-         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-      )
-   else (DOXYGEN_FOUND)
-     message("Doxygen need to be installed to generate the doxygen documentation")
-   endif (DOXYGEN_FOUND)
+   ##-------------- Generate Doxygen files --------------
+   #option(BUILD_DOC "Build documentation" ON)
+   #FIND_PACKAGE(Doxygen)
+   #if (DOXYGEN_FOUND)
+   #   set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Docs/Doxyfile.in)
+   #   set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
+   #   configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
+   #   message("Doxygen build started")
+   #   add_custom_target(doc_doxygen ALL
+   #      COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
+   #      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+   #   )
+   #else (DOXYGEN_FOUND)
+   #  message("Doxygen need to be installed to generate the doxygen documentation")
+   #endif (DOXYGEN_FOUND)
 endif()
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
@@ -74,26 +70,30 @@ set(CLIENT_INC_FILES
 
 #-------------- SET SERVER FILES --------------
 set(SERVER_FILES
-   ./Game_Engine/Network.cpp
    ./Server/Gameloop.cpp
    ./Server/main.cpp
    ./Server/Network/server.cpp
-   ./Game_Engine/Entity/Entity.cpp
-   #./Server/Game_Engine/HitBox/HitBox.cpp
-   ./Game_Engine/PlayerSystem/PlayerSystem.cpp
-   #./Server/Game_Engine/ShootSystem/ShootSystem.cpp
+
+   ./Game_Engine/Network.cpp   
+   ./Game_Engine/ECS/CreatePlayer.cpp
+   ./Game_Engine/ECS/CreateShoot.cpp
+   ./Game_Engine/ECS/EntityManager.cpp
+   ./Game_Engine/ECS/Component/Coord.cpp
+   ./Game_Engine/ECS/Component/Gravity.cpp
+   ./Game_Engine/ECS/Component/Health.cpp
+   ./Game_Engine/ECS/Component/Hitbox.cpp
+   ./Game_Engine/ECS/PlayerSystem/PlayerSystem.cpp
    )
 
 set(SERVER_INC_FILES
    ./Server/
-   ./Game_Engine/
    ./Server/Network/
    ./Data/
-   ./Game_Engine/Entity/
-   #./Server/Game_Engine/HitBox/
-   ./Game_Engine/PlayerSystem/
-   #./Server/Game_Engine/ShootSystem/
+   
    ./Game_Engine/
+   ./Game_Engine/ECS/
+   ./Game_Engine/ECS/Component/
+   ./Game_Engine/ECS/PlayerSystem/
    )
 
 #/!\----------- BUILD THE PROJECT -----------/!\
@@ -106,5 +106,10 @@ target_include_directories(${CLIENT} PRIVATE ${CLIENT_INC_FILES})
 target_include_directories(${SERVER} PRIVATE ${SERVER_INC_FILES})
 
 #-------------- Compilation flags for sfml and boost --------------
-target_link_libraries(${CLIENT} PRIVATE asio ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS})
-target_link_libraries(${SERVER} PRIVATE asio ${CMAKE_BOOST_FLAGS})
+target_link_libraries(${CLIENT} ${CMAKE_SFML_FLAGS} ${CMAKE_BOOST_FLAGS} CONAN_PKG::boost)
+target_link_libraries(${SERVER} ${CMAKE_BOOST_FLAGS} CONAN_PKG::boost)
+target_include_directories(${CLIENT} PUBLIC ${CONAN_INCLUDE_DIRS_BOOST} ${CONAN_INCLUDE_DIRS_SFML} ${CLIENT_INC_FILES})
+target_include_directories(${SERVER} PUBLIC ${CONAN_INCLUDE_DIRS_BOOST} ${SERVER_INC_FILES})
+
+include(build/conanbuildinfo.cmake)
+conan_basic_setup(TARGETS)
