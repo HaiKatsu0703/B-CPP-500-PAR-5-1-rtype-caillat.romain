@@ -12,7 +12,7 @@ Graphical::Menu::Menu(int width, int height) : _width(width), _height(height), _
     sf::Texture text;
     sf::Sprite sprt;
 
-    //if (!_shoot_buffer.loadFromFile("./Graphical_Management/assets/bck_music.wav"))
+    //if (!_shoot_buffer.loadFromFile("./Graphical_Management/assets/bck_music.ogg"))
     //    std::cout << "Couldn't load background music" << std::endl;
     //_shoot_effect.setBuffer(_shoot_buffer);
     
