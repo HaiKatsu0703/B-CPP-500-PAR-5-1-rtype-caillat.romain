@@ -24,6 +24,7 @@ int main(int ac, char **av)
 	Graphical::Sfml sfml("R-Type", width, height);
 	
 	//ret = sfml.GetMenu().MenuGameloop(sfml.GetWindow());
+
 	ret = 1;
 	if (ret == 1) {
 		dataFC d;
