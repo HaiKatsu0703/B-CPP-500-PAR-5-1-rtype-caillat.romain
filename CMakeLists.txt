@@ -56,14 +56,17 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 set(CLIENT_FILES
    ./Client/main.cpp
    ./Client/Graphical_manager/src/Entity.cpp
-   ./Client/Graphical_manager/src/Sfml.cpp
+   ./Client/Graphical_manager/src/Game.cpp
    ./Client/Network/client.cpp
    ./Game_Engine/Network.cpp
+   ./Client/Graphical_manager/Menu/src/Menu.cpp
+   ./Client/Graphical_manager/Menu/src/Sfml.cpp
    )
 
 set(CLIENT_INC_FILES
    ./Data/
    ./Client/Graphical_manager/include/
+   ./Client/Graphical_manager/Menu/include
    ./Client/Network/
    ./Game_Engine/
    )
