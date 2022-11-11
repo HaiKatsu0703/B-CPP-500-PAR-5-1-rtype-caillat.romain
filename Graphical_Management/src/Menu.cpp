@@ -10,7 +10,11 @@
 Graphical::Menu::Menu(int width, int height) : _width(width), _height(height), _scene("Menu")
 {
     sf::Texture text;
-    sf::Sprite sprt; 
+    sf::Sprite sprt;
+
+    //if (!_shoot_buffer.loadFromFile("./Graphical_Management/assets/bck_music.wav"))
+    //    std::cout << "Couldn't load background music" << std::endl;
+    //_shoot_effect.setBuffer(_shoot_buffer);
     
     for (int i = 0; i != 7; ++i) {
         _textures.push_back(text);    
@@ -123,19 +127,19 @@ int Graphical::Menu::ClickOnButton(sf::RenderWindow *wn)
 
     if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
         if (StartButton.contains(mouse)) {
-            std::cout << "START" << std::endl;
+            //_shoot_effect.play();
             return 1;
         }
         if (OptionButton.contains(mouse)) {
-            std::cout << "OPTION" << std::endl;
+            //_shoot_effect.play();
             return 2;
         }
         if (ExitButton.contains(mouse)) {
-            std::cout << "Tu joue à quoi là ?!" << std::endl;
+            //_shoot_effect.play();
             return 3;
         }
         if (BackButton.contains(mouse)) {
-            std::cout << "BACK" << std::endl;
+            //_shoot_effect.play();
             return 4;
         }
     }

@@ -10,6 +10,7 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
+#include <SFML/Audio.hpp>
 #include <iostream>
 
 namespace Graphical {
@@ -32,5 +33,7 @@ namespace Graphical {
             std::string _scene;
             std::vector<sf::Texture> _textures;
             std::vector<sf::Sprite> _sprites;
+            //sf::SoundBuffer _shoot_buffer;
+            //sf::Sound _shoot_effect;
     };
 }
