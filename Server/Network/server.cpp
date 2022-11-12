@@ -21,7 +21,7 @@ dataFC &Server::receive()
 {
     std::stringstream ss(receiveData());
     char tmp;
-    is >> _currentData._pAction >> tmp >>_currentData._pDirection;
+    ss >> _currentData._pAction >> tmp >>_currentData._pDirection;
     if (std::isdigit(_currentData._pAction)) {
         _currentData._pAction = -1;
         _currentData._pDirection = -1;
@@ -46,7 +46,7 @@ void Server::send(const std::vector<dataFS> &_data)
         str += ",";
         str += std::to_string(_data[i]._rectX);
         str += ",";
-        str += std::to_string(_data[i]._recty);
+        str += std::to_string(_data[i]._rectY);
         str += ",";
         //os << _data[i]._type << _data[i]._posx << _data[i]._posy << _data[i]._rectX << _data[i]._rectY;
     }
