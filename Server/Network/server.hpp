@@ -18,7 +18,7 @@ class Server : public Network {
         ~Server();
         dataFC &receive();
         void send(const std::vector<dataFS> &_data);
-        int getNumberOfPlayers() {return static_cast<int>(_multi.size())};
+        int getNumberOfPlayers() {return static_cast<int>(_multi.size());};
 
     private:
         dataFC _currentData;

@@ -11,7 +11,17 @@
 
 class IaComp: public BaseComponent {
     public:
-        Ia() {_type = ComponentType::Ia;};
-        ~Ia();
+        IaComp() {_type = ComponentType::Ia;};
+        ~IaComp();
         const bool isIa() {return true;};
+        bool GetDirection() const {return _direction;};
+        void SetDirection()
+        {
+        if (_direction)
+            _direction = false;
+        else
+            _direction = true;
+        };
+    private:
+        bool _direction;
 };

@@ -69,6 +69,7 @@ class EntityManager {
 
         void CreatePlayer(int x_position, int y_position);
         void CreateShoot(int x_position, int y_position);
+        void CreateIa(int x_position, int y_position);
 
         std::vector<std::shared_ptr<Entity>> GetList() const {return _list_entity;};
 
