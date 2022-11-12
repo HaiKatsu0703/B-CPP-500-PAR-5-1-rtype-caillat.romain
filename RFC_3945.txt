@@ -3,7 +3,7 @@ Request for Comments : 3945					Ashwin SAGODIRA
 Category : Communication Protocol R-TYPE			Nicolas HUMBERT
 								Mohamed-reda RAMDANI
 								Romain CAILLAT
-						
+
 								EPITECH
 								October 2022
 
@@ -34,7 +34,7 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 
 	1 – Introduction
 	This document specifies the description of all the functionalities
-	of our R-TYPE game. This project is a remake of the official R-TYPE 
+	of our R-TYPE game. This project is a remake of the official R-TYPE
 	game (1987).
 
 	This document occasionally uses terms that appear in capital letters.
@@ -59,7 +59,7 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 	will generate the r-type_server binary. After that, you can compile this
 	binary with 1 argument.
 	(exemple: ./r-type_server 4000(the port)).
-	The server init the connection if he receive an incoming dataFC which
+	The server init the connection if he receive an incoming STRING which
 	contains 42 at Action and -1 at Direction (see Chapter 4b).
 
 
@@ -79,7 +79,7 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 	the r-type_client binary with 2 argument.
 	./r-type_client 10.68.247.224(IP of the server) 4000(the same port as the
 	one opened by the server).
-	When the client start, he MUST send a DATAFC wich contains
+	When the client start, he MUST send a STRING wich contains
 	42 at Action and -1 at Direction (see Chapter 4b) to init the connection.
 
 
@@ -98,33 +98,37 @@ RFC 3945		Communication Protocol R-TYPE		October 2022
 
 		4a – image transmition
 
-		For the image transmition, the server will send a LIST of DATAFS.
-		DATAFS is a succetion of 5 numbers (4 bytes). Then a DATAFS MUST
-		have 20 bytes and a LIST of n DATAFS MUST have n * 20 bytes.
-		The 4 first bytes of DATAFS containt the type of the entity:
-			- 1 if the entity is a Player
-			- 2 if the entity is an AI
-			- 3 if the entity is a Bullet
+		For the image transmition, the server will send a LIST of STRING.
+		Each STRINGS contain 5 CHAR (1 byte each) separated by a 
+		comma (1 byte wich value is 44(comma in ASCII)). Then a STRING MUST
+		have at least 9 Bytes. Then, a LIST of n STRING MUST have at least
+		n * 9 bytes. The first byte of the STRING containt the type of the entity:
+			- 1 (then 49 in ASCII) if the entity is a Player
+			- 2 (then 50 in ASCII) if the entity is an AI
+			- 3 (then 51 in ASCII) if the entity is a Bullet
 		Then, we have :
-		_posX (4 Bytes)(the position X of the sprite)
-		_posY (4 Bytes)(the position Y of the sprite)
-		_rectX (4 Bytes)(the rect position X of the sprite)
-		_rectY (4 Bytes)(the rect position Y of the sprite)
+		_posX (1-4 Bytes)(the position X of the sprite)
+		_posY (1-4 Bytes)(the position Y of the sprite)
+		_rectX (1-4 Bytes)(the rect position X of the sprite)
+		_rectY (1-4 Bytes)(the rect position Y of the sprite)
+		
+		There is an exemple of a valid STRING: "1,12,150,10,10"
 
 		4b – Event managements
 
-		For the event managements, the client will send a DATAFC
-		DATAFC is a succetion of 2 numbers (4 bytes). Then a DATAFC
-		MUST have 8 bytes.
-		the 4 first bytes are allocated for the Action:
-			- 1 for Move
-			- 2 for Shoot
+		For the event managements, the client will send a LIST of STRING.
+		Each STRINGS contain 2 CHAR (1 byte each) separated by a 
+		comma (1 byte wich value is 44(comma in ASCII)). Then a STRING MUST
+		have 3 Bytes. Then, a LIST of n STRING MUST have n * 3 bytes.
+		The first byte of the STRING containt the Action:
+			- 1 (then 49 in ASCII) for Move
+			- 2 (then 50 in ASCII) for Shoot
 
-		the 4 second bytes are allocated for the Direction wich the player
-		want to move (if he want to move):
-			- 1 for MoveUp
-			- 2 for MoveDown
-			- 3 for MoveLeft
-			- 4 for MoveRight
+		The Second byte of the STRING contain the Direction wich the player
+		want to mode (if he want to move):
+			- 1 (then 49 in ASCII) for MoveUp
+			- 2 (then 50 in ASCII) for MoveDown
+			- 3 (then 51 in ASCII) for MoveLeft
+			- 4 (then 52 in ASCII) for MoveRight
 
 EPITECH									[Page5]
