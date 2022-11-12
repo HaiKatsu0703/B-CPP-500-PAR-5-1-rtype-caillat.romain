@@ -73,3 +73,10 @@ std::stringstream Network::receiveData()
     std::stringstream ret(data);
     return ret;
 }
+
+void Network::broadcast(const std::stringstream &buffer, const std::vector<boost::asio::ip::udp::endpoint> dest)
+{
+    for (int i = 0; i < dest.size(); i++) {
+        _socket.send_to(boost::asio::buffer(buffer.str()), dest[i]);
+    }
+}
