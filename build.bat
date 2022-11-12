@@ -1,1 +1,1 @@
-pip install conan && cd build &&  conan install .. --build=missing && cmake ../ && cmake --build . --parallel && cd .. && move .\build\_deps\sfml-build\lib\Debug\*.dll .\Debug\
+python.exe -m pip install --upgrade pip && pip install conan && mkdir build && cd build &&  conan install .. --build=missing && cmake ../ && cmake --build . --parallel && cd .. && move .\build\_deps\sfml-build\lib\Debug\*.dll .\Debug\
