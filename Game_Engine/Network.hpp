@@ -49,6 +49,7 @@ class Network {
          * @param buffer 
          */
         void sendData(const std::stringstream &buffer);
+        void broadcast(const std::stringstream &buffer, const std::vector<boost::asio::ip::udp::endpoint> dest);
 
     protected:
         /**

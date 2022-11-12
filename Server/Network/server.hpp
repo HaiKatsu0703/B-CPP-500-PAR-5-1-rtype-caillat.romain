@@ -18,8 +18,10 @@ class Server : public Network {
         ~Server();
         dataFC &receive();
         void send(const std::vector<dataFS> &_data);
+        int getNumberOfPlayers() {return static_cast<int>(_multi.size())};
 
     private:
         dataFC _currentData;
-        std::map<boost::asio::ip::udp::endpoint, int> multi;
+        int _currentPlayer;
+        std::vector<boost::asio::ip::udp::endpoint> _multi;
 };

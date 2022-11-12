@@ -13,4 +13,5 @@ struct dataFS {
 struct dataFC {
     int _pAction;
     int _pDirection;
+    int _playerID;
 };

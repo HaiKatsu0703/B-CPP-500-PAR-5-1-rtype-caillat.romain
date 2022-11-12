@@ -19,6 +19,7 @@ Gameloop::~Gameloop()
 void Gameloop::run()
 {
     //std::vector<dataFS> data = convert()
+    int currentPlayers = 0;
     dataFC tmp;
     tmp = _server.receive();
     while (tmp._pAction != 42 && tmp._pAction != -1) {
@@ -27,12 +28,17 @@ void Gameloop::run()
     std::cout << "client connected" << std::endl;
     std::vector<int> pos = {500, 500};
     _entitysystem.CreatePlayer(200, 200);
+    currentPlayers++;
     while (1)
     {
         std::vector<dataFS> data = convert(_entitysystem.GetList());
         _server.send(data);
+        if (_server.getNumberOfPlayers() > currentPlayers) {
+            currentPlayers++;
+            _entitysystem.CreatePlayer(200, 200);
+        }
         //usleep(30);
-        tmp = _server.receive();;
+        tmp = _server.receive();
         _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);   
     }
 
