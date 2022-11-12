@@ -109,10 +109,11 @@ void Graphical::Game::DrawSprites(sf::RenderWindow *_wn)
     if (_entityVec.size() > _entities_sprt.size())
         AddMoreEntity(_entityVec.size() - _entities_sprt.size());
 
-    for (int i = 0; i != _entityVec.size(); ++i)
-        if (_entityVec[i]._type >= 0) {
-            _entities_sprt[i] = _entity.GetSprite(_entityVec[i]._type, &_clk);
-            _entities_sprt[i].setPosition(_entityVec[i]._posx, _entityVec[i]._posy);
-            _wn->draw(_entities_sprt[i]);
-        }
+    if (_entityVec.size() > 0)
+        for (int i = 0; i != _entityVec.size(); ++i)
+            if (_entityVec[i]._type >= 0) {
+                _entities_sprt[i] = _entity.GetSprite(_entityVec[i]._type, &_clk);
+                _entities_sprt[i].setPosition(_entityVec[i]._posx, _entityVec[i]._posy);
+                _wn->draw(_entities_sprt[i]);
+            }
 }
