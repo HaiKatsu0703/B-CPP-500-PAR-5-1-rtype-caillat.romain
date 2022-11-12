@@ -39,7 +39,8 @@ void Gameloop::run()
         }
         //usleep(30);
         tmp = _server.receive();
-        _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);   
+        _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);
+        _shootsystem.run(_entitysystem);
     }
 
     std::cout << tmp._pAction << std::endl;
