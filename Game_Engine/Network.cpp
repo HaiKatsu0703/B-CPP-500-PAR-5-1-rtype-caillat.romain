@@ -64,25 +64,14 @@ void Network::sendData(const std::stringstream &buffer)
                 boost::asio::placeholders::bytes_transferred)*/);
 }
 
-std::stringstream Network::receiveData(int i)
+std::stringstream Network::receiveData()
 {
-    if (i == 0) {
-        boost::system::error_code er;
-        (void)_recvBuffer;
-        _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
-        std::string data(_recvBuffer.begin(), _recvBuffer.end());
-        std::stringstream ret(data);
-        return ret;
-    }
-    else {
-        boost::system::error_code er;
-        (void)_recvBuffer;
-        if (_socket.available(er) > 1)
-            _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
-        std::string data(_recvBuffer.begin(), _recvBuffer.end());
-        std::stringstream ret(data);
-        return ret;
-    }
+    boost::system::error_code er;
+    (void)_recvBuffer;
+    _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
+    std::string data(_recvBuffer.begin(), _recvBuffer.end());
+    std::stringstream ret(data);
+    return ret;
 }
 
 void Network::broadcast(const std::stringstream &buffer, const std::vector<boost::asio::ip::udp::endpoint> dest)
