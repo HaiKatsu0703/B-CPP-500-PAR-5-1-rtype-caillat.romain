@@ -87,6 +87,7 @@ set(SERVER_FILES
    ./Game_Engine/ECS/Component/Hitbox.cpp
    ./Game_Engine/ECS/PlayerSystem/PlayerSystem.cpp
    ./Game_Engine/ECS/ShootSystem/ShootSystem.cpp
+   ./Game_Engine/ECS/IaSystem/IaSystem.cpp
    )
 
 set(SERVER_INC_FILES
@@ -99,6 +100,7 @@ set(SERVER_INC_FILES
    ./Game_Engine/ECS/Component/
    ./Game_Engine/ECS/PlayerSystem/
    ./Game_Engine/ECS/ShootSystem/
+   ./Game_Engine/ECS/IaSystem/
    )
 
 #/!\----------- BUILD THE PROJECT -----------/!\
