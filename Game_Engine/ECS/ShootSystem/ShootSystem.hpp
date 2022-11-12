@@ -10,7 +10,7 @@
 #include "EntityManager.hpp"
 #include "ISystem.hpp"
 
-class ShootSystem : public Isystem {
+class ShootSystem : public ISystem {
     public:
         void run(EntityManager entitysystem);
     private:
