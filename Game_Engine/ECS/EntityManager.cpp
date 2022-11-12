@@ -85,6 +85,7 @@ void EntityManager::CreateEntity(std::shared_ptr<Entity> entity)
             return;
             
         }
+        compt++;
     }
 }
 
