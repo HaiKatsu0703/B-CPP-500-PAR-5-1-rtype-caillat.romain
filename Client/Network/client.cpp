@@ -52,6 +52,7 @@ void Client::send(const dataFC &msg)
 	str += std::to_string(msg._pAction);
 	str += ",";
 	str += std::to_string(msg._pDirection);
+	str += ",";
 	std::stringstream s(str);
    	sendData(s);
 }
@@ -78,12 +79,10 @@ void Client::receive()
 		_ibuff2 >> tmp1 >> tmp._type >> tmp1 >> tmp._posx >> tmp1 >> tmp._posy >> tmp1 >> tmp._rectX >> tmp1 >> tmp._rectY;
 		_current_server_data.push_back(tmp);
 	}
-	std::cout << _current_server_data[0]._posx << std::endl;
 	//_socket.async_receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint, boost::bind(&Client::ChandlerReceive, this, boost::asio::placeholders::error, boost::asio::placeholders::bytes_transferred));
 }
 
 std::vector<dataFS> Client::get_current_data(int status)
 {
-	_ibuff2 = receiveData();
 	return _current_server_data;
 }
