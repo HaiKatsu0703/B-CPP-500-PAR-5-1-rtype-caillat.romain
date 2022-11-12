@@ -28,10 +28,12 @@ namespace Graphical {
             int Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::io_context *io_context);
             void SetSprites();
             void DrawSprites(sf::RenderWindow *_wn);
+            void AddMoreEntity(int count);
     
         protected:
         private:
             std::vector<dataFS> _entityVec;
+            std::vector<sf::Sprite> _entities_sprt;
             Entity _entity;
             int _width;
             int _height;

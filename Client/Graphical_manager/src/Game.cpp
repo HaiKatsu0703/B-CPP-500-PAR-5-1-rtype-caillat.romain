@@ -11,7 +11,7 @@
 Graphical::Game::Game(int width, int height) :
 _width(width), _height(height)
 {
-    SetSprites();
+    SetSprites();   
     _x = 100;
     _y = 100;
 }
@@ -41,12 +41,8 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
         }
         _wn->clear();
         DrawSprites(_wn);
-        //if (_entityVec.size() > 0) {
-        //    for (size_t i = 0; i != _entityVec.size(); ++i)
-        //        _wn.draw(_entity.UpdatePositions(_entity.GetTypeRec(_entityVec[i]._type), _entityVec[i]._posx, _entityVec[i]._posy));    
-        //}
         _wn->display();
-        //Update(cli);
+        Update(cli);
         //io_context->run();
     }
 	
@@ -81,28 +77,42 @@ void Graphical::Game::SendToServe(sf::Event event, Client *cli)
         data._pAction = 2;
         data._pDirection = -1;
     }
-    //cli->send(data);
+    cli->send(data);
 }
 
 void Graphical::Game::SetSprites()
 {
+    sf::Sprite sprt;
+
     if (!_bcktext.loadFromFile("./Client/Graphical_manager/assets/background.png"))
         std::cout << "couldn't load background asset" << std::endl;
     
+    for (int i = 0; i != 30; ++i)
+        _entities_sprt.push_back(sprt);
+    
     _bcksprt.setTexture(_bcktext);
+
+}
+
+void Graphical::Game::AddMoreEntity(int count)
+{
+    sf::Sprite sprt;
+
+    for (int i = 0; i != count; ++i)
+        _entities_sprt.push_back(sprt);
 }
 
 void Graphical::Game::DrawSprites(sf::RenderWindow *_wn)
 {
-    sf::Sprite sprt;
-    
-    //sprt = _entity.GetSprite(0, &_clk);
-    //_clk.restart();
-
-    //sprt.setPosition(_x, _y);
-
     _wn->draw(_bcksprt);
-    //_wn.draw(_entity.UpdatePositions(_entity.GetFromType(0), _x, _y));
 
-    //_wn.draw(sprt);
+    if (_entityVec.size() > _entities_sprt.size())
+        AddMoreEntity(_entityVec.size() - _entities_sprt.size());
+
+    for (int i = 0; i != _entityVec.size(); ++i)
+        if (_entityVec[i]._type >= 0) {
+            _entities_sprt[i] = _entity.GetSprite(_entityVec[i]._type, &_clk);
+            _entities_sprt[i].setPosition(_entityVec[i]._posx, _entityVec[i]._posy);
+            _wn->draw(_entities_sprt[i]);
+        }
 }
