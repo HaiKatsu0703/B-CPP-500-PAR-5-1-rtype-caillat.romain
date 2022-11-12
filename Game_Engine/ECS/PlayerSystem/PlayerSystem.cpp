@@ -89,7 +89,5 @@ void PlayerSystem::MovePosX(int id, EntityManager entitysystem, int x_pos)
 void PlayerSystem::Shoot(int id, EntityManager entitysystem)
 {
     auto Coord = entitysystem.GetList()[id].get()->GetComp<CoordComp>(ComponentType::Coord);
-
-    Coord.get()->SetX(Coord.get()->GetX() + 55);
-    entitysystem.CreateShoot(Coord.get()->GetX(), Coord.get()->GetY());
+    entitysystem.CreateShoot(Coord.get()->GetX() + 55, Coord.get()->GetY());
 }
