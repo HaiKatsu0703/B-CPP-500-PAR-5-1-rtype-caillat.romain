@@ -14,7 +14,4 @@ class PlayerComp : public BaseComponent {
         PlayerComp() {_type = ComponentType::Player;};
         ~PlayerComp() {};
         const bool isPlayer() {return true;};
-
-    private:
-        bool _isPlayer = true;
 };

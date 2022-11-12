@@ -56,6 +56,8 @@ std::vector<dataFS> Gameloop::convert(const std::vector<std::shared_ptr<Entity>>
             tmp._type = 0;
         if (i.get()->CheckComp(ComponentType::Shoot))
             tmp._type = 2;
+        if (i.get()->CheckComp(ComponentType::Player) == false && i.get()->CheckComp(ComponentType::Shoot) == false)
+            tmp._type = -1;
         if (i.get()->CheckComp(ComponentType::Coord)) {
             tmp._posx = i.get()->GetComp<CoordComp>(ComponentType::Coord).get()->GetX();
             tmp._posy = i.get()->GetComp<CoordComp>(ComponentType::Coord).get()->GetY();

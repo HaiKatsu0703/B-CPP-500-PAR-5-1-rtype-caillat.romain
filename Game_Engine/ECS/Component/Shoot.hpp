@@ -11,10 +11,7 @@
 
 class ShootComp : public BaseComponent {
     public:
-        ShootComp() {_type = ComponentType::Player;};
+        ShootComp() {_type = ComponentType::Shoot;};
         ~ShootComp() {};
-        const bool isPlayer() {return true;};
-
-    private:
-        bool _isShoot = true;
+        const bool isShoot() {return true;};
 };
