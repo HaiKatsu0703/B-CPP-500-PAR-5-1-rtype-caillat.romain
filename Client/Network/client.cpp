@@ -66,7 +66,7 @@ void Client::receive()
 	// _socket.receive_from(boost::asio::buffer(_ibuff, 99999), _endpoint);
 	// std::string data(_ibuff.begin(), _ibuff.end());
     // std::istringstream is(data);
-	_ibuff2 = receiveData();
+	_ibuff2 = receiveData(1);
 
     //archive >> _current_server_data;
 	_current_server_data.clear();

@@ -64,13 +64,23 @@ void Network::sendData(const std::stringstream &buffer)
                 boost::asio::placeholders::bytes_transferred)*/);
 }
 
-std::stringstream Network::receiveData()
+std::stringstream Network::receiveData(int i)
 {
-    boost::system::error_code er;
-    (void)_recvBuffer;
-    _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
-    std::string data(_recvBuffer.begin(), _recvBuffer.end());
-    std::stringstream ret(data);
+    if (i == 0) {
+        boost::system::error_code er;
+        (void)_recvBuffer;
+        _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
+        std::string data(_recvBuffer.begin(), _recvBuffer.end());
+        std::stringstream ret(data);
+    }
+    else {
+        boost::system::error_code er;
+        (void)_recvBuffer;
+        if (_socket.avaliable(er) > 1)
+            _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
+        std::string data(_recvBuffer.begin(), _recvBuffer.end());
+        std::stringstream ret(data);
+    }
     return ret;
 }
 

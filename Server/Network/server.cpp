@@ -20,22 +20,7 @@ Server::~Server()
 dataFC &Server::receive()
 {
     int check = 0;
-    std::stringstream ss = receiveData();
-    if (_multi.size() == 0) {
-        _multi.push_back(_endpoint);
-        _currentData._playerID == 1;
-    }
-    else {
-        for (int i = 0; i < _multi.size(); i++)
-            if (_multi[i] == _endpoint) {
-                _currentData._playerID = i + 1;
-                check = 1;
-            }
-        if (check == 0) {
-            _multi.push_back(_endpoint);
-            _currentData._playerID = _multi.size() + 1;
-        }
-    }
+    std::stringstream ss = receiveData(0);
     char tmp;
     ss >> _currentData._pAction >> tmp >>_currentData._pDirection >> tmp;
     if (std::isdigit(_currentData._pAction)) {
@@ -67,6 +52,6 @@ void Server::send(const std::vector<dataFS> &_data)
         //os << _data[i]._type << _data[i]._posx << _data[i]._posy << _data[i]._rectX << _data[i]._rectY;
     }
     os << str;
-    //sendData(os);
-    broadcast(os, _multi);
+    sendData(os);
+    //broadcast(os, _multi);
 }
