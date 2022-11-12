@@ -20,11 +20,11 @@ void Gameloop::run()
 {
     //std::vector<dataFS> data = convert()
     dataFC tmp;
-    // 
     tmp = _server.receive();
-    if (tmp._pAction != 42 && tmp._pAction != -1) {
-        std::cerr << "Unknown Connection\n";
+    while (tmp._pAction != 42 && tmp._pAction != -1) {
+        tmp = _server.receive();
     }
+    std::cout << "client connected" << std::endl;
     std::vector<int> pos = {500, 500};
     _entitysystem.CreatePlayer(200, 200);
     while (1)

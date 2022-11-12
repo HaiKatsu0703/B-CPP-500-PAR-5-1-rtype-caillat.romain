@@ -68,9 +68,7 @@ std::stringstream Network::receiveData()
 {
     boost::system::error_code er;
     (void)_recvBuffer;
-    if (_socket.available(er) > 1) {
-        _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
-    }
+    _socket.receive_from(boost::asio::buffer(_recvBuffer), _endpoint);
     std::string data(_recvBuffer.begin(), _recvBuffer.end());
     std::stringstream ret(data);
     return ret;
