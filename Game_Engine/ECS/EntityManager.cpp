@@ -52,6 +52,15 @@ bool Entity::CheckIfHaveComp()
     return true;
 }
 
+void Entity::SetListComp(std::vector<std::shared_ptr<BaseComponent>> list_component)
+{
+    DeleteListComponent();
+    for (auto i: list_component)
+    {
+        AddComp(i);
+    }
+}
+
 EntityManager::EntityManager(int max_entities)
 {
     for (int i = 0; i != max_entities; i++)
@@ -66,12 +75,13 @@ EntityManager::~EntityManager()
 
 void EntityManager::CreateEntity(std::shared_ptr<Entity> entity)
 {
+    int compt = 0;
     for (auto i: _list_entity)
     {
         if (i->CheckIfHaveComp() == false)
         {
-            entity.get()->SetId(i.get()->GetId());
-            _list_entity[i.get()->GetId()] = entity;
+            _list_entity[compt].get()->SetId(entity.get()->GetId());
+            _list_entity[compt].get()->SetListComp(entity.get()->GetListComponent());
             return;
             
         }

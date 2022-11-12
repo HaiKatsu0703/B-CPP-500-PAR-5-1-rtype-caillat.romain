@@ -54,6 +54,8 @@ class Entity {
 
         Entity& operator= (const Entity& entity);
 
+        void SetListComp(std::vector<std::shared_ptr<BaseComponent>> list_component);
+
     private:
         int _id;
         std::vector<std::shared_ptr<BaseComponent>> _list_component;
