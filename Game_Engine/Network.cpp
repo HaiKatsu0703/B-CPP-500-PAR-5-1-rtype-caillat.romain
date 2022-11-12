@@ -57,7 +57,6 @@ void Network::recvHandler(const boost::system::error_code &er, std::size_t bytes
 
 void Network::sendData(const std::stringstream &buffer)
 {
-    std::cout << "send" << std::endl;
     _socket.send_to(boost::asio::buffer(buffer.str()), _endpoint
                 /*boost::bind(&Network::sendHandler,
                 this,

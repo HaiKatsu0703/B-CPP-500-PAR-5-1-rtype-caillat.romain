@@ -48,9 +48,11 @@ Client::~Client()
 
 void Client::send(const dataFC &msg)
 {
-	std::ostringstream os;
-	os << msg._pDirection << msg._pAction;
-	std::stringstream s(os.str());
+	std::stream str;
+	str += std::to_string(msg._pAction);
+	str += ",";
+	str += std::to_string(msg._pDirection);
+	std::stringstream s(str);
    	sendData(s);
 }
 
@@ -69,10 +71,11 @@ void Client::receive()
 	_current_server_data.clear();
 	int len = 0;
 	_ibuff2 >> len;
+	char tmp;
 	//std::cout << "LEN: " << len << std::endl;
 	for (int i = 0; i != len; i++) {
 		dataFS tmp;
-		_ibuff2 >> tmp._type >> tmp._posx >> tmp._posy >> tmp._rectX >> tmp._rectY;
+		_ibuff2 >> tmp >> tmp._type >> tmp >> tmp._posx >> tmp >> tmp._posy >> tmp >> tmp._rectX >> tmp >> tmp._rectY;
 		_current_server_data.push_back(tmp);
 	}
 	std::cout << _current_server_data[0]._posx << std::endl;
@@ -82,4 +85,5 @@ void Client::receive()
 std::vector<dataFS> Client::get_current_data(int status)
 {
 	_ibuff2 = receiveData();
+	return _current_server_data;
 }

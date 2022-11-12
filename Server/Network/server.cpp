@@ -19,8 +19,9 @@ Server::~Server()
 
 dataFC &Server::receive()
 {
-    std::istringstream is(receiveData().str());
-    is >> _currentData._pAction >> _currentData._pDirection;
+    std::stringstream ss(receiveData());
+    char tmp;
+    is >> _currentData._pAction >> tmp >>_currentData._pDirection;
     if (std::isdigit(_currentData._pAction)) {
         _currentData._pAction = -1;
         _currentData._pDirection = -1;
@@ -32,9 +33,23 @@ void Server::send(const std::vector<dataFS> &_data)
 {
     int size = static_cast<int>(_data.size());
     std::stringstream os;
-    os << size;
+    std::string str;
+    str += std::to_string(size);
+    str += ",";
+    //os << size;
     for (std::size_t i = 0; i < _data.size(); i++) {
-        os << _data[i]._type << _data[i]._posx << _data[i]._posy << _data[i]._rectX << _data[i]._rectY;
+        str += std::to_string(_data[i]._type);
+        str += ",";
+        str += std::to_string(_data[i]._posx);
+        str += ",";
+        str += std::to_string(_data[i]._posy);
+        str += ",";
+        str += std::to_string(_data[i]._rectX);
+        str += ",";
+        str += std::to_string(_data[i]._recty);
+        str += ",";
+        //os << _data[i]._type << _data[i]._posx << _data[i]._posy << _data[i]._rectX << _data[i]._rectY;
     }
+    os << str;
     sendData(os);
 }
