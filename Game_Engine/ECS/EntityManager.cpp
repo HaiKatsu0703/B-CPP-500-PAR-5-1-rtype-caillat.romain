@@ -80,7 +80,7 @@ void EntityManager::CreateEntity(std::shared_ptr<Entity> entity)
     {
         if (i->CheckIfHaveComp() == false)
         {
-            _list_entity[compt].get()->SetId(entity.get()->GetId());
+            _list_entity[compt].get()->SetId(i.get()->GetId());
             _list_entity[compt].get()->SetListComp(entity.get()->GetListComponent());
             return;
             
