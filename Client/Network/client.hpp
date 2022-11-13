@@ -13,10 +13,36 @@
 
 class Client : public Network {
     public:
+    /**
+     * @brief Construct a new Client object
+     *
+     * @param io_context
+     * @param host
+     * @param port
+     */
         Client(boost::asio::io_service &io_context, const std::string& host, const int port);
+    /**
+     * @brief Destroy the Client object
+     *
+     */
         ~Client();
+    /**
+     * @brief send the Data from client to server
+     *
+     * @param msg
+     */
         void send(const dataFC &msg);
+    /**
+     * @brief receive the data and store it in _current_server_data
+     *
+     */
         void receive();
+    /**
+     * @brief Get the current data object
+     *
+     * @param status
+     * @return std::vector<dataFS>
+     */
         std::vector<dataFS> get_current_data(int status);
 
     private:
