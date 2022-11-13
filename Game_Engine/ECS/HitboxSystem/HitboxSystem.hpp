@@ -9,6 +9,7 @@
 
 #include "EntityManager.hpp"
 #include "ISystem.hpp"
+#include "Coord.hpp"
 
 class HitboxSystem : public ISystem {
     public:
