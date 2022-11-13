@@ -98,7 +98,7 @@ namespace Graphical {
              * @param wn 
              * @return int 
              */
-            int Graphical::Game::ClickOnButton(sf::RenderWindow *wn);
+            int ClickOnButton(sf::RenderWindow *wn);
     
         protected:
         private:

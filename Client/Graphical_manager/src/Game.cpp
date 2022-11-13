@@ -214,5 +214,6 @@ int Graphical::Game::ClickOnButton(sf::RenderWindow *wn)
         if (ExitButton.contains(mouse)) {
             return 1;
         }
+    }
     return 0;
 }
