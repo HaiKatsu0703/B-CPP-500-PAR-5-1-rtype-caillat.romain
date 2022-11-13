@@ -9,6 +9,11 @@
 
 #include "ComponentType.hpp"
 
+/**
+ * @brief Component Interface
+ * 
+ */
+
 class IComponent {
     public:
         virtual ~IComponent() = default;

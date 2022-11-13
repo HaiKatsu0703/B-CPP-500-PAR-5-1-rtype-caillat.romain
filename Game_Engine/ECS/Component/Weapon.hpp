@@ -9,12 +9,13 @@
 
 #include "BaseComponent.hpp"
 
+/**
+ * @brief Weapon Component. To know if the Entity can Shoot
+ * 
+ */
+
 class WeaponComp: public BaseComponent {
     public:
         WeaponComp() {_type = ComponentType::Weapon;};
         ~WeaponComp() {};
-        const bool isWeapon() {return true;};
-
-    private:
-        bool _isWeapon = true;
 };

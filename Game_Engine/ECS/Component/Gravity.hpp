@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "BaseComponent.hpp"
+#include "BaseComponent.hpp
 
 class GravityComp: public BaseComponent {
     public:

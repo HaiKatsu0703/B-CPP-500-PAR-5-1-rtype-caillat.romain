@@ -9,9 +9,13 @@
 
 #include "BaseComponent.hpp"
 
+/**
+ * @brief Shoot Component. To know if the Entity is a Shoot
+ * 
+ */
+
 class ShootComp : public BaseComponent {
     public:
         ShootComp() {_type = ComponentType::Shoot;};
         ~ShootComp() {};
-        const bool isShoot() {return true;};
 };

@@ -9,9 +9,13 @@
 
 #include "BaseComponent.hpp"
 
+/**
+ * @brief Player Component. To know if the Entity is a Player
+ * 
+ */
+
 class PlayerComp : public BaseComponent {
     public:
         PlayerComp() {_type = ComponentType::Player;};
         ~PlayerComp() {};
-        const bool isPlayer() {return true;};
 };
