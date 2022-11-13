@@ -18,10 +18,40 @@ namespace Graphical {
   
     class Sfml {
         public:
+            /**
+             * @brief Construct a new Sfml object
+             * 
+             * @param name 
+             * @param width 
+             * @param height 
+             */
             Sfml(std::string name, int width, int height);
+            
+            /**
+             * @brief Destroy the Sfml object
+             * 
+             */
             ~Sfml();
+
+            /**
+             * @brief Get the Window object
+             * 
+             * @return sf::RenderWindow* 
+             */
             sf::RenderWindow *GetWindow();
+
+            /**
+             * @brief Get the Menu object
+             * 
+             * @return Menu 
+             */
             Menu GetMenu();
+
+            /**
+             * @brief 
+             * 
+             * @return Get the Game object
+             */
             Game Getgame();
 
         protected:

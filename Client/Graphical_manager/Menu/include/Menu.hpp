@@ -17,13 +17,49 @@ namespace Graphical {
 
     class Menu {
         public:
+            /**
+             * @brief Construct a new Menu object
+             * 
+             * @param width 
+             * @param height 
+             */
             Menu(int width, int height);
+
+            /**
+             * @brief Destroy the Menu object
+             * 
+             */
             ~Menu();
 
+            /**
+             * @brief Display graphical menu
+             * 
+             * @param wn 
+             * @return int 
+             */
             int MenuGameloop(sf::RenderWindow *wn);
+
+            /**
+             * @brief Handle wich scene to go after click on button
+             * 
+             * @param wn 
+             * @param button_clicked 
+             */
             void ScenesHandling(sf::RenderWindow *wn, int button_clicked);
 
+            /**
+             * @brief Draw the scene we're in
+             * 
+             * @param wn 
+             */
             void Draw(sf::RenderWindow *wn);
+
+            /**
+             * @brief Check and send to gameloop wich button has been clicked
+             * 
+             * @param wn 
+             * @return int 
+             */
             int ClickOnButton(sf::RenderWindow *wn);
 
         protected:

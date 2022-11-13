@@ -15,20 +15,44 @@ namespace Graphical {
 
     class Entity {
         public:
+            /**
+             * @brief Construct a new Entity object
+             * 
+             */
             Entity();
+
+            /**
+             * @brief Destroy the Entity object
+             * 
+             */
             ~Entity();
 
+            /**
+             * @brief Update position of the sprite given in parameter
+             * 
+             * @param sprt 
+             * @param x 
+             * @param y 
+             * @return sf::Sprite 
+             */
             sf::Sprite UpdatePositions(sf::Sprite sprt, int x, int y);
+
+            /**
+             * @brief Get the vector of sprite of the entity asked from the type
+             * 
+             * @param type 
+             * @return std::vector<sf::Sprite> 
+             */
             std::vector<sf::Sprite> GetFromType(int type);
 
+            /**
+             * @brief Get the Sprite object with the current frame from the time elapsed
+             * 
+             * @param entity 
+             * @param clk 
+             * @return sf::Sprite 
+             */
             sf::Sprite GetSprite(int entity, sf::Clock *clk);
-
-
-            //sf::RectangleShape GetEntity(int id);
-            //void AddNewEntity(int id, int type);
-            //void InitSpriteVector();
-            //sf::Sprite GetSprite();
-
 
         protected:
         private:
