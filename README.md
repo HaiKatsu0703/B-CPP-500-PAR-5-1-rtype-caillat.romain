@@ -1,11 +1,11 @@
-# Dev Documentation
+# Documentation
 
 ## DESCRIPTION
 
 Welcome to our R-Type project. This is the main documentation of our project. It will be explain you all features we include and how to modify them. Then you will be able to contribuate to our project who's open-source.
 Enjoy the reading of our beautiful documention !
 
-# __**SUMMARY**__
+# SUMMARY
 
 * `I) Introduction`
     - A | CMake …………………………………………………………………………………………… 1
@@ -22,12 +22,13 @@ Enjoy the reading of our beautiful documention !
 * `IV) Documentation`
     - A | RFC Protocole ……………………………………………………………………………………….. 7
     - B | Doxygen …………………………………………………………………………………. 8
+
 ---
 
-# **I. INTRODUCTION**
-## **CMAKE**
+# I. INTRODUCTION
+## CMAKE
 
-* _**WHAT IS CMAKE ?**_
+* WHAT IS CMAKE ?
 > CMake is a software development cross-platform (Linux, Windows, macOS) free and open-source.\
 Using for build automation, testing, packaging and install a lot of things such as software.\
 CMake can generate a native build environnement in order to compil source code, create libraries and build executables.
@@ -35,15 +36,16 @@ CMake can generate a native build environnement in order to compil source code, 
 ![](/Docs/.doc_assets/cmake_logo.png "CMAKE Logo")
 
 ---
-## **ARCHITECTURE**
+## ARCHITECTURE
 
+> Architechture part text
 LAST PART TO DO (PNG OF THE ARCHI CMAKE + .CMAKE + CONANFILE.TXT)
 
 ---
-# **II. PACKAGES INSTALLED**
-## **GRAPHIC LIB**
+# II. PACKAGES INSTALLED
+## GRAPHIC LIB
 
-* _**SFML LIB : WHAT IS IT ?**_
+* _SFML LIB : WHAT IS IT ?_
 
 > SFML is a multimedia library for C++ with bindings available for other languages such as C, Python or Rust.
 It does not just let you use hardware-accelerated 2D Graphics with OpenGL but also has a variety of methods related to different types of media such as fonts, audio, etc. It stands for Simple and Fast Multimedia Library. Well, how simple is it ?\
@@ -54,9 +56,9 @@ SFML is used heavily in making games and even game engines. And even though SFML
 
 ---
 
-## **NETWORK LIB**
+## NETWORK LIB
 
-* _**BOOST::ASIO LIB : WHAT IS IT ?**_
+* _BOOST::ASIO LIB : WHAT IS IT ?_
 
 > Boost library consists of asio which is a free, cross-platform C++ library for network and low-level I/O programming that provides a consistent asynchronous model using a modern C++ approach.\
 This article will help to develop a client-server synchronous chatting application using boost::asio.\
@@ -65,8 +67,8 @@ We are explicitly mentioning “synchronous” because in the synchronous model 
 ![](/Docs/.doc_assets/boost_logo.png "BOOST Logo")
 
 ---
-# **III. BUILD AND LAUNCH THE PROJECT**
-## **BUILD THE PROJECT**
+# III. BUILD AND LAUNCH THE PROJECT
+## BUILD THE PROJECT
 > First make sure you have cmake, git, pip and g++ installed on your computer
 
 * First Way :
@@ -93,7 +95,7 @@ We are explicitly mentioning “synchronous” because in the synchronous model 
       ```
 ---
 
-## **LAUNCH OUR PROJECT**
+## LAUNCH OUR PROJECT
   ```sh
         ./r-type_server [port]
         ./r-type_client [ip] [port]
@@ -113,31 +115,31 @@ We are explicitly mentioning “synchronous” because in the synchronous model 
     ```
 
 ---
-##### Connect the server on a computer and the client on another computer with the ip of the server machine and the port you choosed while runnning the server part
+> Connect the server on a computer and the client on another computer with the ip of the server machine and the port you choosed while runnning the server part.
+
+> port : number of the port open by the server machine. 
+
+> ip : the ip adress of the machine where the server is running.
 ---
 
-> port : number of the port open by the server machine\
-> ip : the ip adress of the machine where the server is running
+# IV. Documentation
+## RFC PROTOCOL
 
----
-
-# **IV. Documentation**
-## **RFC PROTOCOL**
-
-* **UDP PROTOCOLE**
+* UDP PROTOCOLE
 > In our R-Type project, we only used the **UDP** protocol (**U**ser **D**atagram **P**rotocol). We used the UDP protocol even if it is not reliable because UDP requires less processing at the network interface. As u can see in the image below
-**TCP** (**T**ransmission **C**ontrol **P**rotocol) need a conection between the sender and the receiver while UDP only send and receive.
+**TCP** (**T** ransmission **C**ontrol **P**rotocol) need a conection between the sender and the receiver while UDP only send and receive.
 
 ![](/Docs/.doc_assets/udp.png "UDP Logo")
 
 ---
-## **DOXYGEN**
+## DOXYGEN
 
-* _**What is doxygen**_
-> Doc available at : https://reda-r.github.io/
+* _What is doxygen ? (Documentation for developper)_
+> Doxygen is the de facto standard tool for generating documentation from annotated C++ sources, but it also supports other popular programming languages such as C, Objective-C, C#, PHP, Java, Python, IDL (Corba, Microsoft, and UNO/OpenOffice flavors), Fortran, and to some extent D. Doxygen also supports the hardware description language VHDL. The Documentation can be generated with a configuration file named Doxyfile.in. \
+Also, our doc is available **[here](https://reda-r.github.io/)** or at : "https://reda-r.github.io/"
+Feel free to use it to contribuate to our project and enjoy.
 
-![](/Docs/.doc_assets/doxygen_logo.png "Doxygen Logo")
-![](/Docs/.doc_assets/doxygen_overview.png "Website Doxygen Overview")
+![logo-doxygen-pic](/Docs/.doc_assets/doxygen_logo.png "Doxygen Logo") ![overview-doxygen-pic](/Docs/.doc_assets/doxygen_overview.png "Website Doxygen Overview")
 
 ---
 

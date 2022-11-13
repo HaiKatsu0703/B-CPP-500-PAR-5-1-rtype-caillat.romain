@@ -2,14 +2,16 @@ OUTPUT_DIRECTORY    =   @CMAKE_CURRENT_SOURCE_DIR@/Docs/Docs_Doxygen/
 
 PROJECT_BRIEF       =   "Welcome to our documentation !"
 
+USE_MDFILE_AS_MAINPAGE = @CMAKE_CURRENT_SOURCE_DIR@/README.md
+
 OUTPUT              =   @CMAKE_CURRENT_SOURCE_DIR@/ @CMAKE_CURRENT_SOURCE_DIR@/Docs/
 
 INPUT               =   @CMAKE_CURRENT_SOURCE_DIR@/README.md \
+                        @CMAKE_CURRENT_SOURCE_DIR@/Server/Gameloop.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ECS/PlayerSystem/PlayerSystem.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ECS/IaSystem/IaSystem.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ECS/ShootSystem/ShootSystem.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/Network.hpp \
-                        @CMAKE_CURRENT_SOURCE_DIR@/Server/Gameloop.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ECS/ComponentType.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ECS/EntityManager.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ECS/ISystem.hpp \
@@ -31,5 +33,4 @@ INPUT               =   @CMAKE_CURRENT_SOURCE_DIR@/README.md \
                         @CMAKE_CURRENT_SOURCE_DIR@/Client/Graphical_manager/Menu/include/Sfml.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Client/Network/client.hpp
                         
-
 PROJECT_NAME        =   "R-TYPE PROJECT"
