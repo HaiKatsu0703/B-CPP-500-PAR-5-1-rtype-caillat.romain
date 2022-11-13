@@ -121,11 +121,12 @@ We are explicitly mentioning “synchronous” because in the synchronous model 
 
 ---
 
-# **I. Documentation**
+# **IV. Documentation**
 ## **RFC PROTOCOL**
 
-* _**Subtitle to put**_
-> Text to do
+* **UDP PROTOCOLE**
+> In our R-Type project, we only used the **UDP** protocol (**U**ser **D**atagram **P**rotocol). We used the UDP protocol even if it is not reliable because UDP requires less processing at the network interface. As u can see in the image below
+**TCP** (**T**ransmission **C**ontrol **P**rotocol) need a conection between the sender and the receiver while UDP only send and receive.
 
 ![](/Docs/.doc_assets/udp.png "UDP Logo")
 
