@@ -21,7 +21,7 @@ class IaComp: public BaseComponent {
          * 
          */
         IaComp() {_type = ComponentType::Ia;};
-        ~IaComp();
+        ~IaComp() {};
         /**
          * @brief Get the Direction of a Ia Entity
          * 
