@@ -10,6 +10,7 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
+#include <SFML/Audio.hpp>
 #include "Entity.hpp"
 #include "client.hpp"
 #include <string>
@@ -103,5 +104,7 @@ namespace Graphical {
             sf::Texture _bcktext;
             sf::Sprite _bcksprt;
             sf::Clock _clk;
+            sf::SoundBuffer _shoot_buffer;
+            sf::Sound _shoot_effect;
     };
 }

@@ -13,9 +13,10 @@ _width(width), _height(height), _scene("Menu")
     sf::Texture text;
     sf::Sprite sprt;
 
-    //if (!_shoot_buffer.loadFromFile("./Graphical_Management/assets/bck_music.ogg"))
-    //    std::cout << "Couldn't load background music" << std::endl;
-    //_shoot_effect.setBuffer(_shoot_buffer);
+    if (!_shoot_buffer.loadFromFile("./Client/Graphical_manager/Menu/assets/shoot_effect.ogg"))
+        std::cout << "Couldn't load background music" << std::endl;
+    _shoot_effect.setBuffer(_shoot_buffer);
+    _shoot_effect.setVolume(20);
     
     for (int i = 0; i != 7; ++i) {
         _textures.push_back(text);    
@@ -133,19 +134,19 @@ int Graphical::Menu::ClickOnButton(sf::RenderWindow *wn)
 
     if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
         if (StartButton.contains(mouse)) {
-            //_shoot_effect.play();
+            _shoot_effect.play();
             return 1;
         }
         if (OptionButton.contains(mouse)) {
-            //_shoot_effect.play();
+            _shoot_effect.play();
             return 2;
         }
         if (ExitButton.contains(mouse)) {
-            //_shoot_effect.play();
+            _shoot_effect.play();
             return 3;
         }
         if (BackButton.contains(mouse)) {
-            //_shoot_effect.play();
+            _shoot_effect.play();
             return 4;
         }
     }

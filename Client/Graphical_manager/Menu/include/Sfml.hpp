@@ -61,5 +61,7 @@ namespace Graphical {
             Game _game;
             int _win_Width;
             int _win_Height;
+            sf::SoundBuffer _music_buffer;
+            sf::Sound _music_effect;
     };
 }

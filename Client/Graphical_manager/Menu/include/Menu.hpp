@@ -69,7 +69,7 @@ namespace Graphical {
             std::string _scene;
             std::vector<sf::Texture> _textures;
             std::vector<sf::Sprite> _sprites;
-            //sf::SoundBuffer _shoot_buffer;
-            //sf::Sound _shoot_effect;
+            sf::SoundBuffer _shoot_buffer;
+            sf::Sound _shoot_effect;
     };
 }

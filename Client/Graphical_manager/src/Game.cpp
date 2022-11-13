@@ -14,6 +14,11 @@ _width(width), _height(height)
     sf::Sprite sprt;
     sf::Texture text;
 
+    if (!_shoot_buffer.loadFromFile("./Client/Graphical_manager/Menu/assets/shoot_effect.ogg"))
+        std::cout << "Couldn't load background music" << std::endl;
+    _shoot_effect.setBuffer(_shoot_buffer);
+    _shoot_effect.setVolume(20);
+
     for (int i = 0; i != 2; ++i) {
         _endgame_text.push_back(text);
         _endgame_sprt.push_back(sprt);
@@ -79,25 +84,26 @@ void Graphical::Game::SendToServe(sf::Event event, Client *cli)
 {
     dataFC data;
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Z)) {
         data._pAction = 1;
         data._pDirection = 1;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
         data._pAction = 1;
         data._pDirection = 2;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Q)) {
         data._pAction = 1;
         data._pDirection = 4;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
         data._pAction = 1;
         data._pDirection = 3;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
         data._pAction = 2;
         data._pDirection = -1;
+        _shoot_effect.play();
     }
     else {
         data._pAction = 5;
