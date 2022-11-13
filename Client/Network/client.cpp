@@ -30,7 +30,7 @@ void Client::send(const dataFC &msg)
 
 void Client::receive()
 {
-	_ibuff2 = receiveData();
+	_ibuff2 = receiveData(0);
 	_current_server_data.clear();
 	int len = 0;
 	_ibuff2 >> len;

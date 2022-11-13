@@ -41,7 +41,7 @@ class Network {
          *
          * @return std::stringstream
          */
-        std::stringstream receiveData();
+        std::stringstream receiveData(int i);
 
         /**
          * @brief Send the Data

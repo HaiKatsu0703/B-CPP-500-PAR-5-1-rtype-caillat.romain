@@ -20,7 +20,7 @@ Server::~Server()
 dataFC &Server::receive()
 {
     int check = 0;
-    std::stringstream ss = receiveData();
+    std::stringstream ss = receiveData(1);
     char tmp;
     ss >> _currentData._pAction >> tmp >>_currentData._pDirection >> tmp;
     if (std::isdigit(_currentData._pAction)) {
