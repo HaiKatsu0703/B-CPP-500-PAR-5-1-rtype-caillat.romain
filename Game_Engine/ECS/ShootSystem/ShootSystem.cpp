@@ -22,7 +22,7 @@ void ShootSystem::run(EntityManager entitysystem)
 void ShootSystem::MoveShoot(EntityManager entitysystem, int id)
 {
     auto coordtmp = entitysystem.GetList()[id].get()->GetComp<CoordComp>(ComponentType::Coord);
-    if (coordtmp.get()->GetX() + 1 > 1900)
+    if (coordtmp.get()->GetX() + 10 > 1280)
         return;
-    coordtmp.get()->SetX(coordtmp.get()->GetX() + 1);
+    coordtmp.get()->SetX(coordtmp.get()->GetX() + 10);
 }

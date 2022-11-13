@@ -48,16 +48,16 @@ void PlayerSystem::CheckAction(EntityManager entitysystem, int action, int direc
         switch(direction)
         {
             case 1:
-                MovePosY(0, entitysystem, -1);
+                MovePosY(0, entitysystem, -vitesse);
                 break;
             case 2:
-                MovePosY(0, entitysystem, 1);
+                MovePosY(0, entitysystem, vitesse);
                 break;
             case 3:
-                MovePosX(0, entitysystem, 1);
+                MovePosX(0, entitysystem, vitesse);
                 break;
             case 4:
-                MovePosX(0, entitysystem, -1);
+                MovePosX(0, entitysystem, -vitesse);
                 break;
             default:
                 break;
