@@ -31,14 +31,25 @@ void Graphical::Game::Update(Client *cli)
 int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::io_context *io_context)
 {
     sf::Event event;
+    int actionCheck = 0;
 
     while (event.type != sf::Event::Closed) {
+        actionCheck = 0;
+        usleep(500);
         while (_wn->pollEvent(event)) {
+            
             if (event.type == sf::Event::Closed)
                 break;
-            if (event.type == sf::Event::KeyPressed)
+            if (event.type == sf::Event::KeyPressed) {
                 SendToServe(event, cli);
+                actionCheck = 1;
+            }
         }
+        if (actionCheck == 0) {
+            SendBisToServ(cli);
+        }
+        else
+            actionCheck = 0;
         _wn->clear();
         DrawSprites(_wn);
         _wn->display();
@@ -47,6 +58,13 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
     }
 	
     return 0;
+}
+void Graphical::Game::SendBisToServ(Client *cli)
+{
+    dataFC data;
+    data._pAction = 5;
+    data._pDirection = 5;
+    cli->send(data);
 }
 
 void Graphical::Game::SendToServe(sf::Event event, Client *cli)
@@ -58,24 +76,28 @@ void Graphical::Game::SendToServe(sf::Event event, Client *cli)
         data._pDirection = 1;
         //_y -= 10;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
         data._pAction = 1;
         data._pDirection = 2;
         //_y += 10;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
         data._pAction = 1;
         data._pDirection = 4;
         //_x -= 10;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
         data._pAction = 1;
         data._pDirection = 3;
         //_x += 10;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
         data._pAction = 2;
         data._pDirection = -1;
+    }
+    else {
+        data._pAction = 5;
+        data._pDirection = 5;
     }
     cli->send(data);
 }
