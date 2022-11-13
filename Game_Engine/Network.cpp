@@ -8,25 +8,17 @@
 #include "Network.hpp"
 #include <boost/bind/bind.hpp>
 
-Network::Network(boost::asio::io_service &ioService, const std::string &port, const std::string &ipaddr) : 
-_ipAddr(ipaddr), _port(std::stoi(port)), _ioService(ioService),
-//_endpoint(asio::ip::make_address(ipaddr), atoi(port.c_str())),
-_socket(_ioService, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), atoi(port.c_str())))
+Network::Network(boost::asio::io_service &ioService, const std::string &port, const std::string &ipaddr) :
+_ipAddr(ipaddr), _port(std::stoi(port)), _ioService(ioService)
+,_socket(_ioService, boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), atoi(port.c_str())))
 {
-
-    //asio::ip::udp::resolver resolver(ioService);
-    //auto tmp_endpoint = resolver.resolve(_ipAddr, port);
-    //asio::error_code ec;
-    //auto f_endpoint = //asio::connect(_socket, tmp_endpoint.begin(), tmp_endpoint.end(), ec);
-    //_socket.connect(_endpoint);
-    //_endpoint = f_endpoint->endpoint();
     boost::asio::ip::udp::resolver resolver(_ioService);
     boost::asio::ip::udp::resolver::query query(_ipAddr, port);
     boost::asio::ip::udp::resolver::iterator iter = resolver.resolve(query);
     _endpoint = *iter;
 }
 
-Network::Network(boost::asio::io_service &ioService, const int port) : 
+Network::Network(boost::asio::io_service &ioService, const int port) :
 _ipAddr(""), _port(port), _ioService(ioService),
 _endpoint(boost::asio::ip::udp::endpoint(boost::asio::ip::udp::v4(), port)),
 _socket(ioService, _endpoint)
@@ -57,11 +49,7 @@ void Network::recvHandler(const boost::system::error_code &er, std::size_t bytes
 
 void Network::sendData(const std::stringstream &buffer)
 {
-    _socket.send_to(boost::asio::buffer(buffer.str()), _endpoint
-                /*boost::bind(&Network::sendHandler,
-                this,
-                boost::asio::placeholders::error,
-                boost::asio::placeholders::bytes_transferred)*/);
+    _socket.send_to(boost::asio::buffer(buffer.str()), _endpoint);
 }
 
 std::stringstream Network::receiveData()

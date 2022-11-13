@@ -15,38 +15,38 @@ class Network {
     public:
         /**
          * @brief Construct a new Network object
-         * 
-         * @param ioService 
-         * @param port 
-         * @param ipaddr 
+         *
+         * @param ioService
+         * @param port
+         * @param ipaddr
          */
         Network(boost::asio::io_service &ioService, const std::string &port, const std::string &ipaddr);
-        
+
         /**
          * @brief Construct a new Network object
-         * 
-         * @param ioService 
-         * @param port 
+         *
+         * @param ioService
+         * @param port
          */
         Network(boost::asio::io_service &ioService, const int port);
-        
+
         /**
          * @brief Destroy the Network object
-         * 
+         *
          */
         ~Network();
 
         /**
          * @brief Receive the Data
-         * 
-         * @return std::stringstream 
+         *
+         * @return std::stringstream
          */
         std::stringstream receiveData();
-        
+
         /**
          * @brief Send the Data
-         * 
-         * @param buffer 
+         *
+         * @param buffer
          */
         void sendData(const std::stringstream &buffer);
         void broadcast(const std::stringstream &buffer, const std::vector<boost::asio::ip::udp::endpoint> dest);
@@ -54,17 +54,17 @@ class Network {
     protected:
         /**
          * @brief Send Handler
-         * 
-         * @param er 
-         * @param bytes_transferred 
+         *
+         * @param er
+         * @param bytes_transferred
          */
         void sendHandler(const boost::system::error_code &er, std::size_t bytes_transferred);
-        
+
         /**
          * @brief Receive Handler
-         * 
-         * @param er 
-         * @param bytes_transferred 
+         *
+         * @param er
+         * @param bytes_transferred
          */
         void recvHandler(const boost::system::error_code &er, std::size_t bytes_transferred);
         int _port;
@@ -74,6 +74,4 @@ class Network {
         std::stringstream _currentData;
         boost::asio::ip::udp::endpoint _endpoint;
         boost::asio::ip::udp::socket _socket;
-    private:
-        
 };
