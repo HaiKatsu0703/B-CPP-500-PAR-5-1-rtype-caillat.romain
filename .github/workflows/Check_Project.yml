@@ -1,0 +1,16 @@
+name: Check Project
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: epitechcontent/epitest-docker:latest
+
+    steps:
+    - uses: actions/checkout@v3
+    - name: Check Compilation
+      run: ./build.sh
