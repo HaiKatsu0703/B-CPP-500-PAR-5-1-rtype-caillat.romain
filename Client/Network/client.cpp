@@ -23,7 +23,8 @@ void Client::send(const dataFC &msg)
 	str += ",";
 	str += std::to_string(msg._pDirection);
 	str += ",";
-	std::stringstream s(str);
+	std::stringstream s;
+	s << str;
    	sendData(s);
 }
 
