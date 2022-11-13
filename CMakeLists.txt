@@ -78,6 +78,7 @@ set(SERVER_FILES
 
    ./Game_Engine/Network.cpp   
    ./Game_Engine/ECS/CreatePlayer.cpp
+   ./Game_Engine/ECS/CreateIa.cpp
    ./Game_Engine/ECS/CreateShoot.cpp
    ./Game_Engine/ECS/EntityManager.cpp
    ./Game_Engine/ECS/Component/Coord.cpp
@@ -87,6 +88,7 @@ set(SERVER_FILES
    ./Game_Engine/ECS/PlayerSystem/PlayerSystem.cpp
    ./Game_Engine/ECS/ShootSystem/ShootSystem.cpp
    ./Game_Engine/ECS/IaSystem/IaSystem.cpp
+   ./Game_Engine/ECS/HitboxSystem/HitboxSystem.cpp
    )
 
 set(SERVER_INC_FILES
@@ -100,6 +102,7 @@ set(SERVER_INC_FILES
    ./Game_Engine/ECS/PlayerSystem/
    ./Game_Engine/ECS/ShootSystem/
    ./Game_Engine/ECS/IaSystem/
+   ./Game_Engine/ECS/HitboxSystem/
    )
 
 #/!\----------- BUILD THE PROJECT -----------/!\

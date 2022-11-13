@@ -31,6 +31,7 @@ INPUT               =   @CMAKE_CURRENT_SOURCE_DIR@/README.md \
                         @CMAKE_CURRENT_SOURCE_DIR@/Client/Graphical_manager/include/Game.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Client/Graphical_manager/Menu/include/Menu.hpp \
                         @CMAKE_CURRENT_SOURCE_DIR@/Client/Graphical_manager/Menu/include/Sfml.hpp \
-                        @CMAKE_CURRENT_SOURCE_DIR@/Client/Network/client.hpp
+                        @CMAKE_CURRENT_SOURCE_DIR@/Client/Network/client.hpp \
+                        @CMAKE_CURRENT_SOURCE_DIR@/Game_Engine/ECS/HitboxSystem/HitboxSystem.hpp
                         
 PROJECT_NAME        =   "R-TYPE PROJECT"

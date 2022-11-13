@@ -14,6 +14,7 @@
 #include "../Game_Engine/ECS/PlayerSystem/PlayerSystem.hpp"
 #include "../Game_Engine/ECS/ShootSystem/ShootSystem.hpp"
 #include "../Game_Engine/ECS/IaSystem/IaSystem.hpp"
+#include "HitboxSystem.hpp"
 
 class Gameloop {
     public:
@@ -51,5 +52,6 @@ class Gameloop {
         PlayerSystem _playersystem;
         ShootSystem _shootsystem;
         IaSystem _iasystem;
+        HitboxSystem _hitboxsystem;
         
 };
