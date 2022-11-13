@@ -28,6 +28,7 @@ void Gameloop::run()
     std::cout << "client connected" << std::endl;
     std::vector<int> pos = {500, 500};
     _entitysystem.CreatePlayer(200, 200);
+    _entitysystem.CreateIa(500, 500);
     currentPlayers++;
     while (1)
     {
@@ -41,6 +42,7 @@ void Gameloop::run()
         tmp = _server.receive();
         _playersystem.run(_entitysystem, tmp._pAction, tmp._pDirection);
         _shootsystem.run(_entitysystem);
+        _iasystem.run(_entitysystem);
     }
 
     std::cout << tmp._pAction << std::endl;
@@ -53,12 +55,13 @@ std::vector<dataFS> Gameloop::convert(const std::vector<std::shared_ptr<Entity>>
     for (auto i : vecT) {
         dataFS tmp;
         // tmp._type = i.get()->GetType();
+        tmp._type = -1;
         if (i.get()->CheckComp(ComponentType::Player))
             tmp._type = 0;
         if (i.get()->CheckComp(ComponentType::Shoot))
             tmp._type = 2;
-        if (i.get()->CheckComp(ComponentType::Player) == false && i.get()->CheckComp(ComponentType::Shoot) == false)
-            tmp._type = -1;
+        if (i.get()->CheckComp(ComponentType::Ia))
+            tmp._type = 1;
         if (i.get()->CheckComp(ComponentType::Coord)) {
             tmp._posx = i.get()->GetComp<CoordComp>(ComponentType::Coord).get()->GetX();
             tmp._posy = i.get()->GetComp<CoordComp>(ComponentType::Coord).get()->GetY();
