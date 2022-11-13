@@ -71,17 +71,35 @@ namespace Graphical {
              * @param count 
              */
             void AddMoreEntity(int count);
+            /**
+             * @brief Send to serve to move the shoot
+             * 
+             * @param cli 
+             */
             void SendBisToServ(Client *cli);
+            /**
+             * @brief Check if the player win or loose
+             * 
+             * @return int 
+             */
+            int CheckWinCondition();
+            /**
+             * @brief Dsplay the EndGame scene
+             * 
+             * @param _wn 
+             * @param status 
+             */
+            void DisplayEndGame(sf::RenderWindow *_wn, int status);
     
         protected:
         private:
             std::vector<dataFS> _entityVec;
             std::vector<sf::Sprite> _entities_sprt;
+            std::vector<sf::Texture> _endgame_text;
+            std::vector<sf::Sprite> _endgame_sprt;
             Entity _entity;
             int _width;
             int _height;
-            int _x;
-            int _y;
             sf::Texture _bcktext;
             sf::Sprite _bcksprt;
             sf::Clock _clk;

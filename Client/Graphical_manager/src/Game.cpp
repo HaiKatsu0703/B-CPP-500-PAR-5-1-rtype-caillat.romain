@@ -11,9 +11,15 @@
 Graphical::Game::Game(int width, int height) :
 _width(width), _height(height)
 {
-    SetSprites();   
-    _x = 100;
-    _y = 100;
+    sf::Sprite sprt;
+    sf::Texture text;
+
+    for (int i = 0; i != 2; ++i) {
+        _endgame_text.push_back(text);
+        _endgame_sprt.push_back(sprt);
+    }
+
+    SetSprites();
 }
 
 Graphical::Game::~Game()
@@ -25,13 +31,13 @@ void Graphical::Game::Update(Client *cli)
     _entityVec.clear();
     cli->receive();
     _entityVec = cli->get_current_data(0);
-    //std::cout << _entityVec[0]._posx << std::endl;
 }
 
 int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::io_context *io_context)
 {
     sf::Event event;
     int actionCheck = 0;
+    int win = 0;
 
     while (event.type != sf::Event::Closed) {
         actionCheck = 0;
@@ -54,9 +60,10 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
         DrawSprites(_wn);
         _wn->display();
         Update(cli);
-        //io_context->run();
+        if (win = CheckWinCondition() != 0)
+            break;
     }
-	
+    DisplayEndGame(_wn, win);
     return 0;
 }
 void Graphical::Game::SendBisToServ(Client *cli)
@@ -74,22 +81,18 @@ void Graphical::Game::SendToServe(sf::Event event, Client *cli)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
         data._pAction = 1;
         data._pDirection = 1;
-        //_y -= 10;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
         data._pAction = 1;
         data._pDirection = 2;
-        //_y += 10;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
         data._pAction = 1;
         data._pDirection = 4;
-        //_x -= 10;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
         data._pAction = 1;
         data._pDirection = 3;
-        //_x += 10;
     }
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
         data._pAction = 2;
@@ -108,10 +111,19 @@ void Graphical::Game::SetSprites()
 
     if (!_bcktext.loadFromFile("./Client/Graphical_manager/assets/background.png"))
         std::cout << "couldn't load background asset" << std::endl;
+
+    if (!_endgame_text[0].loadFromFile("./Client/Graphical_manager/assets/Game_over.png"))
+        std::cout << "couldn't load Game_over asset" << std::endl;
+
+    if (!_endgame_text[1].loadFromFile("./Client/Graphical_manager/assets/won.png"))
+        std::cout << "couldn't load Won asset" << std::endl;
     
     for (int i = 0; i != 30; ++i)
         _entities_sprt.push_back(sprt);
     
+    for (int i = 0; i != 2; ++i)
+        _endgame_sprt[i].setTexture(_endgame_text[i]);
+
     _bcksprt.setTexture(_bcktext);
 
 }
@@ -138,4 +150,43 @@ void Graphical::Game::DrawSprites(sf::RenderWindow *_wn)
                 _entities_sprt[i].setPosition(_entityVec[i]._posx, _entityVec[i]._posy);
                 _wn->draw(_entities_sprt[i]);
             }
+}
+
+int Graphical::Game::CheckWinCondition()
+{
+    int players = 0;
+    int enemies = 0;
+
+    for (int i = 0; _entityVec.size(); ++i) {
+        if (_entityVec[i]._type == 0)
+            players++;
+        else if (_entityVec[i]._type == 1)
+            enemies++;
+    }
+    if (players == 0)
+        return 2;
+    else if (enemies == 0)
+        return 1;
+    return 0;
+}
+
+void Graphical::Game::DisplayEndGame(sf::RenderWindow *_wn, int status)
+{
+    sf::Event event;
+    int actionCheck = 0;
+
+    while (event.type != sf::Event::Closed) {
+        while (_wn->pollEvent(event)) {
+            if (event.type == sf::Event::Closed)
+                break;
+        }
+        if (actionCheck == 1)
+            break;
+        _wn->clear();
+        if (status == 2)
+            _wn->draw(_endgame_sprt[0]);
+        else if (status == 1)
+            _wn->draw(_endgame_sprt[1]);
+        _wn->display();
+    }
 }
