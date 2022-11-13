@@ -19,6 +19,11 @@ _width(width), _height(height)
     _shoot_effect.setBuffer(_shoot_buffer);
     _shoot_effect.setVolume(20);
 
+    if (!_exitbtn_text.loadFromFile("./Client/Graphical_manager/Menu/assets/exit_btn.png"))
+        std::cout << "Couldn't load exit button asset" << std::endl;
+    _exitbtn_sprt.setTexture(_exitbtn_text);
+    _exitbtn_sprt.setPosition((_width/2) - 180, (_height/2) + 150);
+
     for (int i = 0; i != 2; ++i) {
         _endgame_text.push_back(text);
         _endgame_sprt.push_back(sprt);
@@ -181,13 +186,15 @@ void Graphical::Game::DisplayEndGame(sf::RenderWindow *_wn, int status)
 {
     sf::Event event;
     int actionCheck = 0;
+    int click = 0;
 
     while (event.type != sf::Event::Closed) {
         while (_wn->pollEvent(event)) {
             if (event.type == sf::Event::Closed)
                 break;
+            click = ClickOnButton(_wn);
         }
-        if (actionCheck == 1)
+        if (click == 1)
             break;
         _wn->clear();
         if (status == 2)
@@ -196,4 +203,16 @@ void Graphical::Game::DisplayEndGame(sf::RenderWindow *_wn, int status)
             _wn->draw(_endgame_sprt[1]);
         _wn->display();
     }
+}
+
+int Graphical::Game::ClickOnButton(sf::RenderWindow *wn)
+{
+    sf::Vector2f mouse = wn->mapPixelToCoords(sf::Mouse::getPosition(*wn));
+    sf::FloatRect ExitButton = _exitbtn_sprt.getGlobalBounds();
+
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
+        if (ExitButton.contains(mouse)) {
+            return 1;
+        }
+    return 0;
 }

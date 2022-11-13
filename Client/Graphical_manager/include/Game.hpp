@@ -91,6 +91,14 @@ namespace Graphical {
              * @param status 
              */
             void DisplayEndGame(sf::RenderWindow *_wn, int status);
+
+            /**
+             * @brief Check with button the client clicked on
+             * 
+             * @param wn 
+             * @return int 
+             */
+            int Graphical::Game::ClickOnButton(sf::RenderWindow *wn);
     
         protected:
         private:
@@ -103,6 +111,8 @@ namespace Graphical {
             int _height;
             sf::Texture _bcktext;
             sf::Sprite _bcksprt;
+            sf::Texture _exitbtn_text;
+            sf::Sprite _exitbtn_sprt;
             sf::Clock _clk;
             sf::SoundBuffer _shoot_buffer;
             sf::Sound _shoot_effect;
