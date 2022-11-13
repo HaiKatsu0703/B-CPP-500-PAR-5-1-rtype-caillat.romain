@@ -20,6 +20,7 @@ void Gameloop::run()
 {
     //std::vector<dataFS> data = convert()
     int currentPlayers = 0;
+    int random_nbr = (rand() % 10 + 1) + 2;
     dataFC tmp;
     tmp = _server.receive();
     while (tmp._pAction != 42 && tmp._pAction != -1) {
@@ -28,7 +29,8 @@ void Gameloop::run()
     std::cout << "client connected" << std::endl;
     std::vector<int> pos = {500, 500};
     _entitysystem.CreatePlayer(200, 200);
-    _entitysystem.CreateIa(500, 500);
+    for (int i = 0; i != random_nbr; ++i)
+        _entitysystem.CreateIa((rand() % (1000 - 300 + 1)) + 300, (rand() % (650 - 100 + 1)) + 100);
     currentPlayers++;
     while (1)
     {

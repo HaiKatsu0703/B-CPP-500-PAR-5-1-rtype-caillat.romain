@@ -60,10 +60,11 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
         DrawSprites(_wn);
         _wn->display();
         Update(cli);
-        if (win = CheckWinCondition() != 0)
+        if ((win = CheckWinCondition()) != 0)
             break;
     }
-    DisplayEndGame(_wn, win);
+    if (win == 1 || win == 2)
+        DisplayEndGame(_wn, win);
     return 0;
 }
 void Graphical::Game::SendBisToServ(Client *cli)
@@ -107,7 +108,7 @@ void Graphical::Game::SendToServe(sf::Event event, Client *cli)
 
 void Graphical::Game::SetSprites()
 {
-    sf::Sprite sprt;
+    sf::Sprite sprt; 
 
     if (!_bcktext.loadFromFile("./Client/Graphical_manager/assets/background.png"))
         std::cout << "couldn't load background asset" << std::endl;
@@ -157,7 +158,7 @@ int Graphical::Game::CheckWinCondition()
     int players = 0;
     int enemies = 0;
 
-    for (int i = 0; _entityVec.size(); ++i) {
+    for (int i = 0; i != _entityVec.size(); ++i) {
         if (_entityVec[i]._type == 0)
             players++;
         else if (_entityVec[i]._type == 1)
