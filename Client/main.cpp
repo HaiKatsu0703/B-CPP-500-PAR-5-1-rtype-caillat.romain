@@ -23,9 +23,9 @@ int main(int ac, char **av)
 	Client client(io_context, av[1], atoi(av[2]));
 	Graphical::Sfml sfml("R-Type", width, height);
 	
-	//ret = sfml.GetMenu().MenuGameloop(sfml.GetWindow());
+	ret = sfml.GetMenu().MenuGameloop(sfml.GetWindow());
 
-	ret = 1;
+	//ret = 1;
 	if (ret == 1) {
 		dataFC d;
 		d._pDirection = 0;
