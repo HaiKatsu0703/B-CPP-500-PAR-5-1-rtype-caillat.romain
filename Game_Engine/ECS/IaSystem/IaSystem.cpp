@@ -24,11 +24,11 @@ void IaSystem::MoveIa(EntityManager entitysystem, int id)
 {
     auto coordtmp = entitysystem.GetList()[id].get()->GetComp<CoordComp>(ComponentType::Coord);
     auto Iadirection = entitysystem.GetList()[id].get()->GetComp<IaComp>(ComponentType::Ia);
-    if (Iadirection.get()->GetDirection() && coordtmp.get()->GetY() + 1 < 1000) {
+    if (Iadirection.get()->GetDirection() && coordtmp.get()->GetY() + 1 < 650) {
         coordtmp.get()->SetY(coordtmp.get()->GetY() + 1);
         return;
     }
-    else if (Iadirection.get()->GetDirection() && coordtmp.get()->GetY() + 1 >= 1000) {
+    else if (Iadirection.get()->GetDirection() && coordtmp.get()->GetY() + 1 >= 650) {
         Iadirection.get()->SetDirection();
         coordtmp.get()->SetY(coordtmp.get()->GetY() - 1);
         return;

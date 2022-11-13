@@ -15,7 +15,7 @@ void EntityManager::CreateShoot(int x_position, int y_position)
     std::shared_ptr<Entity> tmp(new Entity(0));
     std::shared_ptr<CoordComp> coordcomp(new CoordComp(x_position, y_position));
     std::shared_ptr<HealthComp> healthcomp(new HealthComp());
-    std::shared_ptr<HitboxComp> hitboxcomp(new HitboxComp(16, 16));
+    std::shared_ptr<HitboxComp> hitboxcomp(new HitboxComp(20, 20));
     std::shared_ptr<ShootComp> shootcomp(new ShootComp());
 
     tmp.get()->AddComp(coordcomp);
