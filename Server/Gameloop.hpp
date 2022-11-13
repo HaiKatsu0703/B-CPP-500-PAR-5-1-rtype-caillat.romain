@@ -13,6 +13,7 @@
 #include "../Game_Engine/ECS/EntityManager.hpp"
 #include "../Game_Engine/ECS/PlayerSystem/PlayerSystem.hpp"
 #include "../Game_Engine/ECS/ShootSystem/ShootSystem.hpp"
+#include "../Game_Engine/ECS/IaSystem/IaSystem.hpp"
 
 class Gameloop {
     public:
@@ -49,5 +50,6 @@ class Gameloop {
         EntityManager _entitysystem;
         PlayerSystem _playersystem;
         ShootSystem _shootsystem;
+        IaSystem _iasystem;
         
 };
