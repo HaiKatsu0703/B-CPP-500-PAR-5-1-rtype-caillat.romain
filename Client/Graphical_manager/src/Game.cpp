@@ -201,6 +201,7 @@ void Graphical::Game::DisplayEndGame(sf::RenderWindow *_wn, int status)
             _wn->draw(_endgame_sprt[0]);
         else if (status == 1)
             _wn->draw(_endgame_sprt[1]);
+        _wn->draw(_exitbtn_sprt);
         _wn->display();
     }
 }
