@@ -1,6 +1,4 @@
 build
 r-type_server
 r-type_client
-include
-src
 Docs/Docs_Doxygen/

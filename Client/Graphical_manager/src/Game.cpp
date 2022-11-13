@@ -51,7 +51,7 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
 
     while (event.type != sf::Event::Closed) {
         actionCheck = 0;
-        usleep(500);
+        //usleep(500);
         while (_wn->pollEvent(event)) {
             
             if (event.type == sf::Event::Closed)
