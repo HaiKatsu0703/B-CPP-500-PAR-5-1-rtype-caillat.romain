@@ -63,7 +63,8 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
         if ((win = CheckWinCondition()) != 0)
             break;
     }
-    DisplayEndGame(_wn, win);
+    if (win == 1 || win == 2)
+        DisplayEndGame(_wn, win);
     return 0;
 }
 void Graphical::Game::SendBisToServ(Client *cli)
