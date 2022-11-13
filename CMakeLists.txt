@@ -29,9 +29,8 @@ else()# On Linux
    # lots of warnings
    add_compile_options(-Wall -Wextra)
    #-------------- Install Doxygen --------------
-   message("Downloading PACKAGE DOXYGEN (DOC LIB)")
-   include(CMake/Cmake_Doxygen/FindDoxygen.cmake)
-   #include(Cmake_Doxygen/FindDoxygen.cmake)
+   #message("Downloading PACKAGE DOXYGEN (DOC LIB)")
+   #include(CMake/Cmake_Doxygen/FindDoxygen.cmake)
 
    ##-------------- Generate Doxygen files --------------
    #option(BUILD_DOC "Build documentation" ON)

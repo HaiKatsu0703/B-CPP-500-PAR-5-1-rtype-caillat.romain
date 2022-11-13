@@ -38,8 +38,7 @@ CMake can generate a native build environnement in order to compil source code, 
 ---
 ## ARCHITECTURE
 
-> Architechture part text
-LAST PART TO DO (PNG OF THE ARCHI CMAKE + .CMAKE + CONANFILE.TXT)
+>  ![](/Docs/.doc_assets/archi.png "Architecture")
 
 ---
 # II. PACKAGES INSTALLED
