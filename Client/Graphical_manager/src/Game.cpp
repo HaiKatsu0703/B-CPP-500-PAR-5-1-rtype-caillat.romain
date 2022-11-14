@@ -47,8 +47,10 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
 {
     sf::Event event;
     int actionCheck = 0;
-    int connection = 1;
     int win = 0;
+
+    while ((CheckWinCondition()) != 0)
+        Update(cli);
 
     while (event.type != sf::Event::Closed) {
         actionCheck = 0;
@@ -71,10 +73,8 @@ int Graphical::Game::Gameloop(sf::RenderWindow *_wn, Client *cli, boost::asio::i
         DrawSprites(_wn);
         _wn->display();
         Update(cli);
-        if ((win = CheckWinCondition()) != 0 && connection == 0) {
-            connection = 0;
+        if ((win = CheckWinCondition()) != 0)
             break;
-        }
     }
     if (win == 1 || win == 2)
         DisplayEndGame(_wn, win);
